@@ -17,6 +17,9 @@ function alternates(base: string) {
   const path = base === "/" ? "" : base
   return {
     languages: {
+      // Dec 2026 audit: pages declared x-default in their <head>, the
+      // sitemap did not. English (no prefix) is the default.
+      "x-default": `${SITE_URL}${path}`,
       en: `${SITE_URL}${path}`,
       fr: `${SITE_URL}/fr${path}`,
       ar: `${SITE_URL}/ar${path}`,
@@ -43,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const path = p.base === "/" ? "" : p.base
     entries.push({ url: `${SITE_URL}${path}`, changeFrequency: p.changeFrequency, priority: p.priority, alternates: alternates(p.base) })
     for (const l of LOCALES) {
-      entries.push({ url: `${SITE_URL}/${l}${path}`, changeFrequency: p.changeFrequency, priority: p.priority - 0.1, alternates: alternates(p.base) })
+      entries.push({ url: `${SITE_URL}/${l}${path}`, changeFrequency: p.changeFrequency, priority: Math.round((p.priority - 0.1) * 10) / 10, alternates: alternates(p.base) })
     }
   }
 

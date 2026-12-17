@@ -1188,6 +1188,20 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
 
   // Dec 2026 audit fixes
   newsletterEmailLabel: "Your email address",
+
+  // Dec 2026 audit fixes
+  searchTitle: "Quick search",
+  searchDescription: "Jump to a page, case study, or article",
+  searchPlaceholder: "Search pages, case studies, articles...",
+  searchEmpty: "No results found.",
+  searchGroupPages: "Pages",
+  searchGroupCases: "Case studies",
+  themeToggleLabel: "Switch between light and dark mode",
+  languageMenuLabel: "Language: {{lang}}, open language menu",
+  workTakeALook: "Take a look",
+  workViewProject: "View project ↗",
+  workViewShort: "View ↗",
+  workLoadMore: "Load more projects",
 }
 
 export type TranslationKey = keyof typeof en

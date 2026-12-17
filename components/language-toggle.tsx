@@ -18,7 +18,7 @@ const LANGUAGES = [
 ] as const
 
 export function LanguageToggle() {
-  const { language, setLanguage } = useLanguage()
+  const { language, setLanguage, t } = useLanguage()
   const router = useRouter()
   const pathname = usePathname()
 
@@ -36,7 +36,7 @@ export function LanguageToggle() {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          aria-label={`Language: ${language.toUpperCase()}, open language menu`}
+          aria-label={t("languageMenuLabel", { lang: language.toUpperCase() })}
           className="w-9 h-9 rounded-full bg-slate-100/90 dark:bg-muted/70 ring-1 ring-black/10 dark:ring-white/10 hover:scale-105 flex items-center justify-center transition-all duration-200"
         >
           <Languages className="w-4 h-4 text-slate-600 dark:text-slate-300" />

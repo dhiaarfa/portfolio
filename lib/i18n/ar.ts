@@ -1152,4 +1152,18 @@ homeWhoIHelp3: "الشركات والمؤسسات، في تونس أو خارج�
 
   // Dec 2026 audit fixes
   newsletterEmailLabel: "بريدك الإلكتروني",
+
+  // Dec 2026 audit fixes
+  searchTitle: "بحث سريع",
+  searchDescription: "انتقل إلى صفحة أو دراسة حالة أو مقال",
+  searchPlaceholder: "ابحث في الصفحات ودراسات الحالة والمقالات...",
+  searchEmpty: "لا توجد نتائج.",
+  searchGroupPages: "الصفحات",
+  searchGroupCases: "دراسات الحالة",
+  themeToggleLabel: "التبديل بين الوضع الفاتح والداكن",
+  languageMenuLabel: "اللغة: {{lang}}، فتح قائمة اللغات",
+  workTakeALook: "شاهد المشروع",
+  workViewProject: "عرض المشروع ↗",
+  workViewShort: "عرض ↗",
+  workLoadMore: "عرض المزيد من المشاريع",
 }

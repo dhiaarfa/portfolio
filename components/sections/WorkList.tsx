@@ -1,11 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
 import { Link } from "next-view-transitions"
 import { ArrowUpRight } from "lucide-react"
 import DeviceFrame, { type FrameVariant } from "@/components/ui/device-frame"
 import type { Project } from "@/components/sections/ProjectStack"
+import { useLanguage } from "@/components/language-provider"
 
 // Nov 2026 audit: replaces the sticky card pile on Home. Stacked cards slid
 // over each other's text while scrolling and left a tall empty band after
@@ -28,6 +28,7 @@ const ART: FrameVariant[] = ["poster", "polaroid", "sticker"]
 function frameFor(p: Project, i: number): FrameVariant { return (isWeb(p) ? WEB : ART)[i % 3] }
 
 function Text({ project, large }: { project: Project; large?: boolean }) {
+  const { t } = useLanguage()
   return (
     <div>
       <p className="sticker !rotate-0 mb-3">{project.meta}</p>
@@ -45,7 +46,7 @@ function Text({ project, large }: { project: Project; large?: boolean }) {
       ) : null}
       {project.href && (
         <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--block-lime)] px-4 py-1.5 text-sm font-bold text-[#14140f] border-2 border-[var(--tactile-ink)]">
-          Take a look <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
+          {t("workTakeALook")} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
         </span>
       )}
     </div>
@@ -53,6 +54,7 @@ function Text({ project, large }: { project: Project; large?: boolean }) {
 }
 
 export default function WorkList({ title, subtitle, projects }: Props) {
+  const { t } = useLanguage()
   const lead = projects.slice(0, 2)
   const [all, setAll] = useState(false)
   const rest = projects.slice(2, all ? undefined : 4)
@@ -71,7 +73,7 @@ export default function WorkList({ title, subtitle, projects }: Props) {
               className="group grid grid-cols-1 md:grid-cols-12 items-center gap-x-10 gap-y-5"
             >
               <div className={`md:col-span-7 ${i % 2 ? "md:order-2" : ""}`}>
-                <DeviceFrame variant={isWeb(project) ? (i % 2 ? "window" : "laptop") : (i % 2 ? "polaroid" : "poster")} src={project.image} alt={project.name} label={project.href ? "View project ↗" : undefined} />
+                <DeviceFrame variant={isWeb(project) ? (i % 2 ? "window" : "laptop") : (i % 2 ? "polaroid" : "poster")} src={project.image} alt={project.name} label={project.href ? t("workViewProject") : undefined} />
               </div>
               <div className="md:col-span-5">
                 <Text project={project} large />
@@ -85,7 +87,7 @@ export default function WorkList({ title, subtitle, projects }: Props) {
             {rest.map((project, ri) => (
               <ProjectLink key={project.name} project={project} className="group block">
                 <div className="mb-6 pt-2">
-                  <DeviceFrame variant={frameFor(project, ri)} src={project.image} alt={project.name} sizes="(max-width: 640px) 100vw, 480px" label={project.href ? "View ↗" : undefined} />
+                  <DeviceFrame variant={frameFor(project, ri)} src={project.image} alt={project.name} sizes="(max-width: 640px) 100vw, 480px" label={project.href ? t("workViewShort") : undefined} />
                 </div>
                 <Text project={project} />
               </ProjectLink>
@@ -94,7 +96,7 @@ export default function WorkList({ title, subtitle, projects }: Props) {
         )}
         {!all && hidden > 0 && (
           <div className="mt-14 text-center">
-            <button type="button" onClick={() => setAll(true)} className="btn-outline">Load more projects</button>
+            <button type="button" onClick={() => setAll(true)} className="btn-outline">{t("workLoadMore")}</button>
           </div>
         )}
       </div>
