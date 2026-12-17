@@ -123,7 +123,7 @@ export default function Footer({ variant, cta = true }: FooterProps = {}) {
           </div>
         </div>
 
-        <div className="meta mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 ps-14 md:ps-0 min-[1500px]:ps-0">
+        <div className="meta mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 pe-14 md:pe-0">
           <p>{"©"} 2026 Mohamed Dhia Arfa. {t("footerTunisia")}.</p>
           <LLink href="/privacy" className={item}>{t("footerPrivacyLink")}</LLink>
         </div>

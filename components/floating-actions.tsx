@@ -97,7 +97,7 @@ export default function FloatingActions() {
         onClick={() => setOpen(true)}
         aria-label={t("chatLauncher")}
         title={t("chatLauncher")}
-        className="fixed bottom-4 left-4 z-40 flex h-11 w-11 xl:left-1 min-[1400px]:left-2 2xl:left-4 items-center justify-center rounded-full bg-foreground text-background print:hidden"
+        className="fixed bottom-4 end-4 md:bottom-6 md:end-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-foreground text-background print:hidden"
       >
         <MessageCircle className="h-5 w-5" strokeWidth={1.75} aria-hidden />
       </button>
@@ -108,7 +108,7 @@ export default function FloatingActions() {
     <div
       role="dialog"
       aria-label={t("chatTitle")}
-      className="fixed bottom-4 left-4 z-[55] flex h-[min(70dvh,560px)] w-[calc(100vw-32px)] max-w-[400px] flex-col border border-foreground bg-background"
+      className="fixed bottom-4 end-4 md:bottom-6 md:end-6 z-[55] flex h-[min(70dvh,560px)] w-[calc(100vw-32px)] max-w-[400px] flex-col border border-foreground bg-background"
     >
       <div className="flex shrink-0 items-center justify-between border-b border-border ps-5 pe-4">
         <p className="font-display text-base font-semibold">{t("chatTitle")}</p>
