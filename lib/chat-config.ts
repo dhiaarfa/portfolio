@@ -3,9 +3,12 @@ import { startingPricesText } from "@/lib/pricing"
 import { personFactSheet } from "@/lib/identity"
 
 // Oct 2026: moved from OpenRouter (gpt-4o-mini) to Claude, called directly
-// through the Anthropic SDK (app/api/chat/route.ts). Override with
-// ANTHROPIC_CHAT_MODEL, e.g. "claude-haiku-5-5" for the cheapest option.
-export const CHAT_MODEL = process.env.ANTHROPIC_CHAT_MODEL ?? "claude-opus-5-5"
+// through the Anthropic SDK (app/api/chat/route.ts).
+// Dec 2026 audit: the default was claude-opus-5-5, the priciest tier, for a
+// short, tightly scoped FAQ assistant. Haiku 5.5 costs a fraction of that
+// per token and is plenty for 2-4 sentence answers from a fact sheet.
+// Override with ANTHROPIC_CHAT_MODEL on Vercel if you ever want more.
+export const CHAT_MODEL = process.env.ANTHROPIC_CHAT_MODEL ?? "claude-haiku-5-5"
 
 // Oct 2026: was a stale "1000+ participants" and a tool-first service list.
 // Figures now come from lib/profile.ts; the audience lines mirror the
