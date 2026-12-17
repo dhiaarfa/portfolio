@@ -2,6 +2,7 @@ import { safeJsonLd } from "@/lib/html-escape"
 import type { Metadata } from "next"
 import Navbar from "@/components/navbar-new"
 import Footer from "@/components/footer"
+import NewsletterSection from "@/components/newsletter-section"
 import FreebiesClient from "./FreebiesClient"
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/page-metadata"
 
@@ -22,6 +23,9 @@ export default function FreebiesPage() {
       <Navbar />
       <main id="main-content">
         <FreebiesClient />
+        {/* "Notify me" on the coming-soon card points here (Dec 2026 audit:
+            it pointed at the footer's book-a-call block). */}
+        <NewsletterSection />
       </main>
       <Footer />
     </div>

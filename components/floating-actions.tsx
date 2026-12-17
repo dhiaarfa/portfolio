@@ -378,10 +378,9 @@ export default function FloatingActions() {
           onClick={() => setChatOpen(true)}
           aria-label={t("chatLauncher")}
           title={t("chatLauncher")}
-          className="fixed bottom-5 left-4 md:left-6 z-50 inline-flex h-12 items-center gap-2 rounded-full bg-slate-900 px-3.5 text-sm font-semibold text-white shadow-lg ring-1 ring-white/10 transition-transform hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:bg-white dark:text-slate-900 dark:ring-black/10"
+          className="fixed bottom-5 left-4 md:left-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card/95 text-accent shadow-md backdrop-blur-sm transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <MessageCircle className="h-5 w-5" aria-hidden />
-          <span className="hidden sm:inline">{t("chatLauncher")}</span>
         </button>
       )}
 

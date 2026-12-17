@@ -383,7 +383,7 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   bookFreeConsultationCta: "Book a Free Consultation",
   getDesignInsights: "Get design & training insights",
   newsletterTagline: "One email a month with a template or a session plan. No spam.",
-  newsletterNoSpam: "No spam. Unsubscribe anytime.",
+  newsletterNoSpam: "No spam. Reply \"stop\" to any email and you are off the list.",
   newsletterBenefit1: "Free design templates",
   newsletterBenefit2: "Training frameworks",
   newsletterBenefit3: "Monthly project tips",
@@ -1181,6 +1181,13 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   navBehanceLabel: "Behance portfolio",
   navLinkedinLabel: "LinkedIn profile",
   navWhatsappLabel: "Chat on WhatsApp",
+
+  // Dec 2026 audit fixes
+  videoPlayLabel: "Play video: {{title}}",
+  videoLoadsFromYoutube: "Plays from YouTube",
+
+  // Dec 2026 audit fixes
+  newsletterEmailLabel: "Your email address",
 }
 
 export type TranslationKey = keyof typeof en

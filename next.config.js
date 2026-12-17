@@ -1,3 +1,31 @@
+/** Content-Security-Policy. Every outside host the site loads from:
+ *  - YouTube (privacy-enhanced embeds on /freebies, loaded on click) and
+ *    its thumbnails
+ *  - Google Sheets (library embed)
+ *  - simpleicons CDN (fallback brand icons)
+ *  - Vercel Blob storage (old hosted images)
+ *  - Vercel Analytics and Speed Insights (same origin in production,
+ *    va.vercel-scripts.com in previews)
+ *  Add a host here before using it, or the browser will block it. */
+const CSP = [
+  "default-src 'self'",
+  // next dev needs eval for fast refresh; production builds never do.
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"} https://va.vercel-scripts.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://cdn.simpleicons.org https://i.ytimg.com https://hebbkx1anhila5yf.public.blob.vercel-storage.com",
+  "font-src 'self' data:",
+  `connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com${process.env.NODE_ENV === "production" ? "" : " ws: wss:"}`,
+  "frame-src https://www.youtube-nocookie.com https://docs.google.com",
+  "media-src 'self'",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests",
+].join("; ")
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: false,
@@ -21,6 +49,8 @@ const nextConfig = {
         protocol: "https",
         hostname: "hebbkx1anhila5yf.public.blob.vercel-storage.com",
       },
+      // YouTube thumbnails for the click-to-load video previews.
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
     ],
   },
   
@@ -38,6 +68,9 @@ const nextConfig = {
       // and its dedicated body component are deleted; this redirect covers
       // any bookmark, backlink, or search-indexed URL still pointing at it.
       { source: "/case-study/meetup-pro", destination: "/work/meetup-pro", permanent: true },
+      // Dec 2026 audit: English has no prefix, so /en returned the 404 page.
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
       // Oct 2026: the client's name is ONE SPACE (was misspelled "Lone Space").
       { source: "/work/lone-space", destination: "/work/one-space", permanent: true },
       { source: "/:locale(fr|ar)/work/lone-space", destination: "/:locale/work/one-space", permanent: true },
@@ -101,11 +134,22 @@ const nextConfig = {
             value: "same-origin",
           },
           {
-            // Directives that cannot break rendering. A full script-src policy
-            // needs per-request nonces (proxy.ts), which would make every page
-            // dynamic; these close clickjacking, base-tag and form hijacking.
+            // Dec 2026 audit: the policy had no script-src or default-src, so
+            // it could not stop an injected script from loading code from, or
+            // sending data to, another site. It now allowlists every outside
+            // host the site really uses. 'unsafe-inline' stays for scripts
+            // because Next.js streams page data in inline scripts; removing
+            // it needs per-request nonces, which would make every page
+            // dynamic (slower, and paid server time on every view).
             key: "Content-Security-Policy",
-            value: "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests",
+            value: CSP,
+          },
+          {
+            // Vercel serves pages with "Access-Control-Allow-Origin: *". Pages
+            // are public anyway, but there is no reason to invite other sites
+            // to read them from a visitor's browser.
+            key: "Access-Control-Allow-Origin",
+            value: "https://www.dhia-portfolio.com",
           },
         ],
       },

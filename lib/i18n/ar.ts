@@ -354,7 +354,7 @@ homeWhoIHelp3: "الشركات والمؤسسات، في تونس أو خارج�
   bookFreeConsultationCta: "حجز استشارة مجانية",
   getDesignInsights: "آخر أخبار التصميم والتدريب",
   newsletterTagline: "رسالة واحدة في الشهر فيها قالب أو خطة جلسة. بلا رسائل مزعجة.",
-  newsletterNoSpam: "بدون إزعاج. إلغاء الاشتراك متاح في أي وقت.",
+  newsletterNoSpam: "بدون إزعاج. ردّ بكلمة «توقف» على أي رسالة ولن تصلك رسائل أخرى.",
   newsletterBenefit1: "قوالب تصميم مجانية",
   newsletterBenefit2: "أطر التدريب",
   newsletterBenefit3: "نصائح مشاريع شهرية",
@@ -1145,4 +1145,11 @@ homeWhoIHelp3: "الشركات والمؤسسات، في تونس أو خارج�
   navBehanceLabel: "معرض الأعمال على Behance",
   navLinkedinLabel: "الملف الشخصي على LinkedIn",
   navWhatsappLabel: "تواصل عبر واتساب",
+
+  // Dec 2026 audit fixes
+  videoPlayLabel: "تشغيل الفيديو: {{title}}",
+  videoLoadsFromYoutube: "يُشغَّل من YouTube",
+
+  // Dec 2026 audit fixes
+  newsletterEmailLabel: "بريدك الإلكتروني",
 }
