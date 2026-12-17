@@ -7,21 +7,21 @@ export const workContent: Record<string, Record<WorkContentLocale, string>> = {
 
 ## The brief
 
-The client needed an identity that reads **local and inviting** but not cheap: gold accents, cream backgrounds, and typography that feels crafted. Social content was being posted daily, so the system had to be easy to reuse, not a one-off export.
+The client needed an identity that reads **local and inviting** but not cheap: gold tones and typography that feels crafted. Social content was being posted daily, so the system had to be easy to reuse, not a one-off export.
 
 ## The approach
 
-I started with a **wordmark-first direction**: a serif-leaning logotype that feels hand-crafted, paired with a simple monogram for small sizes (cup sleeves, profile avatars). Gold became the accent, not the background, so photography and food still lead the feed.
+I started with a **wordmark-first direction**: a serif-leaning logotype that feels hand-crafted, set on a light plate so it stays readable on any background, from a cup sleeve to a profile picture. In the campaigns a large Arabic headline and the dish lead; the logo stays small at the top.
 
-Color roles were locked early: cream for backgrounds, deep brown for text, gold for highlights and CTAs. Every social template uses the same grid, type sizes, and margin rules so the feed reads as one brand when you scroll.
+Mustard gold is the base colour. Seasonal campaigns may change the background, royal blue for Ramadan, while the logo position, the white Arabic headline and the food photography stay the same. Every social template uses the same grid, type sizes and margin rules so the feed reads as one brand when you scroll.
 
 ## The system in use
 
 ![Speranza Café packaging and social post design](/images/speranza-benna.jpg)
 
-Packaging and promo posts share the same type hierarchy. Seasonal campaigns (Ramadan, summer drinks) swap photography but keep the frame, logo placement, and accent color.
+The two posts at the top come from the same system: the everyday gold version and the Ramadan version in royal blue. The background changes; the layout, the headline style and the logo placement do not.
 
-![Speranza Café pasta product packaging design](/images/speranza-pasta.jpg)
+![Speranza logo: the name on a light plate across a dark ring lettered Restaurant and Coffee, on mustard gold](/images/445771850-916829483581375-1053755579034856379-n.png)
 
 ## Outcome
 
@@ -33,28 +33,26 @@ Locking the system this early meant prioritizing **consistency over experimentat
 
 ## What I'd do differently
 
-Video wasn't part of the original brief, and Instagram has shifted toward it since. If I revisited this today, I'd build a short set of Reel/Story motion templates alongside the static system from day one instead of retrofitting them later.
-
-**Tools:** Adobe Illustrator, Photoshop, InDesign · **Full set:** [Behance](https://www.behance.net/dhiaa)`,
+Video wasn't part of the original brief, and Instagram has shifted toward it since. If I revisited this today, I'd build a short set of Reel/Story motion templates alongside the static system from day one instead of retrofitting them later.`,
     fr: `Speranza est un café tunisien qui voulait se sentir chaleureux, premium et reconnaissable sur Instagram avant même que quiconque ne franchisse la porte. Le brief n'était pas « faire un joli logo ». Il s'agissait de construire un système qui fonctionne sur les tasses, les sacs, les publications et les promotions sans donner l'impression de cinq marques différentes.
 
 ## Le brief
 
-Le client avait besoin d'une identité qui se lise comme **locale et chaleureuse** sans paraître bon marché : des touches dorées, des fonds crème, et une typographie qui donne une impression d'artisanat. Le contenu réseaux sociaux était publié quotidiennement, le système devait donc être facile à réutiliser, pas un export ponctuel.
+Le client avait besoin d'une identité qui se lise comme **locale et chaleureuse** sans paraître bon marché : des tons dorés et une typographie qui donne une impression d'artisanat. Le contenu réseaux sociaux était publié quotidiennement, le système devait donc être facile à réutiliser, pas un export ponctuel.
 
 ## L'approche
 
-J'ai commencé par une **direction centrée sur le logotype** : une typographie à empattements donnant une impression artisanale, associée à un monogramme simple pour les petits formats (manchons de tasses, avatars de profil). L'or est devenu l'accent, pas le fond, pour que la photographie et la nourriture restent au centre du feed.
+J'ai commencé par une **direction centrée sur le logotype** : une typographie à empattements donnant une impression artisanale, posée sur une plaque claire pour rester lisible sur tous les fonds, du manchon de tasse à la photo de profil. Dans les campagnes, un grand titre en arabe et le plat passent en premier ; le logo reste petit, en haut.
 
-Les rôles de couleur ont été fixés tôt : crème pour les fonds, brun profond pour le texte, or pour les accents et les appels à l'action. Chaque template réseaux sociaux utilise la même grille, les mêmes tailles de police et les mêmes marges, pour que le feed se lise comme une seule marque au défilement.
+Le doré moutarde est la couleur de base. Les campagnes saisonnières peuvent changer le fond, bleu roi pour Ramadan, tandis que la place du logo, le titre blanc en arabe et la photo culinaire ne bougent pas. Chaque template réseaux sociaux utilise la même grille, les mêmes tailles de police et les mêmes marges, pour que le feed se lise comme une seule marque au défilement.
 
 ## Le système en usage
 
 ![Design d'emballage et de publications promotionnelles Speranza Café](/images/speranza-benna.jpg)
 
-Les publications d'emballage et de promotion partagent la même hiérarchie typographique. Les campagnes saisonnières (Ramadan, boissons d'été) changent de photographie tout en gardant le cadre, l'emplacement du logo et la couleur d'accent.
+Les deux publications en haut de page viennent du même système : la version dorée du quotidien et la version Ramadan en bleu roi. Le fond change ; la mise en page, le style du titre et la place du logo ne changent pas.
 
-![Design d'emballage du produit pâtes Speranza Café](/images/speranza-pasta.jpg)
+![Logo Speranza : le nom sur une plaque claire, en travers d'un anneau portant Restaurant et Coffee, sur fond doré moutarde](/images/445771850-916829483581375-1053755579034856379-n.png)
 
 ## Résultat
 
@@ -66,28 +64,26 @@ Verrouiller le système aussi tôt a signifié privilégier **la cohérence à l
 
 ## Ce que je ferais différemment
 
-La vidéo ne faisait pas partie du brief initial, et Instagram a depuis évolué dans cette direction. Si je reprenais ce projet aujourd'hui, je construirais dès le départ un petit ensemble de templates animés pour Reels/Stories aux côtés du système statique, plutôt que de les ajouter après coup.
-
-**Outils :** Adobe Illustrator, Photoshop, InDesign · **Ensemble complet :** [Behance](https://www.behance.net/dhiaa)`,
+La vidéo ne faisait pas partie du brief initial, et Instagram a depuis évolué dans cette direction. Si je reprenais ce projet aujourd'hui, je construirais dès le départ un petit ensemble de templates animés pour Reels/Stories aux côtés du système statique, plutôt que de les ajouter après coup.`,
     ar: `سبيرانزا هو مقهى تونسي أراد أن يبدو دافئاً وراقياً ومميّزاً على إنستغرام حتى قبل أن يدخل أحد من بابه. لم يكن الطلب "اصنع شعاراً جميلاً"، بل بناء نظام يعمل على الأكواب والأكياس والمنشورات والعروض دون أن يبدو وكأنه خمس علامات تجارية مختلفة.
 
 ## البداية
 
-احتاج العميل إلى هوية توحي **بالطابع المحلي والدافئ** دون أن تبدو رخيصة: لمسات ذهبية، خلفيات كريمية، وخط طباعي يوحي بالحرفية. كان المحتوى يُنشر يومياً على وسائل التواصل، لذا كان النظام يجب أن يكون سهل إعادة الاستخدام، وليس تصميماً لمرة واحدة.
+احتاج العميل إلى هوية توحي **بالطابع المحلي والدافئ** دون أن تبدو رخيصة: درجات ذهبية وخط طباعي يوحي بالحرفية. كان المحتوى يُنشر يومياً على وسائل التواصل، لذا كان النظام يجب أن يكون سهل إعادة الاستخدام، وليس تصميماً لمرة واحدة.
 
 ## المقاربة
 
-بدأت باتجاه **يعتمد على الشعار النصي أولاً**: خط بذيول (serif) يوحي بالصنع اليدوي، مقروناً برمز مبسّط للأحجام الصغيرة (أغطية الأكواب، صور الملف الشخصي). أصبح الذهبي لوناً مكمّلاً وليس خلفية، حتى تبقى الصور والمأكولات في مقدمة الموجز.
+بدأت باتجاه **يعتمد على الشعار النصي أولاً**: خط بذيول (serif) يوحي بالصنع اليدوي، موضوع على لوحة فاتحة ليبقى مقروءاً على أي خلفية، من غلاف الكوب إلى صورة الملف الشخصي. في الحملات يتقدّم عنوان عربي كبير والطبق نفسه، ويبقى الشعار صغيراً في الأعلى.
 
-تم تحديد أدوار الألوان مبكراً: الكريمي للخلفيات، البني الغامق للنصوص، والذهبي للتمييز وأزرار الدعوة إلى الإجراء. يستخدم كل قالب لوسائل التواصل نفس الشبكة وأحجام الخط وقواعد الهوامش، بحيث يبدو الموجز كعلامة واحدة عند التصفح.
+اللون الأساسي هو الذهبي الخردلي. يمكن للحملات الموسمية تغيير الخلفية، كالأزرق الملكي في رمضان، بينما يبقى موضع الشعار والعنوان العربي الأبيض وصورة الطبق كما هي. يستخدم كل قالب لوسائل التواصل نفس الشبكة وأحجام الخط وقواعد الهوامش، بحيث يبدو الموجز كعلامة واحدة عند التصفح.
 
 ## النظام قيد الاستخدام
 
 ![تصميم تغليف ومنشورات ترويجية لعلامة Speranza Café](/images/speranza-benna.jpg)
 
-تشترك منشورات التغليف والترويج في نفس التسلسل الهرمي للخط. تُغيّر الحملات الموسمية (رمضان، مشروبات الصيف) الصور مع الحفاظ على الإطار وموضع الشعار واللون المميز.
+المنشوران في أعلى الصفحة من النظام نفسه: النسخة الذهبية اليومية ونسخة رمضان بالأزرق الملكي. تتغيّر الخلفية، ولا يتغيّر التخطيط ولا أسلوب العنوان ولا موضع الشعار.
 
-![تصميم تغليف منتج المعكرونة لعلامة Speranza Café](/images/speranza-pasta.jpg)
+![شعار Speranza: الاسم على لوحة فاتحة فوق حلقة داكنة مكتوب عليها Restaurant وCoffee على خلفية ذهبية](/images/445771850-916829483581375-1053755579034856379-n.png)
 
 ## النتيجة
 
@@ -99,29 +95,27 @@ La vidéo ne faisait pas partie du brief initial, et Instagram a depuis évolué
 
 ## ما كنت سأفعله بشكل مختلف
 
-لم يكن الفيديو جزءاً من الطلب الأصلي، وقد تحوّل إنستغرام نحوه أكثر منذ ذلك الحين. لو أعدت هذا المشروع اليوم، لبنيت مجموعة صغيرة من قوالب الحركة لـ Reels/Stories منذ اليوم الأول إلى جانب النظام الثابت، بدلاً من إضافتها لاحقاً.
-
-**الأدوات:** Adobe Illustrator، Photoshop، InDesign · **المجموعة الكاملة:** [Behance](https://www.behance.net/dhiaa)`,
+لم يكن الفيديو جزءاً من الطلب الأصلي، وقد تحوّل إنستغرام نحوه أكثر منذ ذلك الحين. لو أعدت هذا المشروع اليوم، لبنيت مجموعة صغيرة من قوالب الحركة لـ Reels/Stories منذ اليوم الأول إلى جانب النظام الثابت، بدلاً من إضافتها لاحقاً.`,
   },
 
   "one-space": {
-    en: `ONE SPACE is a creative studio that wanted a **luxurious gold identity** without looking generic. The mark needed to work on dark backgrounds, foil stationery, and digital proposals.
+    en: `ONE SPACE is a creative studio that wanted a **luxurious gold identity** without looking generic. The mark needed to work on dark backgrounds, printed stationery, and digital proposals.
 
 ## The brief
 
-Create a full identity: logotype, monogram, business cards, letterhead, and social headers. The client wanted something that feels **premium and minimal**, not loud.
+Create a full identity: logotype, monogram, business cards and letterhead. The client wanted something that feels **premium and minimal**, not loud.
 
 ## The logo-mark
 
 I designed a **combination mark**: a geometric monogram paired with a refined wordmark. Gold is used as a spot color for print and as a flat metallic tone for digital. Light and dark versions were built from day one so the logo never gets forced onto the wrong background.
 
-![ONE SPACE logo in gold, light and dark variants](/images/one-space-gold.png)
+![White ONE SPACE logo, two stacked words inside an open square, on a gold background](/images/one-space-gold.png)
 
 ## Stationery & print
 
 Business cards and letterhead use the same spacing system: generous margins, one accent line, monogram as a subtle watermark on letterhead. Print specs were documented so reprints stay consistent.
 
-![ONE SPACE business cards and letterhead mockup](/images/one-space-cards.jpg)
+![Seven ONE SPACE business cards in black, white and gold arranged in a circle](/images/one-space-cards.jpg)
 
 ![ONE SPACE brand stationery mockup](/images/one-space-mockup.jpg)
 
@@ -135,26 +129,24 @@ A metallic gold system reads beautifully in print, but flat digital gold doesn't
 
 ## What I'd do differently
 
-I'd test the digital gold tone against a wider range of phone screens and lighting conditions earlier, before finalizing it as the single digital spec, rather than relying mostly on my own monitor during design.
-
-**Tools:** Illustrator, Photoshop, InDesign · **Full set:** [Behance](https://www.behance.net/dhiaa)`,
-    fr: `ONE SPACE est un studio créatif qui voulait une **identité dorée et luxueuse** sans paraître générique. La marque devait fonctionner sur fonds sombres, papeterie dorée à chaud, et propositions numériques.
+I'd test the digital gold tone against a wider range of phone screens and lighting conditions earlier, before finalizing it as the single digital spec, rather than relying mostly on my own monitor during design.`,
+    fr: `ONE SPACE est un studio créatif qui voulait une **identité dorée et luxueuse** sans paraître générique. La marque devait fonctionner sur fonds sombres, papeterie imprimée et propositions numériques.
 
 ## Le brief
 
-Créer une identité complète : logotype, monogramme, cartes de visite, en-tête de lettre et bannières réseaux sociaux. Le client voulait quelque chose de **premium et minimal**, pas tapageur.
+Créer une identité complète : logotype, monogramme, cartes de visite et en-tête de lettre. Le client voulait quelque chose de **premium et minimal**, pas tapageur.
 
 ## Le logo
 
 J'ai conçu une **marque combinée** : un monogramme géométrique associé à un logotype raffiné. L'or est utilisé comme couleur d'accompagnement pour l'impression et comme ton métallique plat pour le numérique. Des versions claires et sombres ont été créées dès le départ pour que le logo ne soit jamais forcé sur le mauvais fond.
 
-![Logo ONE SPACE en doré, versions claire et sombre](/images/one-space-gold.png)
+![Logo ONE SPACE blanc, deux mots superposés dans un carré ouvert, sur fond doré](/images/one-space-gold.png)
 
 ## Papeterie et impression
 
 Les cartes de visite et l'en-tête de lettre utilisent le même système d'espacement : marges généreuses, une ligne d'accent, monogramme en filigrane discret sur l'en-tête. Les spécifications d'impression ont été documentées pour que les réimpressions restent cohérentes.
 
-![Maquette de cartes de visite et papier à en-tête ONE SPACE](/images/one-space-cards.jpg)
+![Cartes de visite ONE SPACE noires, blanches et dorée disposées en cercle](/images/one-space-cards.jpg)
 
 ![Maquette d'identité de marque ONE SPACE](/images/one-space-mockup.jpg)
 
@@ -168,26 +160,24 @@ Un système doré métallique est magnifique à l'impression, mais l'or numériq
 
 ## Ce que je ferais différemment
 
-Je testerais le ton d'or numérique sur un plus large éventail d'écrans de téléphone et de conditions d'éclairage plus tôt, avant de le finaliser comme spécification numérique unique, plutôt que de me fier surtout à mon propre écran pendant la conception.
-
-**Outils :** Illustrator, Photoshop, InDesign · **Ensemble complet :** [Behance](https://www.behance.net/dhiaa)`,
+Je testerais le ton d'or numérique sur un plus large éventail d'écrans de téléphone et de conditions d'éclairage plus tôt, avant de le finaliser comme spécification numérique unique, plutôt que de me fier surtout à mon propre écran pendant la conception.`,
     ar: `ONE SPACE هو استوديو إبداعي أراد **هوية ذهبية فاخرة** دون أن تبدو عامة. كان يجب أن يعمل الشعار على الخلفيات الداكنة، والقرطاسية المطبوعة بالرقائق الذهبية، والعروض الرقمية.
 
 ## البداية
 
-إنشاء هوية كاملة: شعار نصي، رمز مختصر، بطاقات عمل، ترويسة رسائل، وبانرات لوسائل التواصل. أراد العميل شيئاً **فاخراً وبسيطاً**، وليس صاخباً.
+إنشاء هوية كاملة: شعار نصي، رمز مختصر، بطاقات عمل وترويسة رسائل. أراد العميل شيئاً **فاخراً وبسيطاً**، وليس صاخباً.
 
 ## الشعار
 
 صممت **علامة مركّبة**: رمزاً هندسياً مقروناً بشعار نصي أنيق. يُستخدم الذهبي كلون مباشر للطباعة وكدرجة معدنية مسطحة للاستخدام الرقمي. تم تصميم نسختين فاتحة وداكنة منذ البداية حتى لا يُفرض الشعار أبداً على خلفية غير مناسبة.
 
-![شعار ONE SPACE بالذهبي مع نسختيه الفاتحة والداكنة](/images/one-space-gold.png)
+![شعار ONE SPACE أبيض، كلمتان داخل مربع مفتوح، على خلفية ذهبية](/images/one-space-gold.png)
 
 ## القرطاسية والطباعة
 
 تستخدم بطاقات العمل وترويسة الرسائل نفس نظام التباعد: هوامش سخية، خط تمييز واحد، ورمز مختصر كعلامة مائية خفيفة على الترويسة. تم توثيق مواصفات الطباعة حتى تبقى إعادة الطباعة متسقة.
 
-![نموذج بطاقات العمل وترويسة الرسائل لعلامة ONE SPACE](/images/one-space-cards.jpg)
+![بطاقات عمل ONE SPACE بالأسود والأبيض والذهبي مرتّبة في دائرة](/images/one-space-cards.jpg)
 
 ![نموذج هوية العلامة التجارية ONE SPACE](/images/one-space-mockup.jpg)
 
@@ -201,9 +191,7 @@ Je testerais le ton d'or numérique sur un plus large éventail d'écrans de té
 
 ## ما كنت سأفعله بشكل مختلف
 
-كنت سأختبر الدرجة الذهبية الرقمية على مجموعة أوسع من شاشات الهواتف وظروف الإضاءة مبكراً، قبل اعتمادها كمواصفة رقمية وحيدة، بدلاً من الاعتماد بشكل أساسي على شاشتي الخاصة أثناء التصميم.
-
-**الأدوات:** Illustrator، Photoshop، InDesign · **المجموعة الكاملة:** [Behance](https://www.behance.net/dhiaa)`,
+كنت سأختبر الدرجة الذهبية الرقمية على مجموعة أوسع من شاشات الهواتف وظروف الإضاءة مبكراً، قبل اعتمادها كمواصفة رقمية وحيدة، بدلاً من الاعتماد بشكل أساسي على شاشتي الخاصة أثناء التصميم.`,
   },
 
   "tafani-travel": {
@@ -231,9 +219,7 @@ Travel branding leans hard on palm trees, sunsets, and postcard imagery, I delib
 
 ## What I'd do differently
 
-I'd introduce a secondary graphic motif earlier, something distinct enough to signal "travel" at a glance without leaning on cliché imagery, rather than asking the typography and color alone to carry that signal.
-
-**Tools:** Illustrator, Figma, Photoshop · **Full set:** [Behance](https://www.behance.net/dhiaa)`,
+I'd introduce a secondary graphic motif earlier, something distinct enough to signal "travel" at a glance without leaning on cliché imagery, rather than asking the typography and color alone to carry that signal.`,
     fr: `Tafani Travel avait besoin d'une marque qui se lise comme **digne de confiance et moderne** sur un écran de téléphone comme sur des offres imprimées. Les acheteurs de voyages décident vite ; le logo doit paraître stable, pas tendance pour seulement six mois.
 
 ## Le brief
@@ -258,9 +244,7 @@ L'image de marque du voyage s'appuie fortement sur les palmiers, les couchers de
 
 ## Ce que je ferais différemment
 
-J'introduirais un motif graphique secondaire plus tôt, quelque chose d'assez distinct pour signaler « voyage » d'un coup d'œil sans s'appuyer sur une imagerie clichée, plutôt que de demander à la typographie et à la couleur seules de porter ce signal.
-
-**Outils :** Illustrator, Figma, Photoshop · **Ensemble complet :** [Behance](https://www.behance.net/dhiaa)`,
+J'introduirais un motif graphique secondaire plus tôt, quelque chose d'assez distinct pour signaler « voyage » d'un coup d'œil sans s'appuyer sur une imagerie clichée, plutôt que de demander à la typographie et à la couleur seules de porter ce signal.`,
     ar: `احتاجت تفاني ترافل إلى شعار يبدو **موثوقاً وعصرياً** على شاشة الهاتف كما على العروض المطبوعة. يتخذ مشترو خدمات السفر قراراتهم بسرعة؛ لذا يجب أن يبدو الشعار ثابتاً، وليس مواكباً للموضة لستة أشهر فقط.
 
 ## البداية
@@ -285,9 +269,7 @@ J'introduirais un motif graphique secondaire plus tôt, quelque chose d'assez di
 
 ## ما كنت سأفعله بشكل مختلف
 
-كنت سأقدّم عنصراً بصرياً ثانوياً في وقت أبكر، شيئاً مميزاً بما يكفي للإيحاء بـ"السفر" من النظرة الأولى دون الاعتماد على صور مبتذلة، بدلاً من ترك الخط واللون وحدهما يحملان هذه الإشارة.
-
-**الأدوات:** Illustrator، Figma، Photoshop · **المجموعة الكاملة:** [Behance](https://www.behance.net/dhiaa)`,
+كنت سأقدّم عنصراً بصرياً ثانوياً في وقت أبكر، شيئاً مميزاً بما يكفي للإيحاء بـ"السفر" من النظرة الأولى دون الاعتماد على صور مبتذلة، بدلاً من ترك الخط واللون وحدهما يحملان هذه الإشارة.`,
   },
 
   "meetup-pro": {
@@ -305,7 +287,7 @@ I built a **campaign identity** around bold type, high contrast, and repeatable 
 
 ## Outcome
 
-Strong social traction and **sold-out attendance**. Visuals were reused for follow-up editions because the system was template-based, not one-off exports. For the full event breakdown, see the [detailed MeetUp Pro case study](/case-study/meetup-pro).
+Strong social traction and **sold-out attendance**. Visuals were reused for follow-up editions because the system was template-based, not one-off exports.
 
 ## Trade-off
 
@@ -313,9 +295,7 @@ With a tight timeline and a growing speaker lineup, I built one flexible templat
 
 ## What I'd do differently
 
-With more lead time, I'd design two or three template variants instead of one, so the feed reads as consistent without individual posts starting to look interchangeable by the third week of the countdown.
-
-**Tools:** Illustrator, Photoshop, Canva · **Full set:** [Behance](https://www.behance.net/dhiaa)`,
+With more lead time, I'd design two or three template variants instead of one, so the feed reads as consistent without individual posts starting to look interchangeable by the third week of the countdown.`,
     fr: `MeetUp Pro 1.0 était un **événement de networking pour jeunes** qui devait vendre des billets via les réseaux sociaux avant même que quiconque ne voie le lieu. Les visuels devaient paraître dynamiques, crédibles et partageables.
 
 ## Le brief
@@ -330,7 +310,7 @@ J'ai construit une **identité de campagne** autour d'une typographie audacieuse
 
 ## Résultat
 
-Forte traction sur les réseaux sociaux et **événement complet**. Les visuels ont été réutilisés pour les éditions suivantes car le système était basé sur des templates, pas sur des exports ponctuels. Pour le détail complet de l'événement, voir [l'étude de cas complète de MeetUp Pro](/case-study/meetup-pro).
+Forte traction sur les réseaux sociaux et **événement complet**. Les visuels ont été réutilisés pour les éditions suivantes car le système était basé sur des templates, pas sur des exports ponctuels.
 
 ## Compromis
 
@@ -338,9 +318,7 @@ Avec un délai serré et une liste d'intervenants en croissance, j'ai construit 
 
 ## Ce que je ferais différemment
 
-Avec plus de délai, je concevrais deux ou trois variantes de template plutôt qu'une seule, pour que le feed reste cohérent sans que les publications individuelles commencent à paraître interchangeables dès la troisième semaine du compte à rebours.
-
-**Outils :** Illustrator, Photoshop, Canva · **Ensemble complet :** [Behance](https://www.behance.net/dhiaa)`,
+Avec plus de délai, je concevrais deux ou trois variantes de template plutôt qu'une seule, pour que le feed reste cohérent sans que les publications individuelles commencent à paraître interchangeables dès la troisième semaine du compte à rebours.`,
     ar: `ميت أب برو 1.0 كانت **فعالية تواصل للشباب** احتاجت إلى بيع التذاكر عبر وسائل التواصل الاجتماعي قبل أن يرى أحد المكان فعلياً. كان يجب أن تبدو التصاميم حيوية وموثوقة وقابلة للمشاركة.
 
 ## البداية
@@ -355,7 +333,7 @@ Avec plus de délai, je concevrais deux ou trois variantes de template plutôt q
 
 ## النتيجة
 
-تفاعل قوي على وسائل التواصل الاجتماعي و**نفاد كامل للتذاكر**. أُعيد استخدام التصاميم في الإصدارات اللاحقة لأن النظام كان قائماً على القوالب، وليس على تصاميم لمرة واحدة. لتفاصيل الفعالية الكاملة، انظر [دراسة الحالة الكاملة لـ MeetUp Pro](/case-study/meetup-pro).
+تفاعل قوي على وسائل التواصل الاجتماعي و**نفاد كامل للتذاكر**. أُعيد استخدام التصاميم في الإصدارات اللاحقة لأن النظام كان قائماً على القوالب، وليس على تصاميم لمرة واحدة.
 
 ## المقايضة
 
@@ -363,9 +341,7 @@ Avec plus de délai, je concevrais deux ou trois variantes de template plutôt q
 
 ## ما كنت سأفعله بشكل مختلف
 
-مع وقت أطول، كنت سأصمم متغيّرين أو ثلاثة من القالب بدلاً من واحد، حتى يبقى الموجز متسقاً دون أن تبدأ المنشورات الفردية بالتشابه بحلول الأسبوع الثالث من العد التنازلي.
-
-**الأدوات:** Illustrator، Photoshop، Canva · **المجموعة الكاملة:** [Behance](https://www.behance.net/dhiaa)`,
+مع وقت أطول، كنت سأصمم متغيّرين أو ثلاثة من القالب بدلاً من واحد، حتى يبقى الموجز متسقاً دون أن تبدأ المنشورات الفردية بالتشابه بحلول الأسبوع الثالث من العد التنازلي.`,
   },
 
   "traveltodo-campaign": {
@@ -379,9 +355,9 @@ Seasonal travel promotion: large-format outdoor mockup, print poster, and feed a
 
 One **master layout grid**: headline zone, image window, logo lockup, CTA bar. The same grid scales from billboard proportion to square social. Mockups were used to sell the concept before print spend.
 
-![TravelToDo campaign billboard mockup at 48x14 ft](/images/billboard-48x14-ft-mockup-3.jpeg)
+![TravelTodo campaign billboard mockup at 48x14 ft](/images/billboard-48x14-ft-mockup-3.jpeg)
 
-![TravelToDo campaign poster design](/images/affiche-traveltodo.jpg)
+![TravelTodo poster: a suitcase and a laptop on mossy rocks under an Arabic slogan](/images/affiche-traveltodo.jpg)
 
 ## Outcome
 
@@ -393,9 +369,7 @@ Using one master grid across every format made client approval fast and kept the
 
 ## What I'd do differently
 
-I'd bring format-specific crops into the client review earlier instead of scaling one approved layout across every size, a billboard can carry one bold statement; a feed post can carry more detail. Treating them identically left some value on the table in both directions.
-
-**Tools:** Photoshop, Illustrator · **Full set:** [Behance](https://www.behance.net/dhiaa)`,
+I'd bring format-specific crops into the client review earlier instead of scaling one approved layout across every size, a billboard can carry one bold statement; a feed post can carry more detail. Treating them identically left some value on the table in both directions.`,
     fr: `TravelTodo avait besoin d'**un seul langage de campagne** sur panneau d'affichage, affiche et Instagram. Sans système, l'affichage extérieur et les réseaux sociaux auraient donné l'impression de deux marques distinctes.
 
 ## Le brief
@@ -406,9 +380,9 @@ Promotion de voyage saisonnière : maquette d'affichage grand format, affiche im
 
 Une **grille maîtresse unique** : zone de titre, fenêtre image, bloc-logo, barre d'appel à l'action. La même grille s'adapte du format panneau d'affichage au format carré des réseaux sociaux. Des maquettes ont servi à vendre le concept avant l'engagement des dépenses d'impression.
 
-![Maquette de panneau d'affichage TravelToDo (48x14 pieds)](/images/billboard-48x14-ft-mockup-3.jpeg)
+![Maquette de panneau d'affichage TravelTodo (48x14 pieds)](/images/billboard-48x14-ft-mockup-3.jpeg)
 
-![Affiche de campagne TravelToDo](/images/affiche-traveltodo.jpg)
+![Affiche TravelTodo : une valise et un ordinateur posés sur des rochers sous un slogan en arabe](/images/affiche-traveltodo.jpg)
 
 ## Résultat
 
@@ -420,9 +394,7 @@ Utiliser une grille maîtresse unique sur chaque format a rendu la validation cl
 
 ## Ce que je ferais différemment
 
-J'apporterais des recadrages spécifiques à chaque format plus tôt dans la revue client, plutôt que de simplement redimensionner une seule mise en page validée pour chaque taille : un panneau d'affichage peut porter un seul message fort ; une publication de feed peut porter plus de détail. Les traiter de façon identique a laissé de la valeur inexploitée dans les deux sens.
-
-**Outils :** Photoshop, Illustrator · **Ensemble complet :** [Behance](https://www.behance.net/dhiaa)`,
+J'apporterais des recadrages spécifiques à chaque format plus tôt dans la revue client, plutôt que de simplement redimensionner une seule mise en page validée pour chaque taille : un panneau d'affichage peut porter un seul message fort ; une publication de feed peut porter plus de détail. Les traiter de façon identique a laissé de la valeur inexploitée dans les deux sens.`,
     ar: `احتاجت ترافل تودو إلى **مظهر حملة واحد** عبر اللوحة الإعلانية والملصق وإنستغرام. فبدون نظام موحّد، كانت الإعلانات الخارجية ووسائل التواصل ستبدوان كعلامتين تجاريتين منفصلتين.
 
 ## البداية
@@ -433,9 +405,9 @@ J'apporterais des recadrages spécifiques à chaque format plus tôt dans la rev
 
 شبكة رئيسية **واحدة**: منطقة العنوان، نافذة الصورة، كتلة الشعار، شريط الدعوة إلى الإجراء. تتوسّع نفس الشبكة من نسبة اللوحة الإعلانية إلى المربع الخاص بوسائل التواصل. استُخدمت النماذج لبيع الفكرة قبل الالتزام بتكاليف الطباعة.
 
-![نموذج لوحة إعلانية لحملة TravelToDo بمقاس 48×14 قدم](/images/billboard-48x14-ft-mockup-3.jpeg)
+![نموذج لوحة إعلانية لحملة TravelTodo بمقاس 48×14 قدم](/images/billboard-48x14-ft-mockup-3.jpeg)
 
-![ملصق حملة TravelToDo الإعلانية](/images/affiche-traveltodo.jpg)
+![ملصق TravelTodo: حقيبة سفر وحاسوب على صخور تحت شعار عربي](/images/affiche-traveltodo.jpg)
 
 ## النتيجة
 
@@ -447,13 +419,11 @@ J'apporterais des recadrages spécifiques à chaque format plus tôt dans la rev
 
 ## ما كنت سأفعله بشكل مختلف
 
-كنت سأعرض قصاصات خاصة بكل صيغة في مراجعة العميل في وقت أبكر بدلاً من مجرد تكبير أو تصغير تخطيط واحد معتمد لكل حجم؛ فاللوحة الإعلانية يمكنها حمل رسالة جريئة واحدة، بينما يمكن لمنشور الموجز حمل تفاصيل أكثر. أدت معاملتهما بنفس الطريقة إلى ترك قيمة غير مستغلة في الاتجاهين.
-
-**الأدوات:** Photoshop، Illustrator · **المجموعة الكاملة:** [Behance](https://www.behance.net/dhiaa)`,
+كنت سأعرض قصاصات خاصة بكل صيغة في مراجعة العميل في وقت أبكر بدلاً من مجرد تكبير أو تصغير تخطيط واحد معتمد لكل حجم؛ فاللوحة الإعلانية يمكنها حمل رسالة جريئة واحدة، بينما يمكن لمنشور الموجز حمل تفاصيل أكثر. أدت معاملتهما بنفس الطريقة إلى ترك قيمة غير مستغلة في الاتجاهين.`,
   },
 
   digimytch: {
-    en: `DigiMyTech Talent Hub is my **PFE capstone** (Licence MDW, ISET Sousse): a full-stack, AI-powered talent platform built solo in **97 days** at Digimytch SUARL, Ariana. It accompanies Tunisian job seekers from CV creation through interview simulation, with AI embedded at every step, not bolted on as a chat widget. **Graduated with highest honors (Mention Très Bien).**
+    en: `DigiMyTech Talent Hub is my **PFE capstone** (Licence MDW, ISET Sousse): a full-stack, AI-powered talent platform built solo between **February and May 2026** at Digimytch SUARL, Ariana. It accompanies Tunisian job seekers from CV creation through interview simulation, with AI embedded at every step, not bolted on as a chat widget. **Graduated with highest honors (Mention Très Bien).**
 
 ## Context & problem
 
@@ -487,7 +457,7 @@ Three-tier architecture: **Next.js 15 + React 19 + Tailwind** (presentation), **
 
 AI layer: **Vercel AI SDK v4** streaming to **OpenRouter Free** models, Kimi K2.6 for CV, Gemma 4 26B for cover letters, Llama 3.3 70B for interviews. Each Server Action validates JWT before calling OpenRouter; responses stream directly to React without a REST middle layer.
 
-## Scrum delivery (5 sprints)
+## Scrum delivery: a setup phase, then 5 sprints
 
 | Sprint | Focus | Key deliverable |
 |--------|-------|-----------------|
@@ -521,11 +491,8 @@ Other hard problems: token budget management on free OpenRouter models, Supabase
 
 ## What I'd do next
 
-Vector search via pgvector to match "JavaScript engineer" with "React/Node developer" beyond lexical matching. Playwright E2E for critical flows. Auto-fill profile on signup from CV parser. Arabic-language models with RTL support.
-
-**Stack:** Next.js 15 · React 19 · TypeScript · Supabase · OpenRouter · Vercel AI SDK · Tailwind · Framer Motion · Vercel  
-**Live:** [digimytch-talent-hub.vercel.app](https://digimytch-talent-hub.vercel.app/) · **Code:** [GitHub](https://github.com/dhiaarfa)`,
-    fr: `DigiMyTech Talent Hub est mon **projet de fin d'études (PFE)** (Licence MDW, ISET Sousse) : une plateforme de carrière full-stack propulsée par l'IA, développée en solo en **97 jours** chez Digimytch SUARL, Ariana. Elle accompagne les demandeurs d'emploi tunisiens depuis la création du CV jusqu'à la simulation d'entretien, avec l'IA intégrée à chaque étape, pas ajoutée comme un widget de chat. **Diplômé avec les félicitations du jury (Mention Très Bien).**
+Vector search via pgvector to match "JavaScript engineer" with "React/Node developer" beyond lexical matching. Playwright E2E for critical flows. Auto-fill profile on signup from CV parser. Arabic-language models with RTL support.`,
+    fr: `DigiMyTech Talent Hub est mon **projet de fin d'études (PFE)** (Licence MDW, ISET Sousse) : une plateforme de carrière full-stack propulsée par l'IA, développée en solo entre **février et mai 2026** chez Digimytch SUARL, Ariana. Elle accompagne les demandeurs d'emploi tunisiens depuis la création du CV jusqu'à la simulation d'entretien, avec l'IA intégrée à chaque étape, pas ajoutée comme un widget de chat. **Diplômé avec les félicitations du jury (Mention Très Bien).**
 
 ## Contexte et problématique
 
@@ -559,7 +526,7 @@ Architecture trois tiers : **Next.js 15 + React 19 + Tailwind** (présentation),
 
 Couche IA : **Vercel AI SDK v4** en streaming vers des modèles **OpenRouter Free**, Kimi K2.6 pour le CV, Gemma 4 26B pour les lettres de motivation, Llama 3.3 70B pour les entretiens. Chaque Server Action valide le JWT avant d'appeler OpenRouter ; les réponses sont diffusées directement vers React sans couche REST intermédiaire.
 
-## Livraison Scrum (5 sprints)
+## Livraison Scrum : une phase d'initiation, puis 5 sprints
 
 | Sprint | Focus | Livrable clé |
 |--------|-------|-----------------|
@@ -593,11 +560,8 @@ Autres problèmes complexes : gestion du budget de tokens sur les modèles OpenR
 
 ## Prochaines étapes
 
-Recherche vectorielle via pgvector pour faire correspondre « ingénieur JavaScript » à « développeur React/Node » au-delà du matching lexical. Tests E2E Playwright pour les parcours critiques. Pré-remplissage du profil à l'inscription à partir du parseur de CV. Modèles en langue arabe avec support RTL.
-
-**Stack :** Next.js 15 · React 19 · TypeScript · Supabase · OpenRouter · Vercel AI SDK · Tailwind · Framer Motion · Vercel  
-**En ligne :** [digimytch-talent-hub.vercel.app](https://digimytch-talent-hub.vercel.app/) · **Code :** [GitHub](https://github.com/dhiaarfa)`,
-    ar: `منصة DigiMyTech Talent Hub هي **مشروع تخرجي (PFE)** (إجازة MDW، المعهد العالي للدراسات التكنولوجية بسوسة): منصة توظيف متكاملة (full-stack) مدعومة بالذكاء الاصطناعي، طوّرتها بمفردي خلال **97 يوماً** لدى شركة Digimytch SUARL بأريانة. ترافق الباحثين عن عمل في تونس من إعداد السيرة الذاتية وحتى محاكاة المقابلة، مع دمج الذكاء الاصطناعي في كل خطوة، وليس إضافته كأداة دردشة منفصلة. **تخرّجت بتقدير امتياز جداً (Mention Très Bien).**
+Recherche vectorielle via pgvector pour faire correspondre « ingénieur JavaScript » à « développeur React/Node » au-delà du matching lexical. Tests E2E Playwright pour les parcours critiques. Pré-remplissage du profil à l'inscription à partir du parseur de CV. Modèles en langue arabe avec support RTL.`,
+    ar: `منصة DigiMyTech Talent Hub هي **مشروع تخرجي (PFE)** (إجازة MDW، المعهد العالي للدراسات التكنولوجية بسوسة): منصة توظيف متكاملة (full-stack) مدعومة بالذكاء الاصطناعي، طوّرتها بمفردي بين **فيفري وماي 2026** لدى شركة Digimytch SUARL بأريانة. ترافق الباحثين عن عمل في تونس من إعداد السيرة الذاتية وحتى محاكاة المقابلة، مع دمج الذكاء الاصطناعي في كل خطوة، وليس إضافته كأداة دردشة منفصلة. **تخرّجت بتقدير امتياز جداً (Mention Très Bien).**
 
 ## السياق والمشكلة
 
@@ -665,10 +629,7 @@ Recherche vectorielle via pgvector pour faire correspondre « ingénieur JavaScr
 
 ## ما كنت سأفعله لاحقاً
 
-بحث متجهي (vector search) عبر pgvector لمطابقة "مهندس JavaScript" مع "مطوّر React/Node" بما يتجاوز المطابقة اللفظية. اختبارات Playwright الشاملة (E2E) للمسارات الحرجة. تعبئة تلقائية للملف الشخصي عند التسجيل انطلاقاً من محلل السيرة الذاتية. نماذج لغوية باللغة العربية بدعم للكتابة من اليمين إلى اليسار.
-
-**التقنيات:** Next.js 15 · React 19 · TypeScript · Supabase · OpenRouter · Vercel AI SDK · Tailwind · Framer Motion · Vercel  
-**الموقع المباشر:** [digimytch-talent-hub.vercel.app](https://digimytch-talent-hub.vercel.app/) · **الكود:** [GitHub](https://github.com/dhiaarfa)`,
+بحث متجهي (vector search) عبر pgvector لمطابقة "مهندس JavaScript" مع "مطوّر React/Node" بما يتجاوز المطابقة اللفظية. اختبارات Playwright الشاملة (E2E) للمسارات الحرجة. تعبئة تلقائية للملف الشخصي عند التسجيل انطلاقاً من محلل السيرة الذاتية. نماذج لغوية باللغة العربية بدعم للكتابة من اليمين إلى اليسار.`,
   },
 
   "crit-tunisie": {
@@ -684,17 +645,13 @@ CRIT needed a modern web presence: clear service pages, job offer discovery, and
 - UI implementation from design direction: service sections, job listings layout, contact flows
 - Performance-conscious markup and component structure for maintainability
 
-![CRIT Tunisie homepage screenshot](/images/projects/crit/home.png)
-
 ![CRIT Tunisie job listings page screenshot](/images/projects/crit/jobs.png)
 
 ![CRIT Tunisie services page screenshot](/images/projects/crit/services.png)
 
 ## Outcome
 
-Shipped to **production** at [crit-tunisie.net](https://crit-tunisie.net/). This was my first sustained corporate dev role: real deadlines, stakeholder feedback, and code that other people depend on.
-
-**Stack:** Next.js · React · Tailwind`,
+Shipped to **production** at [crit-tunisie.net](https://crit-tunisie.net/). This was my first sustained corporate dev role: real deadlines, stakeholder feedback, and code that other people depend on.`,
     fr: `CRIT Tunisie est une **plateforme de recrutement d'entreprise** que j'ai aidé à construire durant mon poste de développeur web (sept. – déc. 2025). Le site devait clarifier les services pour les demandeurs d'emploi comme pour les entreprises clientes, sans donner l'impression d'un template générique.
 
 ## Le problème
@@ -707,17 +664,13 @@ CRIT avait besoin d'une présence web moderne : pages de services claires, déco
 - Implémentation UI à partir de la direction design : sections de services, mise en page des offres d'emploi, parcours de contact
 - Balisage soucieux de la performance et structure de composants pensée pour la maintenabilité
 
-![Capture d'écran de la page d'accueil de CRIT Tunisie](/images/projects/crit/home.png)
-
 ![Capture d'écran de la page des offres d'emploi de CRIT Tunisie](/images/projects/crit/jobs.png)
 
 ![Capture d'écran de la page des services de CRIT Tunisie](/images/projects/crit/services.png)
 
 ## Résultat
 
-Mis en **production** sur [crit-tunisie.net](https://crit-tunisie.net/). Ce fut mon premier poste de développeur en entreprise sur la durée : de vrais délais, des retours de parties prenantes, et du code dont d'autres personnes dépendent.
-
-**Stack :** Next.js · React · Tailwind`,
+Mis en **production** sur [crit-tunisie.net](https://crit-tunisie.net/). Ce fut mon premier poste de développeur en entreprise sur la durée : de vrais délais, des retours de parties prenantes, et du code dont d'autres personnes dépendent.`,
     ar: `CRIT Tunisie هي **منصة توظيف مؤسسية** ساهمت في بنائها خلال منصبي كمطوّر ويب (سبتمبر – ديسمبر 2025). كان على الموقع أن يوضّح الخدمات لكل من الباحثين عن عمل والشركات العميلة، دون أن يبدو كقالب عام.
 
 ## المشكلة
@@ -730,17 +683,13 @@ Mis en **production** sur [crit-tunisie.net](https://crit-tunisie.net/). Ce fut 
 - تنفيذ واجهة المستخدم انطلاقاً من التوجيه التصميمي: أقسام الخدمات، تخطيط عروض العمل، مسارات التواصل
 - ترميز يراعي الأداء وبنية مكوّنات مصممة لسهولة الصيانة
 
-![لقطة شاشة للصفحة الرئيسية لموقع CRIT تونس](/images/projects/crit/home.png)
-
 ![لقطة شاشة لصفحة عروض العمل في CRIT تونس](/images/projects/crit/jobs.png)
 
 ![لقطة شاشة لصفحة الخدمات في CRIT تونس](/images/projects/crit/services.png)
 
 ## النتيجة
 
-تم الإطلاق في بيئة **الإنتاج** على [crit-tunisie.net](https://crit-tunisie.net/). كان هذا أول منصب تطوير مؤسسي مستمر لي: مواعيد نهائية حقيقية، تغذية راجعة من أصحاب المصلحة، وكود يعتمد عليه آخرون.
-
-**التقنيات:** Next.js · React · Tailwind`,
+تم الإطلاق في بيئة **الإنتاج** على [crit-tunisie.net](https://crit-tunisie.net/). كان هذا أول منصب تطوير مؤسسي مستمر لي: مواعيد نهائية حقيقية، تغذية راجعة من أصحاب المصلحة، وكود يعتمد عليه آخرون.`,
   },
 
   "best-dates-fruits": {
@@ -752,17 +701,16 @@ The brand had strong product photography but no web presence that matched the qu
 
 ## What I built
 
+- **Packaging** for Délice Nakkla, one of the brand's lines: the box system and its illustrated pattern
 - **Next.js marketing site** with product-focused sections
 - Clean typography and spacing aligned with the brand's warm palette
 - Contact and inquiry paths for wholesale and retail
 
-![Best Dates & Fruits e-commerce site screenshot](/images/bdaf-thumbnail.png)
+![Best Dates & Fruits homepage: the logo and headline over a close-up of dates](/images/bdaf-thumbnail.png)
 
 ## Outcome
 
-Live at [bestdatesandfruits.com](https://bestdatesandfruits.com/). A reference for **design-to-code** work: translating visual direction into a shippable site without a heavy CMS.
-
-**Stack:** Next.js · Tailwind`,
+Live at [bestdatesandfruits.com](https://bestdatesandfruits.com/). A reference for **design-to-code** work: translating visual direction into a shippable site without a heavy CMS.`,
     fr: `Best Dates and Fruits est une **marque tunisienne de dattes premium** qui avait besoin d'un site marketing crédible : narration produit, sections saisonnières, et parcours de contact clairs pour les acheteurs B2B et détail.
 
 ## Le problème
@@ -771,17 +719,16 @@ La marque disposait d'une excellente photographie produit mais d'aucune présenc
 
 ## Ce que j'ai construit
 
+- **Packaging** de Délice Nakkla, l'une des gammes de la marque : le système de boîtes et son motif illustré
 - **Site marketing Next.js** avec des sections centrées sur le produit
 - Typographie et espacement soignés, alignés avec la palette chaleureuse de la marque
 - Parcours de contact et de demande pour la vente en gros et au détail
 
-![Capture d'écran du site e-commerce Best Dates & Fruits](/images/bdaf-thumbnail.png)
+![Page d'accueil de Best Dates & Fruits : le logo et le titre sur un gros plan de dattes](/images/bdaf-thumbnail.png)
 
 ## Résultat
 
-En ligne sur [bestdatesandfruits.com](https://bestdatesandfruits.com/). Une référence pour le travail **design-to-code** : traduire une direction visuelle en site livrable sans CMS lourd.
-
-**Stack :** Next.js · Tailwind`,
+En ligne sur [bestdatesandfruits.com](https://bestdatesandfruits.com/). Une référence pour le travail **design-to-code** : traduire une direction visuelle en site livrable sans CMS lourd.`,
     ar: `Best Dates and Fruits هي **علامة تونسية فاخرة للتمور** احتاجت إلى موقع تسويقي موثوق: سرد للمنتج، أقسام موسمية، ومسارات تواصل واضحة لمشتري الجملة والتجزئة.
 
 ## المشكلة
@@ -790,17 +737,16 @@ En ligne sur [bestdatesandfruits.com](https://bestdatesandfruits.com/). Une réf
 
 ## ما قمت ببنائه
 
+- **تغليف** Délice Nakkla، إحدى منتجات العلامة: نظام العلب وزخرفته المرسومة
 - **موقع تسويقي بتقنية Next.js** بأقسام تركّز على المنتج
 - خط وتباعد أنيقان يتماشيان مع اللوحة الدافئة للعلامة التجارية
 - مسارات تواصل واستفسار لعمليات البيع بالجملة والتجزئة
 
-![لقطة شاشة لموقع Best Dates & Fruits للتجارة الإلكترونية](/images/bdaf-thumbnail.png)
+![الصفحة الرئيسية لـ Best Dates & Fruits: الشعار والعنوان فوق صورة مقرّبة للتمر](/images/bdaf-thumbnail.png)
 
 ## النتيجة
 
-الموقع مباشر على [bestdatesandfruits.com](https://bestdatesandfruits.com/). مرجع لأسلوب العمل من **التصميم إلى الكود**: تحويل التوجيه البصري إلى موقع جاهز للنشر دون نظام إدارة محتوى ثقيل.
-
-**التقنيات:** Next.js · Tailwind`,
+الموقع مباشر على [bestdatesandfruits.com](https://bestdatesandfruits.com/). مرجع لأسلوب العمل من **التصميم إلى الكود**: تحويل التوجيه البصري إلى موقع جاهز للنشر دون نظام إدارة محتوى ثقيل.`,
   },
 }
 
