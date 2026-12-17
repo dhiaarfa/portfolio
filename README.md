@@ -1,54 +1,36 @@
 # dhia-portfolio.com
 
-Personal portfolio for Mohamed Dhia Arfa - Graphic Designer, Trainer, Web Developer.
+Source of the portfolio site of Mohamed Dhia Arfa: brand and graphic design, training, and web development, in English, French and Arabic.
 
 ## Stack
-- Next.js 15 (App Router)
-- Tailwind CSS v4
-- TypeScript
-- Framer Motion
-- Resend (email API for contact form and newsletter)
-- Vercel (hosting)
 
-## Getting Started
+- Next.js 16 (App Router), React 18, TypeScript
+- Tailwind CSS 4, Radix UI primitives, Framer Motion
+- Resend for the contact, newsletter and freebie emails
+- Claude (Anthropic API) for the on-site assistant
+- Hosted on Vercel; CI on GitHub Actions (lint, build, route and API smoke tests, Lighthouse)
 
-``````bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build
-npm start          # serve production build locally
-``````
+## Run it locally
 
-## Environment Variables
-Copy .env.example to .env.local and fill in:
+```bash
+npm ci
+cp .env.example .env.local   # fill in the values you need
+npm run dev                  # http://localhost:3000
+```
 
-``````bash
-RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxx   # from https://resend.com/api-keys
-CONTACT_RECEIVER=benarfa367@gmail.com    # where contact and newsletter emails are delivered
-NEXT_PUBLIC_SITE_URL=https://dhia-portfolio.com
-``````
+`npm run build` makes a production build and `npm start` serves it. `npm run test:all` runs the smoke tests against a running server.
 
-## Project Structure
-- app/ - pages (App Router)
-- components/ - React components
-  - components/ui/ - shadcn/ui primitives
-  - components/sections/ - page section components (after cleanup)
-- hooks/ - custom React hooks
-- lib/ - utilities, config, translations
-- public/ - static assets (images, icons)
+## Environment variables
 
-## Pages
-| Route | File |
-|-------|------|
-| / | app/page.tsx |
-| /about | app/about/page.tsx |
-| /designer | app/designer/page.tsx |
-| /trainer | app/trainer/page.tsx |
-| /developer | app/developer/page.tsx |
-| /freebies | app/freebies/page.tsx |
-| /insights | app/insights/page.tsx |
+See `.env.example`. Nothing is required to build; the contact form needs the Resend variables and the assistant needs `ANTHROPIC_API_KEY`.
 
-## Key Config
-- Site-wide config (links, stats, socials): lib/site-config.ts
-- i18n strings: lib/translations.ts
-- Motion helpers: components/ui/motion.tsx
+## Where things live
+
+| Path | What |
+|------|------|
+| `app/` | Pages (unprefixed English routes, `app/[locale]` for `/fr` and `/ar`) and API routes |
+| `components/` | Page sections and shared UI |
+| `lib/i18n/` | Interface strings in English, French and Arabic |
+| `lib/profile.ts` | Single source for headline figures (participants, hours, projects) |
+| `lib/work.ts`, `lib/work-content.ts` | Design case studies |
+| `public/` | Images, fonts, freebie PDFs |

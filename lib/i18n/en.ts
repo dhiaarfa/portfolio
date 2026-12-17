@@ -1168,6 +1168,19 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   mapOnlineDesc:
     "No pin fits a video call -- these sessions reached people wherever they were: TIMUN TBS, Epsylone Training Center, Creatos TBS, Zouari Training Center, and more.",
   mapTapHint: "Tap or hover a region to see examples",
+
+  // Dec 2026 audit fixes
+  chatLauncher: "Ask about my work",
+  chatClose: "Close chat",
+  chatSend: "Send",
+  chatDismiss: "Dismiss",
+  navAskAssistant: "Ask the AI assistant",
+  navMenu: "Menu",
+  navSearchShortcut: "Search (Ctrl/Cmd+K)",
+  navHomeLabel: "Dhia, home page",
+  navBehanceLabel: "Behance portfolio",
+  navLinkedinLabel: "LinkedIn profile",
+  navWhatsappLabel: "Chat on WhatsApp",
 }
 
 export type TranslationKey = keyof typeof en

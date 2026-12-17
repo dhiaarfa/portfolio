@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback, type ReactNode } from "react"
 import { usePathname, useRouter } from "next/navigation"
-import { X, Send, Loader2 } from "lucide-react"
+import { X, Send, Loader2, MessageCircle } from "lucide-react"
 import { siteConfig } from "@/lib/site-config"
 import { useLanguage } from "@/components/language-provider"
 import { type AssistantNudge, nudgesForPath } from "@/lib/assistant-nudges"
@@ -291,7 +291,7 @@ export default function FloatingActions() {
 
       {chatOpen && (
         <div
-          className="fixed bottom-[7.5rem] left-4 md:left-6 z-[70] w-[min(100vw-2rem,380px)] h-[min(62vh,480px)] flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_80px_rgba(0,0,0,0.35)] ring-1 ring-black/10 dark:border-border dark:bg-card dark:ring-white/10"
+          className="fixed bottom-20 left-4 md:left-6 z-[70] w-[min(100vw-2rem,380px)] h-[min(62vh,480px)] flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_80px_rgba(0,0,0,0.35)] ring-1 ring-black/10 dark:border-border dark:bg-card dark:ring-white/10"
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-label={t("chatTitle")}
@@ -301,7 +301,7 @@ export default function FloatingActions() {
               <p className="text-sm font-semibold">{t("chatTitle")}</p>
               <p className="text-xs opacity-90">{t("chatSubtitle")}</p>
             </div>
-            <button type="button" onClick={() => setChatOpen(false)} className="rounded-lg p-1.5 hover:bg-white/20" aria-label="Close chat">
+            <button type="button" onClick={() => setChatOpen(false)} className="rounded-lg p-1.5 hover:bg-white/20" aria-label={t("chatClose")}>
               <X className="h-5 w-5" />
             </button>
           </div>
@@ -361,11 +361,28 @@ export default function FloatingActions() {
               className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[15px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-accent/40 dark:border-border dark:bg-muted dark:text-white"
               disabled={loading}
             />
-            <button type="submit" disabled={loading || !input.trim()} className="rounded-xl bg-accent p-2.5 text-white disabled:opacity-50" aria-label="Send">
+            <button type="submit" disabled={loading || !input.trim()} className="rounded-xl bg-accent p-2.5 text-white disabled:opacity-50" aria-label={t("chatSend")}>
               <Send className="h-5 w-5" />
             </button>
           </form>
         </div>
+      )}
+
+      {/* Dec 2026 audit: the only way into the chat on 1280-1899 px screens
+          (most laptops) was a nudge bubble after 18 seconds; the navbar
+          entry exists only in the phone/tablet drawer. A small, quiet
+          launcher now sits in the corner at every width. */}
+      {!chatOpen && (
+        <button
+          type="button"
+          onClick={() => setChatOpen(true)}
+          aria-label={t("chatLauncher")}
+          title={t("chatLauncher")}
+          className="fixed bottom-5 left-4 md:left-6 z-50 inline-flex h-12 items-center gap-2 rounded-full bg-slate-900 px-3.5 text-sm font-semibold text-white shadow-lg ring-1 ring-white/10 transition-transform hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:bg-white dark:text-slate-900 dark:ring-black/10"
+        >
+          <MessageCircle className="h-5 w-5" aria-hidden />
+          <span className="hidden sm:inline">{t("chatLauncher")}</span>
+        </button>
       )}
 
       {/* The WhatsApp + AI-assistant trigger buttons that used to live here
@@ -376,7 +393,7 @@ export default function FloatingActions() {
           "dhia:ask-ai" event the hero's ask bar already used to open it. */}
       {nudgeVisible && activeNudge && !chatOpen && (
         <div
-          className="fixed bottom-5 left-4 z-50 w-[min(100vw-2.5rem,280px)] animate-in fade-in slide-in-from-bottom-2 duration-300 md:left-6"
+          className="fixed bottom-20 left-4 z-50 w-[min(100vw-2.5rem,280px)] animate-in fade-in slide-in-from-bottom-2 duration-300 md:left-6"
           role="status"
           aria-live="polite"
         >
@@ -385,7 +402,7 @@ export default function FloatingActions() {
               type="button"
               onClick={() => dismissNudge(activeNudge.id, true)}
               className="absolute right-2 top-2 rounded-md p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-              aria-label="Dismiss"
+              aria-label={t("chatDismiss")}
             >
               <X className="h-3.5 w-3.5" />
             </button>
