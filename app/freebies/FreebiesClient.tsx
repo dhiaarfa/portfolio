@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useSyncExternalStore } from "react"
+import { YouTubeFacade } from "@/components/youtube-facade"
 import { useAutoAnimate } from "@formkit/auto-animate/react"
 import { motion } from "framer-motion"
 import Image from "next/image"
@@ -388,11 +389,10 @@ export default function FreebiesClient() {
                 <h3 className="font-bold text-foreground text-lg">{t("freebies.moreComingTitle")}</h3>
                 <p className="text-sm text-muted-foreground mt-2">{t("freebies.moreComingDesc")}</p>
               </div>
-              {/* "/contact" is not a real route on this site (every other CTA uses
-                  the "#contact" anchor into the footer's contact section, which
-                  is also rendered on this page), this one was a genuine 404. */}
+              {/* Dec 2026: "Notify me" asks for news of new freebies, so it goes
+                  to the newsletter signup below, not the footer's call block. */}
               <a
-                href="#contact"
+                href="#newsletter"
                 className="inline-flex items-center justify-center gap-2 w-full py-3 bg-accent hover:opacity-90 text-white text-sm font-semibold rounded-xl transition-colors"
               >
                 {t("freebies.notifyBtn")}
@@ -446,15 +446,7 @@ export default function FreebiesClient() {
                 >
                   {resource.youtubeId && (
                     <div className="relative aspect-video bg-muted">
-                      <iframe
-                        src={`https://www.youtube-nocookie.com/embed/${resource.youtubeId}?rel=0&modestbranding=1`}
-                        title={t(resource.titleKey)}
-                        className="absolute inset-0 h-full w-full border-0"
-                        loading="lazy"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                      />
+                      <YouTubeFacade id={resource.youtubeId} title={t(resource.titleKey)} />
                     </div>
                   )}
                   {resource.image && (

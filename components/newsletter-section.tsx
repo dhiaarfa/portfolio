@@ -94,6 +94,8 @@ export default function NewsletterSection() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@email.com"
+              aria-label={t("newsletterEmailLabel")}
+              autoComplete="email"
               required
               disabled={status === "loading"}
               className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 text-sm"

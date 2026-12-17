@@ -12,7 +12,9 @@ import { useLanguage } from "@/components/language-provider"
 const SHEET_ID = "1c7JAhAeMp1XFuII_5rtSOrM3uFgN1ruzPC5Stdwzi_E"
 const GID = "1266934899"
 const EMBED_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/preview?gid=${GID}`
-const OPEN_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit?gid=${GID}#gid=${GID}`
+// Dec 2026 audit: was the /edit view. /htmlview opens a plain read-only
+// page, so the link never looks like an invitation to edit the sheet.
+const OPEN_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/htmlview?gid=${GID}`
 
 type Lang = "en" | "fr" | "ar"
 

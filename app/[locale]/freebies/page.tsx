@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Navbar from "@/components/navbar-new"
 import Footer from "@/components/footer"
+import NewsletterSection from "@/components/newsletter-section"
 import FreebiesClient from "../../freebies/FreebiesClient"
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/page-metadata"
 import type { Language } from "@/lib/translations"
@@ -49,6 +50,9 @@ export default async function LocaleFreebiesPage({ params }: Props) {
       <Navbar />
       <main id="main-content">
         <FreebiesClient />
+        {/* "Notify me" on the coming-soon card points here (Dec 2026 audit:
+            it pointed at the footer's book-a-call block). */}
+        <NewsletterSection />
       </main>
       <Footer />
     </div>

@@ -354,7 +354,7 @@ homeWhoIHelp3: "Entreprises et organisations, en Tunisie ou à l'étranger, qui 
   bookFreeConsultationCta: "Réserver une consultation gratuite",
   getDesignInsights: "Actualités design & formation",
   newsletterTagline: "Un e-mail par mois avec un modèle ou un plan de séance. Pas de spam.",
-  newsletterNoSpam: "Pas de spam. Désinscription à tout moment.",
+  newsletterNoSpam: "Pas de spam. Répondez « stop » à n’importe quel e-mail pour ne plus en recevoir.",
   newsletterBenefit1: "Modèles de design gratuits",
   newsletterBenefit2: "Cadres de formation",
   newsletterBenefit3: "Conseils projets mensuels",
@@ -1145,4 +1145,11 @@ homeWhoIHelp3: "Entreprises et organisations, en Tunisie ou à l'étranger, qui 
   navBehanceLabel: "Portfolio Behance",
   navLinkedinLabel: "Profil LinkedIn",
   navWhatsappLabel: "Discuter sur WhatsApp",
+
+  // Dec 2026 audit fixes
+  videoPlayLabel: "Lire la vidéo : {{title}}",
+  videoLoadsFromYoutube: "Lecture depuis YouTube",
+
+  // Dec 2026 audit fixes
+  newsletterEmailLabel: "Votre adresse e-mail",
 }
