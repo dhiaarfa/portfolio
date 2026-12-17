@@ -1152,4 +1152,18 @@ homeWhoIHelp3: "Entreprises et organisations, en Tunisie ou à l'étranger, qui 
 
   // Dec 2026 audit fixes
   newsletterEmailLabel: "Votre adresse e-mail",
+
+  // Dec 2026 audit fixes
+  searchTitle: "Recherche rapide",
+  searchDescription: "Aller à une page, une étude de cas ou un article",
+  searchPlaceholder: "Rechercher des pages, études de cas, articles...",
+  searchEmpty: "Aucun résultat.",
+  searchGroupPages: "Pages",
+  searchGroupCases: "Études de cas",
+  themeToggleLabel: "Basculer entre mode clair et mode sombre",
+  languageMenuLabel: "Langue : {{lang}}, ouvrir le menu des langues",
+  workTakeALook: "Voir le projet",
+  workViewProject: "Voir le projet ↗",
+  workViewShort: "Voir ↗",
+  workLoadMore: "Voir plus de projets",
 }

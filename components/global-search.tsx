@@ -14,6 +14,7 @@ import {
 import { useLanguage } from "@/components/language-provider"
 import { publishedWorkProjects } from "@/lib/work"
 import { publishedInsightArticles } from "@/lib/insights"
+import { getLocalizedPath } from "@/lib/locale-routes"
 
 /**
  * Site-wide ⌘K quick search, built on the shadcn `Command` primitives that
@@ -25,7 +26,7 @@ import { publishedInsightArticles } from "@/lib/insights"
 export default function GlobalSearch() {
   const [open, setOpen] = useState(false)
   const router = useRouter()
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -48,14 +49,15 @@ export default function GlobalSearch() {
 
   const pages = useMemo(
     () => [
-      { label: "Home", href: "/", icon: Search },
-      { label: "Trainer", href: "/trainer", icon: BookOpen },
-      { label: "Visual Designer", href: "/designer", icon: Palette },
-      { label: "Web Developer", href: "/developer", icon: Code },
-      { label: "Freebies", href: "/freebies", icon: FileText },
-      { label: "Insights", href: "/insights", icon: FileText },
+      { label: t("home"), href: "/", icon: Search },
+      { label: t("training"), href: "/trainer", icon: BookOpen },
+      { label: t("branding"), href: "/designer", icon: Palette },
+      { label: t("nav.webDev"), href: "/developer", icon: Code },
+      { label: t("nav.freebies"), href: "/freebies", icon: FileText },
+      { label: t("nav.insights"), href: "/insights", icon: FileText },
+      { label: t("about"), href: "/about", icon: Search },
     ],
-    []
+    [t]
   )
 
   const projects = useMemo(
@@ -78,22 +80,24 @@ export default function GlobalSearch() {
     [t]
   )
 
+  // Dec 2026 audit: results always opened the English page, even from
+  // /fr or /ar. They now open the same page in the current language.
   function go(href: string) {
     setOpen(false)
-    router.push(href)
+    router.push(getLocalizedPath(href, language) ?? href)
   }
 
   return (
     <CommandDialog
       open={open}
       onOpenChange={setOpen}
-      title="Quick search"
-      description="Jump to a page, case study, or article"
+      title={t("searchTitle")}
+      description={t("searchDescription")}
     >
-      <CommandInput placeholder="Search pages, case studies, articles..." />
+      <CommandInput placeholder={t("searchPlaceholder")} />
       <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
-        <CommandGroup heading="Pages">
+        <CommandEmpty>{t("searchEmpty")}</CommandEmpty>
+        <CommandGroup heading={t("searchGroupPages")}>
           {pages.map((p) => (
             <CommandItem key={p.href} value={p.label} onSelect={() => go(p.href)}>
               <p.icon />
@@ -101,7 +105,7 @@ export default function GlobalSearch() {
             </CommandItem>
           ))}
         </CommandGroup>
-        <CommandGroup heading="Case studies">
+        <CommandGroup heading={t("searchGroupCases")}>
           {projects.map((p) => (
             <CommandItem key={p.href} value={p.label} onSelect={() => go(p.href)}>
               <p.icon />
@@ -109,7 +113,7 @@ export default function GlobalSearch() {
             </CommandItem>
           ))}
         </CommandGroup>
-        <CommandGroup heading="Insights">
+        <CommandGroup heading={t("nav.insights")}>
           {articles.map((a) => (
             <CommandItem key={a.href} value={a.label} onSelect={() => go(a.href)}>
               <a.icon />

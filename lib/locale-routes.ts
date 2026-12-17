@@ -11,7 +11,9 @@ const WORK_SLUG_RE = /^\/work\/[^/]+$/
 const INSIGHT_SLUG_RE = /^\/insights\/[^/]+$/
 
 function isLocalizedBase(base: string): boolean {
-  if (base === "/" || base === "/designer" || base === "/trainer" || base === "/developer" || base === "/freebies" || base === "/insights") {
+  if (base === "/" || base === "/designer" || base === "/trainer" || base === "/developer" || base === "/freebies" || base === "/insights" ||
+    // Dec 2026: these three have /fr and /ar twins too (app/[locale]).
+    base === "/about" || base === "/privacy" || base === "/library") {
     return true
   }
   return WORK_SLUG_RE.test(base) || INSIGHT_SLUG_RE.test(base)

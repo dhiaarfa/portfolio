@@ -2,9 +2,11 @@
 
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
+import { useLanguage } from "@/components/language-provider"
 
 export function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme()
+  const { t } = useLanguage()
 
   const handleClick = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark")
@@ -14,7 +16,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={handleClick}
-      aria-label="Toggle light and dark mode"
+      aria-label={t("themeToggleLabel")}
       // Matches the bg-slate-100/90 + ring-1 treatment used by every other
       // icon-only navbar control (Behance, LinkedIn, WhatsApp, AI assistant,
       // language toggle), this used to be a bespoke white-bg/border style,
