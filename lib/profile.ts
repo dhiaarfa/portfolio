@@ -122,6 +122,8 @@ export type EducationEntry = {
   degreeFr?: string
   degreeAr?: string
   school: string
+  schoolFr?: string
+  schoolAr?: string
   location: string
   locationFr?: string
   locationAr?: string
@@ -135,6 +137,8 @@ export const education: EducationEntry[] = [
     degreeFr: "Licence en Développement Web et Multimédia, avec Mention",
     degreeAr: "إجازة في تطوير الويب والوسائط المتعددة، بامتياز",
     school: "Higher Institute of Technological Studies (ISET)",
+    schoolFr: "Institut Supérieur des Études Technologiques (ISET)",
+    schoolAr: "المعهد العالي للدراسات التكنولوجية (ISET)",
     location: "Sousse, Tunisia",
     locationFr: "Sousse, Tunisie",
     locationAr: "سوسة، تونس",
@@ -146,6 +150,8 @@ export const education: EducationEntry[] = [
     degreeFr: "Baccalauréat en Informatique",
     degreeAr: "شهادة البكالوريا في الإعلامية",
     school: "Farhat Hached Rades High School",
+    schoolFr: "Lycée Farhat Hached, Radès",
+    schoolAr: "معهد فرحات حشاد رادس",
     location: "Tunisia",
     locationFr: "Tunisie",
     locationAr: "تونس",
@@ -168,7 +174,7 @@ export function localizedCertification(cert: Certification, locale: ProfileLocal
 export function localizedEducation(entry: EducationEntry, locale: ProfileLocale) {
   return {
     degree: locale === "fr" ? entry.degreeFr ?? entry.degree : locale === "ar" ? entry.degreeAr ?? entry.degree : entry.degree,
-    school: entry.school,
+    school: locale === "fr" ? entry.schoolFr ?? entry.school : locale === "ar" ? entry.schoolAr ?? entry.school : entry.school,
     location: locale === "fr" ? entry.locationFr ?? entry.location : locale === "ar" ? entry.locationAr ?? entry.location : entry.location,
     year: entry.year,
   }

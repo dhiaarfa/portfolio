@@ -395,7 +395,7 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   frameworkDeweyName: "Dewey's Reflective\nPractice",
   frameworkDeweyDesc: "Learning as an active process of problem-solving, testing, and revising, not passive reception of information.",
   frameworkNfeName: "Non-Formal Education\n(NFE) Principles",
-  frameworkNfeDesc: "Participatory, values-based, learner-centered education outside formal systems. The tradition behind youth and human rights training.",
+  frameworkNfeDesc: "Participatory, values-based, learner-centred education outside formal systems. The tradition behind youth and human rights training.",
   skipToContent: "Skip to content",
   navSearch: "Search",
   designerHeroHeadline: "Brand identity that stays consistent everywhere, from Instagram to packaging.",

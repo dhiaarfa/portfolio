@@ -81,9 +81,14 @@ export function LanguageProvider({
     if (initialLanguage) return
 
     const stored = localStorage.getItem("language") as Language | null
+    // A page outside the [locale] tree (the 404 page) can still sit under
+    // /fr/... or /ar/...: the address wins over the saved choice there.
+    const fromPath = window.location.pathname.match(/^\/(fr|ar)(\/|$)/)?.[1] as Language | undefined
     let nextLang: Language
 
-    if (stored && (LANGUAGES as readonly string[]).includes(stored)) {
+    if (fromPath) {
+      nextLang = fromPath
+    } else if (stored && (LANGUAGES as readonly string[]).includes(stored)) {
       nextLang = stored
     } else {
       // First visit, no saved preference yet -- guess from the browser/OS
