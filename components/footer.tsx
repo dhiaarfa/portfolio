@@ -1,255 +1,131 @@
 "use client"
 
 import { useState } from "react"
-import { Link } from "next-view-transitions"
-import Image from "next/image"
-import { Mail, Linkedin, Instagram, Calendar, Github, Check, ArrowRight } from "lucide-react"
-import { BasedInTunisia } from "@/components/based-in-tunisia"
-import { siteConfig } from "@/lib/site-config"
 import { useLanguage } from "@/components/language-provider"
-import { publishedInsightArticles } from "@/lib/insights"
-import { publishedFreebies } from "@/lib/freebies"
-import { freebieText } from "@/lib/freebie-i18n"
-
-// "Latest" row (roadmap: give people a reason to scroll to the footer).
-// Picked at build time from the content files, so it updates by itself
-// whenever an article or freebie is added: newest article by its updated
-// or published date, newest freebie = last one added to the catalog.
-const latestArticle = [...publishedInsightArticles()].sort((a, b) =>
-  (b.updated ?? b.date).localeCompare(a.updated ?? a.date),
-)[0]
-const newestFreebie = publishedFreebies().at(-1)
+import { LLink } from "@/components/l-link"
+import { LanguageToggle } from "@/components/language-toggle"
+import { ThemeToggle } from "@/components/theme-toggle"
+import { resumeOptions } from "@/lib/resumes"
+import { siteConfig } from "@/lib/site-config"
 
 type FooterProps = {
-  // Contextual conversion copy per discipline page (audit finding, Sep
-  // 2026): the CTA band used to say the same generic "Ready to start a
-  // project?" everywhere. Left undefined (home, /freebies, /insights,
-  // /case-study/*), it keeps that original generic copy exactly as before.
+  /** Closing line for the page's subject. */
   variant?: "design" | "training" | "development"
+  /** Pages that end on their own contact form turn the closing block off, so
+   *  every page asks once. */
+  cta?: boolean
 }
 
-const variantCopyKeys = {
-  design: { heading: "footerReadyProjectDesign", sub: "footerCallShortDesign" },
-  training: { heading: "footerReadyProjectTraining", sub: "footerCallShortTraining" },
-  development: { heading: "footerReadyProjectDevelopment", sub: "footerCallShortDevelopment" },
+const CLOSING = {
+  design: "footerClosingDesign",
+  training: "footerReadyProjectTraining",
+  development: "footerReadyProjectDevelopment",
 } as const
 
-export default function Footer({ variant }: FooterProps = {}) {
-  const { t, language } = useLanguage()
-  const heading = t(variant ? variantCopyKeys[variant].heading : "footerReadyProject")
-  const subtext = t(variant ? variantCopyKeys[variant].sub : "footerCallShort")
-  // "mailto:" links silently do nothing when the visitor's browser/OS has no
-  // default mail client configured -- common on a lot of setups -- so this
-  // link also copies the address to the clipboard, giving visible feedback
-  // (a checkmark + "Copied") even when no mail app actually opens.
-  const [emailCopied, setEmailCopied] = useState(false)
-  async function handleAltEmailClick() {
+const PAGES = [
+  { key: "navWork", href: "/designer" },
+  { key: "navWebsites", href: "/developer" },
+  { key: "navTraining", href: "/trainer" },
+  { key: "navAbout", href: "/about" },
+  { key: "navArticles", href: "/insights" },
+  { key: "navTemplates", href: "/freebies" },
+] as const
+
+function CopyEmail() {
+  const { t } = useLanguage()
+  const [copied, setCopied] = useState(false)
+  // mailto: does nothing when no mail app is set up, so the address can also
+  // be copied in one click.
+  const copy = async () => {
     try {
       await navigator.clipboard.writeText(siteConfig.email)
-      setEmailCopied(true)
-      window.setTimeout(() => setEmailCopied(false), 1800)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
     } catch {
-      // Clipboard can fail (permissions, insecure context); the mailto: href
-      // still fires as a normal link click either way.
+      // Clipboard blocked: the address is still visible and selectable.
     }
   }
+  return (
+    <span className="inline-flex flex-wrap items-baseline gap-x-4">
+      <a href={`mailto:${siteConfig.email}`} className="link inline-flex min-h-11 items-center" dir="ltr">{siteConfig.email}</a>
+      <button type="button" onClick={copy} className="min-h-11 text-sm text-muted-foreground hover:text-foreground">
+        <span aria-live="polite">{copied ? t("copiedLabel") : t("footerCopyEmail")}</span>
+      </button>
+    </span>
+  )
+}
+
+export default function Footer({ variant, cta = true }: FooterProps = {}) {
+  const { t } = useLanguage()
+  const whatsapp = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`
+  const item = "inline-flex min-h-9 items-center hover:underline underline-offset-4 decoration-1"
 
   return (
-    <footer id="contact" className="relative w-full bg-card text-foreground">
-      {/* Seam fade: softens the hard edge between whatever section precedes
-          the footer and its background (Master to-do, Tier 2). */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-20 sm:h-28 -translate-y-full bg-gradient-to-b from-transparent to-background"
-        aria-hidden
-      />
-      <div className="relative overflow-hidden border-b border-border">
-        {/* Dot-grid texture only -- the faint background photo that used
-            to sit under this (Charte-graphique pass, Oct 2026) read as
-            visual clutter, not texture, and has been removed. */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.14] bg-dot-grid"
-          style={{
-            maskImage: "radial-gradient(ellipse 60% 100% at 100% 50%, black, transparent)",
-            WebkitMaskImage: "radial-gradient(ellipse 60% 100% at 100% 50%, black, transparent)",
-          }}
-          aria-hidden
-        />
-        <div className="relative max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div>
-            <p className="label text-accent mb-1">{t("footerLetsWork")}</p>
-            <h3 className="font-display font-bold text-2xl sm:text-3xl text-foreground leading-snug">
-              {heading}
-            </h3>
-            <p className="text-muted-foreground text-sm mt-1">{subtext}</p>
-          </div>
-          <div className="flex-shrink-0 flex flex-col items-start sm:items-end gap-2.5">
-            <a
-              href={siteConfig.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-green py-4 px-7 !rounded-2xl"
-            >
-              <Calendar className="w-5 h-5" /> {t("bookFreeConsultation")}
-            </a>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              onClick={handleAltEmailClick}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-accent transition-colors"
-            >
-              {emailCopied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
-                  <span className="text-green-700 dark:text-green-400">{t("copiedLabel")} · {siteConfig.email}</span>
-                </>
-              ) : (
-                <>
-                  <Mail className="w-3.5 h-3.5" /> {t("footerAltCta")}
-                </>
-              )}
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
-        <div>
-          <div className="flex items-center gap-2.5 mb-4">
-            <div className="relative w-8 h-8 rounded-xl overflow-hidden shrink-0 ring-1 ring-border">
-              <Image src="/images/photos/dhia-main.png" alt="" fill className="object-cover" aria-hidden />
+    <footer id={cta ? "contact" : undefined} className="rule scroll-mt-0">
+      {cta && (
+        <div className="wrap section">
+          <div className="grid12 items-end">
+            <h2 className="h-lg lg:col-span-8">{t(variant ? CLOSING[variant] : "footerClosing")}</h2>
+            <div className="lg:col-span-4">
+              <p className="mb-6 max-w-[38ch] text-muted-foreground">{t("footerClosingSub")}</p>
+              <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="btn-green mb-2">
+                {t("bookFreeConsultation")}
+              </a>
+              <div><CopyEmail /></div>
             </div>
-            <span className="font-display font-bold text-foreground text-sm">{language === "ar" ? "ضياء" : "Dhia"}</span>
-          </div>
-          <p className="text-muted-foreground text-xs leading-relaxed mb-5">
-            {t("footerDesc")}
-          </p>
-          <div className="flex gap-2.5">
-            <a
-              href={siteConfig.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-white transition-all duration-200"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-4 h-4" />
-            </a>
-            <a
-              href={siteConfig.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-white transition-all duration-200"
-              aria-label="Instagram"
-            >
-              <Instagram className="w-4 h-4" />
-            </a>
-            <a
-              href={siteConfig.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-white transition-all duration-200"
-              aria-label="GitHub"
-            >
-              <Github className="w-4 h-4" />
-            </a>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-white transition-all duration-200"
-              aria-label="Email"
-            >
-              <Mail className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-
-        <div>
-          <p className="text-[12px] font-semibold text-muted-foreground mb-4">{t("navigationTitle")}</p>
-          <ul className="space-y-2.5">
-            <li><Link href="/" className="text-muted-foreground hover:text-accent text-sm transition-colors">{t("home")}</Link></li>
-            <li><Link href="/about" className="text-muted-foreground hover:text-accent text-sm transition-colors">{t("nav.about")}</Link></li>
-            <li><Link href="/designer" className="text-muted-foreground hover:text-accent text-sm transition-colors">{t("branding")}</Link></li>
-            <li><Link href="/trainer" className="text-muted-foreground hover:text-accent text-sm transition-colors">{t("training")}</Link></li>
-            <li><Link href="/developer" className="text-muted-foreground hover:text-accent text-sm transition-colors">{t("nav.webDev")}</Link></li>
-            <li><Link href="/freebies" className="text-muted-foreground hover:text-accent text-sm transition-colors">{t("nav.freebies")}</Link></li>
-            <li><Link href="/insights" className="text-muted-foreground hover:text-accent text-sm transition-colors">{t("nav.insights")}</Link></li>
-            <li><Link href="/library" className="text-muted-foreground hover:text-accent text-sm transition-colors">{t("nav.library")}</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <p className="text-[12px] font-semibold text-muted-foreground mb-4">{t("services")}</p>
-          <ul className="space-y-2.5">
-            {[
-              { label: t("footerService1"), href: "/designer#case-studies" },
-              { label: t("footerService2"), href: "/designer#case-studies" },
-              { label: t("footerService3"), href: "/trainer#training-offers" },
-              { label: t("footerService4"), href: "/trainer#training-offers" },
-              { label: t("footerService5"), href: "/developer#projects" },
-              { label: t("footerService6"), href: "/designer#case-studies" },
-              { label: t("footerService7"), href: "/developer#projects" },
-              { label: t("bookConsultation"), href: siteConfig.calendlyUrl, external: true },
-            ].map(({ label, href, external }) => (
-              <li key={label}>
-                {external ? (
-                  <a href={href} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent text-sm transition-colors">
-                    {label}
-                  </a>
-                ) : (
-                  <Link href={href} className="text-muted-foreground hover:text-accent text-sm transition-colors">
-                    {label}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="text-[12px] font-semibold text-muted-foreground mb-4">{t("contact")}</p>
-          <div className="space-y-3">
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="flex items-center gap-2.5 text-muted-foreground hover:text-accent text-sm transition-colors"
-            >
-              <Mail className="w-4 h-4 flex-shrink-0" /> {siteConfig.email}
-            </a>
-            <div className="flex items-center gap-2.5 text-muted-foreground text-sm">
-              <BasedInTunisia />
-            </div>
-            <div className="flex items-center gap-2 mt-3">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inset-0 rounded-full bg-green-400 animate-ping opacity-75" />
-                <span className="relative h-2 w-2 rounded-full bg-green-500" />
-              </span>
-              <span className="text-green-700 dark:text-green-400 text-xs font-medium">{t("availableForProjects")}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {(latestArticle || newestFreebie) && (
-        <div className="border-t border-border">
-          <div className="max-w-5xl mx-auto px-6 py-4 flex flex-col sm:flex-row gap-3 sm:gap-8 text-sm">
-            {latestArticle && (
-              <Link href={`/insights/${latestArticle.slug}`} className="group flex min-w-0 items-baseline gap-2 text-muted-foreground hover:text-accent transition-colors">
-                <span className="shrink-0 text-[11px] font-semibold text-accent">{t("footerLatestArticle")}</span>
-                <span className="truncate text-foreground group-hover:text-accent">{t(latestArticle.titleKey)}</span>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0 self-center rtl:rotate-180" />
-              </Link>
-            )}
-            {newestFreebie && (
-              <Link href="/freebies" className="group flex min-w-0 items-baseline gap-2 text-muted-foreground hover:text-accent transition-colors">
-                <span className="shrink-0 text-[11px] font-semibold text-accent">{t("footerNewestFreebie")}</span>
-                <span className="truncate text-foreground group-hover:text-accent">{freebieText(newestFreebie, "title", t)}</span>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0 self-center rtl:rotate-180" />
-              </Link>
-            )}
           </div>
         </div>
       )}
 
-      <div className="border-t border-border">
-        <div className="max-w-5xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-muted-foreground text-xs">
-          <span>© 2026 Mohamed Dhia Arfa · {t("allRightsReserved")}</span>
-          <Link href="/privacy" className="hover:text-accent transition-colors">{t("footerPrivacyLink")}</Link>
+      <div className={`wrap pb-10 ${cta ? "" : "pt-14"}`}>
+        <div className={`grid grid-cols-2 gap-x-6 gap-y-10 text-sm md:grid-cols-4 ${cta ? "rule pt-10" : ""}`}>
+          <div>
+            <p className="meta mb-2">{t("footerPages")}</p>
+            <ul>
+              {PAGES.map(({ key, href }) => (
+                <li key={key}><LLink href={href} className={item}>{t(key)}</LLink></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="meta mb-2">{t("footerElsewhere")}</p>
+            <ul>
+              {[
+                ["LinkedIn", siteConfig.linkedin],
+                ["Behance", siteConfig.behance],
+                ["Instagram", siteConfig.instagram],
+                ["GitHub", siteConfig.github],
+                ["WhatsApp", whatsapp],
+              ].map(([name, href]) => (
+                <li key={name}><a href={href} target="_blank" rel="me noopener noreferrer" className={item}>{name}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="meta mb-2">{t("nav.resumes")} (PDF)</p>
+            <ul>
+              {resumeOptions.map((r) => (
+                <li key={r.id}><a href={r.fileUrl} target="_blank" rel="noopener noreferrer" className={item}>{t(r.labelKey)}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="meta mb-2">{t("footerSettings")}</p>
+            <ul>
+              <li><LanguageToggle className="-ms-2" /></li>
+              <li><ThemeToggle className="!min-h-9" /></li>
+              <li>
+                <button type="button" className="link min-h-9" onClick={() => window.dispatchEvent(new CustomEvent("dhia:open-search"))}>
+                  {t("navSearch")}
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="meta mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 ps-14 md:ps-0 min-[1500px]:ps-0">
+          <p>{"©"} 2026 Mohamed Dhia Arfa. {t("footerTunisia")}.</p>
+          <LLink href="/privacy" className={item}>{t("footerPrivacyLink")}</LLink>
         </div>
       </div>
     </footer>

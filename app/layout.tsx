@@ -5,8 +5,7 @@ import type { Viewport } from "next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/components/language-provider"
-import { IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google"
-import { cn } from "@/lib/utils"
+import { Alexandria, IBM_Plex_Sans } from "next/font/google"
 import { formatStat } from "@/lib/profile"
 import { DEFAULT_OG_IMAGE } from "@/lib/page-metadata"
 import MotionProvider from "@/components/motion-provider"
@@ -16,35 +15,24 @@ import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ViewTransitions } from "next-view-transitions"
 
-// Typography (Sep 30): Inter is now the site's single principal typeface
-// (replacing General Sans/Fontshare, which is no longer loaded anywhere --
-// see globals.css for the --font-sans token this feeds). An Arabic face stays for
-// Arabic, since Inter has no Arabic glyphs; Quicksand/Fraunces stay as
-// deliberate decorative accents on specific hero elements, untouched.
+// Dec 2026: Alexandria is the display voice. One family draws Latin and Arabic,
+// so the name and every heading look like one hand in both scripts. IBM Plex
+// Sans stays for body text. Both are self-hosted by next/font.
+const alexandria = Alexandria({
+  subsets: ["latin", "arabic"],
+  variable: "--font-alexandria",
+  display: "swap",
+})
+
 const plexSans = IBM_Plex_Sans({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-plex-sans",
   display: "swap",
 })
 
-// Arabic (IBM Plex Sans Arabic, chosen Oct 2026 as the closest
-// open-licensed match to Thmanyah) is self-hosted via @font-face in
-// globals.css, not next/font, so it can be preloaded on /ar pages only.
-
-// Oct 2026: moved from a render-blocking Google Fonts <link> in <head> to
-// next/font (self-hosted, no runtime request, no layout shift), matching
-// Inter and the Arabic font above. Used only by .font-accent-italic in globals.css.
-// Nov 2026 audit: Inter + an italic Fraunces accent is the stock pairing of
-// generated sites. IBM Plex Sans/Serif share one design with the IBM Plex
-// Sans Arabic already used on /ar, so all three languages read as one voice.
-const plexSerif = IBM_Plex_Serif({
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600"],
-  variable: "--font-plex-serif",
-  display: "swap",
-})
-
+// IBM Plex Sans Arabic is self-hosted via @font-face in globals.css, not
+// next/font, so it can be preloaded on /ar pages only.
 // Result-first fallback description (was a stats-only line). Pages with
 // their own metadata override it.
 const SITE_DESCRIPTION = `Graphic designer, CNFCPP-certified trainer and web developer in Tunisia: brand identity, trainings for ${formatStat("participantsTrained")} participants, and fast trilingual websites.`
@@ -149,41 +137,14 @@ export default function RootLayout({
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`scroll-smooth theme-transition ${plexSans.variable} ${plexSerif.variable}`}
+      className={`${alexandria.variable} ${plexSans.variable}`}
     >
       <head>
         <link rel="icon" href="/favicon-192.png" sizes="any" />
-        {/* General Sans/Fontshare removed Sep 30 -- Inter (loaded via
-            next/font/google above, self-hosted, no runtime request to
-            Fontshare) is now the site's default typeface. See globals.css
-            for the --font-sans token.
-            Fraunces (the italic serif on the hero role line) now loads via
-            next/font above instead of a Google Fonts <link> here.
-            Quicksand was imported here but never actually applied anywhere
-            in the codebase, so it was dropped as dead weight. */}
-        {/* The :root block used to start with `${arabic.variable};` -- that
-            interpolates a CLASS NAME, not a declaration, so browsers just
-            discarded it. Removed; the variable is applied via className. */}
-        <style>{`
-          :root {
-            --background: 0 0% 100%;
-            --foreground: 0 0% 5%;
-            --zia-lime: 84 100% 50%;
-            --zia-green: 142 70% 45%;
-          }
-          .dark {
-            --background: 0 0% 4%;
-            --foreground: 0 0% 96%;
-          }
-          body {
-            background-color: hsl(var(--background));
-            color: hsl(var(--foreground));
-          }
-        `}</style>
         <link rel="dns-prefetch" href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com" />
         
         {/* Advanced SEO Meta Tags */}
-        <meta name="theme-color" content="#0A0A0A" />
+        <meta name="theme-color" content="#F4F2EE" />
         <meta name="color-scheme" content="light dark" />
         <meta name="format-detection" content="telephone=yes" />
         <meta name="geo.region" content="TN" />
@@ -252,21 +213,15 @@ export default function RootLayout({
           <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
-      <body className={cn("antialiased overflow-x-hidden min-w-0 font-body")} style={{ backgroundColor: "hsl(var(--background))", color: "hsl(var(--foreground))" }}>
+      <body className="min-w-0 overflow-x-clip antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          // Light by default (Dec 2026): the work shows true on paper. The key
+          // is bumped so saved values from the old dark default do not stick;
+          // the toggle in the footer still saves the visitor's own choice.
+          defaultTheme="light"
           enableSystem={false}
-          // Bumped Oct 1 per Dhia's "make dark mode default, it's better"
-          // ask: defaultTheme flipped back to dark (it was briefly light,
-          // see the v2 note below, from an earlier "restore light as
-          // default" request). Bumping the storage key again invalidates
-          // every visitor's previously-stored "light" value -- including
-          // anyone who got the light default under v2 and never
-          // explicitly chose a theme -- so everyone falls back to the new
-          // real default (dark) once; the toggle itself still works and
-          // persists normally from here on under the new key.
-          storageKey="theme-preference-v3"
+          storageKey="theme-preference-v4"
           enableColorScheme={true}
           themes={["light", "dark"]}
           disableTransitionOnChange={false}

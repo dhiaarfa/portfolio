@@ -1,519 +1,98 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Arabic font (Oct 2026): IBM Plex Sans Arabic, OFL, self-hosted at fixed
-   URLs in public/fonts so app/[locale]/layout.tsx can preload it on /ar
-   pages only. Through next/font it was either preloaded on every page or on
-   none; with none, /ar painted in a fallback face and reflowed when the font
-   arrived (CLS 0.28 on a throttled phone). Latin faces come first so the
-   Arabic-range faces, declared last, win for Arabic characters. */
-@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/ibm-plex-sans-arabic/latin-300.woff2") format("woff2"); }
+/* =====================================================================
+   Dhia Arfa, design system (Dec 2026)
+
+   The idea: paper and ink, one deep green, the work brings the colour.
+   - Display: Alexandria, one family that holds Latin and Arabic.
+   - Body: IBM Plex Sans + IBM Plex Sans Arabic.
+   - Groups are made with space and 1px hairlines, never cards or shadows.
+   - Green marks one action per screen, or the availability dot.
+   This file replaces the former stack of overrides (tactile, stickers,
+   marquee, dot grid, glow). Headings are styled here, once.
+   ===================================================================== */
+
+/* IBM Plex Sans Arabic, OFL, self-hosted at fixed URLs so /ar can preload it
+   (app/[locale]/layout.tsx). Latin faces come first; the Arabic-range faces,
+   declared last, win for Arabic characters. */
 @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/ibm-plex-sans-arabic/latin-400.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/ibm-plex-sans-arabic/latin-500.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/ibm-plex-sans-arabic/latin-600.woff2") format("woff2"); }
-@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/ibm-plex-sans-arabic/latin-700.woff2") format("woff2"); }
-@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/ibm-plex-sans-arabic/arabic-300.woff2") format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
 @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/ibm-plex-sans-arabic/arabic-400.woff2") format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
 @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/ibm-plex-sans-arabic/arabic-500.woff2") format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
 @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/ibm-plex-sans-arabic/arabic-600.woff2") format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
-@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/ibm-plex-sans-arabic/arabic-700.woff2") format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
-:root { --font-arabic: "IBM Plex Sans Arabic"; }
 
 @custom-variant dark (&:is(.dark *));
 
-/* ─── NOISE TEXTURE (premium feel used by Linear, Vercel, Notion) ─── */
-@layer base {
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 128px 128px;
-  }
-}
-
-/* ─── SECTION ALTERNATION ─── */
-.bg-section-tint   { background-color: #f6f0d6; }
-.dark .bg-section-tint { background-color: #111111; }
-
-/* Section seams (roadmap: "a soft fade or a thin accent divider instead of
-   a hard color cut"). Any tinted section fades in from the page background
-   and carries a faint green hairline at its top edge. Drawn as background
-   layers, so it sits under the content and never changes layout. Sections
-   that already paint their own background image, or that continue a
-   gradient from the section above ([data-seamless]), are left alone. */
-section:is(.bg-card, .bg-section-tint, [class*="bg-muted/"], [class*="bg-background/"]):not([class*="bg-gradient"]):not([class*="bg-[url"]):not([class*="bg-dot"]):not([data-seamless]) {
-  background-image:
-    linear-gradient(90deg, transparent, color-mix(in oklab, var(--site-accent) 45%, transparent) 50%, transparent),
-    linear-gradient(to bottom, hsl(var(--background)), transparent 56px);
-  background-size: 100% 1px, 100% 56px;
-  background-repeat: no-repeat;
-  background-position: top center, top center;
-}
-
-.bg-section-subtle { background-color: #f5f5f5; }
-.dark .bg-section-subtle { background-color: #0A0A0A; }
-
-/* ─── SMOOTH TRANSITIONS — theme only (not every element — perf) ─── */
-html.theme-transition,
-html.theme-transition body,
-html.theme-transition .card-base,
-html.theme-transition button,
-html.theme-transition a {
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
-}
-
-/* ─── DARK MODE: readable muted text (no dark-on-dark) ─── */
-.dark .text-slate-500:not(.dark\:text-slate-400):not(.dark\:text-slate-300) {
-  color: hsl(var(--muted-foreground));
-}
-.dark .text-slate-400 {
-  color: hsl(var(--muted-foreground));
-}
-.dark .text-slate-600 {
-  color: hsl(var(--muted-foreground));
-}
-.dark .bg-slate-50 {
-  background-color: hsl(var(--card));
-}
-.dark .bg-slate-100 {
-  background-color: hsl(var(--muted));
-}
-
-/* ─── DARK MODE SURFACES: @radix-ui/colors gray/gray-dark scale ───
-   The former fix here forced literal dark:bg-slate-* utilities onto
-   the token colors with !important overrides, because raw Tailwind
-   slate carries a blue tint that didn't match this site's neutral
-   gray system. That denylist is gone: every component now uses the
-   real semantic utilities (dark:bg-card, dark:bg-muted, dark:bg-
-   secondary, dark:border-border, ...) which already resolve through
-   --background/--card/--muted/--secondary/--border below — themselves
-   now sourced from @radix-ui/colors' gray/gray-dark scale instead of
-   hand-picked lightness values, so there's one real token system, not
-   a patch on top of Tailwind's default palette. */
-
-
-
-/* ─── TYPOGRAPHY — readable desktop sizes ─── */
-@media (min-width: 1024px) {
-  html {
-    font-size: 20px;
-  }
-  body {
-    line-height: 1.65;
-  }
-  .label {
-    font-size: 13px;
-  }
-  .btn-green,
-  .btn-outline {
-    font-size: 16px;
-  }
-  /* Bump common utility sizes on desktop */
-  .text-xs {
-    font-size: 0.875rem;
-  }
-  .text-sm {
-    font-size: 1rem;
-  }
-  .text-base {
-    font-size: 1.125rem;
-  }
-  .text-lg {
-    font-size: 1.25rem;
-  }
-  .text-xl {
-    font-size: 1.375rem;
-  }
-  p:not([class*="text-"]) {
-    font-size: 1.0625rem;
-  }
-}
-
-/* ─── COMPACT SECTION SPACING ─── */
-.section-compact {
-  padding-top: 2.5rem;
-  padding-bottom: 2.5rem;
-}
-@media (min-width: 1024px) {
-  .section-compact {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-  }
-}
-
-/* ─── UNIFIED ACCENT (single green across site) ───
- * Color roles (master roadmap 8, Oct 2026) -- one green, three jobs, kept
- * apart by TREATMENT so green doesn't read as "everything":
- *   1. ACTION  -- solid green fill (.btn-green, .bg-accent, .bg-accent-gradient
- *      on buttons). Only for the primary thing to click: Book a call, Start a
- *      project, Book a workshop. One per view where possible; secondary
- *      actions use .btn-outline (neutral border), never a second fill.
- *   2. ACCENT  -- green text or a faint tint (.text-accent, .bg-accent-subtle,
- *      eyebrow labels, icon tiles, the first tag chip, text links). Marks
- *      emphasis and "this is ours"; not a button.
- *   3. STATUS  -- small green dot / pill for live state ("Available for
- *      projects"). Tiny, never a surface.
- * Everything else is NEUTRAL (slate / --muted): body text, borders, meta
- * lines, and labels like the project cards' "Client" badge. Category hues
- * (pink = design, amber = training, blue = dev) are only for insight and
- * freebie category badges -- see color-role-system-sep2026.md -- and never
- * for buttons. */
-:root { --site-accent: #16a34a; --site-accent-text: #166534; }
-.dark { --site-accent: #22c55e; --site-accent-text: #22c55e; }
-
-/* Green TEXT uses --site-accent-text: on white, #16a34a is only 3.3:1 (below
-   the 4.5:1 WCAG minimum for small text, flagged by axe on every light-mode
-   page); #166534 is 7:1, and still 4.5:1+ on the pale green chip tints. Dark mode keeps the bright green. */
-.text-accent { color: var(--site-accent-text); }
-.text-accent-muted { color: color-mix(in oklab, var(--site-accent) 35%, transparent); }
-/* Solid green fills carry white text. #15803d gives 5:1 against white in
-   both themes; Tailwind's own bg-accent (hsl(var(--accent)), #22c55e-ish)
-   gave 2.3:1. "html .bg-accent" on purpose: a bare .bg-accent rule here is
-   merged into Tailwind's utility at build time and silently dropped.
-   Text, borders and tints keep the brighter --site-accent. */
-html .bg-accent { background-color: #15803d; }
-.bg-accent-subtle { background-color: color-mix(in oklab, var(--site-accent) 12%, transparent); }
-.bg-accent-muted { background-color: color-mix(in oklab, var(--site-accent) 10%, transparent); }
-.border-accent { border-color: var(--site-accent); }
-.border-accent\/15 { border-color: color-mix(in oklab, var(--site-accent) 15%, transparent); }
-.border-accent\/20 { border-color: color-mix(in oklab, var(--site-accent) 20%, transparent); }
-.border-accent\/30 { border-color: color-mix(in oklab, var(--site-accent) 30%, transparent); }
-.border-accent\/50 { border-color: color-mix(in oklab, var(--site-accent) 50%, transparent); }
-/* Sourced directly from Dhia's reference photo (Sep 30): sampled real pixel
- * values from the dark-forest-green corner through the bright-lime core.
- * Decorative-only -- the bright end drops well below 4.5:1 against white,
- * so this is for surfaces with no white text on top (hero glows, dividers,
- * card accents), never for buttons. See .btn-green below for the
- * text-safe cropped version of the same gradient. */
-.gradient-accent { background: linear-gradient(135deg, #0b4a12 0%, #3d8f12 45%, #8ed80c 100%); }
-.shadow-accent\/20 { box-shadow: 0 2px 8px color-mix(in oklab, var(--site-accent) 20%, transparent); }
-.dark .gradient-accent { background: linear-gradient(135deg, #123f10 0%, #4ea312 45%, #a3e60d 100%); }
-
-/* Native cursor is hidden only once CustomCursor (components/custom-cursor.tsx)
-   has confirmed a fine pointer is present and mounted its own dot+ring —
-   so touch devices, reduced-motion visitors, and the moment before JS
-   hydrates all keep the normal OS cursor. */
-html.custom-cursor-active,
-html.custom-cursor-active * {
-  cursor: auto;
-}
-
-/* ─── SECTION LABELS ─── */
-.label {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--site-accent-text);
-  margin-bottom: 8px;
-}
-
-/* ─── CARD BASE ─── */
-.card-base {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  box-shadow: none;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.2s ease;
-}
-.card-base:hover {
-  box-shadow: none;
-  border-color: #cbd5e1;
-}
-.dark .card-base {
-  background: hsl(var(--card));
-  border-color: hsl(var(--border));
-  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-}
-.dark .card-base:hover {
-  border-color: hsl(var(--muted-foreground) / 0.35);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
-}
-.card-brand:hover {
-  border-color: var(--site-accent) !important;
-  box-shadow: none !important;
-}
-
-/* ─── BUTTONS (unified accent) ───
- * Wrapped in @layer components (Sep 30 fix): these were plain, unlayered
- * rules while every Tailwind utility class lives inside Tailwind v4's own
- * `utilities` layer. Per the CSS Cascade Layers spec, ANY unlayered rule
- * always wins over ANY layered rule for the same property, regardless of
- * specificity or source order -- so `display: inline-flex` here was
- * silently beating Tailwind's `hidden`/`md:inline-flex`/`md:hidden` on
- * every element that combined `.btn-green` with a responsive-visibility
- * utility. That's exactly what caused the navbar's "Book a free call"
- * button to render fully expanded (with the calendar-icon compact button
- * ALSO showing) at every viewport width, overflowing the mobile controls
- * cluster and visually covering the logo/avatar (Dhia's screenshot report,
- * Sep 30). Putting these in @layer components restores the intended
- * Tailwind layer order (base < components < utilities), so ordinary
- * (non-`!`) utility classes can once again correctly show/hide/override
- * these buttons by breakpoint. */
-@layer components {
-  /* Gradient sourced from Dhia's reference photo (Sep 30), cropped to just
-   * its dark-forest-to-medium-leafy segment -- NOT the full vivid range
-   * (see .gradient-accent above for that). Both stops individually
-   * contrast-checked against white text: #0b4a12 = 10.49:1, #297210 =
-   * 5.99:1 at rest, and the hover state's brightness(1.1) filter still
-   * keeps the lightest point at ~5.18:1 -- comfortably clear of the 4.5:1
-   * WCAG AA minimum at every point along the gradient, in both states.
-   * This was the whole point of the request: the real reference gradient,
-   * with white button text staying 100% legible, not just "close enough". */
-  .btn-green {
-    display: inline-flex; align-items: center; gap: var(--space-1);
-    background: linear-gradient(135deg, #0b4a12 0%, #297210 100%); color: white;
-    font-size: 14px; font-weight: 600;
-    padding: 12px 24px; border-radius: 9999px;
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--site-accent) 30%, transparent);
-    border: none; cursor: pointer; white-space: nowrap;
-    text-decoration: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-  }
-  .btn-green:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 4px 20px color-mix(in oklab, var(--site-accent) 35%, transparent);
-    transform: translateY(-2px);
-  }
-  .btn-outline {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: transparent; color: #334155;
-    font-size: 14px; font-weight: 500;
-    padding: 11px 24px; border-radius: 14px;
-    border: 1.5px solid #e2e8f0;
-    cursor: pointer; white-space: nowrap;
-    text-decoration: none;
-    transition: all 0.2s ease;
-  }
-  .btn-outline:hover {
-    border-color: var(--site-accent); color: var(--site-accent);
-    background: color-mix(in oklab, var(--site-accent) 8%, transparent);
-  }
-  /* Same text-safe gradient as .btn-green, for small icon-only accent
-   * buttons that carry white content but aren't full pills (the navbar's
-   * compact mobile "book a call" button). */
-  .bg-accent-gradient {
-    background: linear-gradient(135deg, #0b4a12 0%, #297210 100%);
-  }
-}
-@layer components {
-  .dark .btn-outline { color: #F5F5F5; border-color: #1F1F1F; }
-  .dark .btn-outline:hover { border-color: var(--site-accent); color: var(--site-accent); background: color-mix(in oklab, var(--site-accent) 12%, transparent); }
-}
-
-/* ─── RTL Arabic font ───
-   Sep 30 CRITICAL fix, found via live getComputedStyle() verification in a
-   real browser: this rule was written as bare `[dir="rtl"] { ... }`, which
-   only matches the element `dir="rtl"` is actually set on (`<html>`) -- it
-   does NOT cascade to descendants via an attribute selector the way
-   inheritance would. Every element that actually renders Arabic text
-   (body, h1-h6, p, a, button, li, span, input, textarea, label) has its
-   own explicit font-family/letter-spacing declared elsewhere (in
-   `@layer base`), which layer-precedence rules make LOWER priority than
-   this unlayered block -- but only for elements this selector actually
-   matches. Since it never matched body/h1/p/etc. at all, those layered
-   declarations had no unlayered competitor here and won by default,
-   silently no-opping this entire block below the <html> tag itself.
-   Confirmed live: computed font-family on /ar's <body> and <h1> was
-   "Inter, ... Cairo, ..." (Inter first) instead of the intended
-   Cairo-primary stack, and h1's letter-spacing/line-height stayed at the
-   Latin defaults (-0.04em / 1) instead of this block's 0 / 1.85. Fixed by
-   explicitly listing every text-bearing descendant so the (still
-   unlayered, still layer-priority-winning) declarations actually reach
-   the elements that render text. */
-[dir="rtl"],
-[dir="rtl"] body,
-[dir="rtl"] h1,
-[dir="rtl"] h2,
-[dir="rtl"] h3,
-[dir="rtl"] h4,
-[dir="rtl"] h5,
-[dir="rtl"] h6,
-[dir="rtl"] p,
-[dir="rtl"] a,
-[dir="rtl"] button,
-[dir="rtl"] li,
-[dir="rtl"] span,
-[dir="rtl"] label,
-[dir="rtl"] input,
-[dir="rtl"] textarea {
-  /* Sep 30 follow-up fix: this list used to end in `var(--font-dm-sans)`,
-     a custom property that is never defined anywhere in the codebase (DM
-     Sans was removed during the Inter migration and this reference was
-     never cleaned up). An undefined var() reference makes the WHOLE
-     font-family declaration invalid at computed-value time -- not just
-     that one token -- which silently fell back to the inherited/initial
-     value. That was harmless while this rule only matched <html> (nothing
-     renders text directly on <html>), but once the selector above was
-     expanded to also match body/h1-h6/p/a/etc., it started computing to
-     the browser's bare default serif font (e.g. "Times New Roman") on
-     every one of them instead of the Arabic font -- confirmed live via
-     getComputedStyle() immediately after deploying the selector fix.
-     Dropping the dangling reference restores the intended Arabic stack. */
-  font-family: var(--font-arabic), 'Noto Sans Arabic', sans-serif;
-  letter-spacing: 0 !important;
-  word-spacing: 0.05em;
-  line-height: 1.85;
-}
-[dir="rtl"] .icon-arrow { transform: scaleX(-1); }
-
-/* ─── HIDE SCROLLBAR on horizontal scrollers ─── */
-.scrollbar-hide::-webkit-scrollbar { display: none; }
-.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-
-/* ─── RTL layout helpers (Section I) ─── */
-[dir="rtl"] .flex-row { flex-direction: row-reverse; }
-[dir="rtl"] .text-left { text-align: right; }
-[dir="rtl"] .text-right { text-align: left; }
-[dir="rtl"] [data-icon="arrow-right"] { transform: scaleX(-1); }
-
+/* ---------- Tokens ---------- */
 :root {
-  /* Light mode colors - shadcn base tokens */
-  color-scheme: light dark;
-  --background: 50 62% 95%; /* warm cream, Nov 2026 */
-  --foreground: 0 0% 12.5%; /* @radix-ui/colors gray-12 #202020 */
-  --card: 48 70% 98%;
-  --card-foreground: 0 0% 12.5%; /* @radix-ui/colors gray-12 */
-  --muted: 0 0% 91%; /* @radix-ui/colors gray-4 #e8e8e8 */
-  --muted-foreground: 0 0% 39.2%; /* @radix-ui/colors gray-11 #646464 */
-  --accent: var(--zia-green);
-  --accent-foreground: 0 0% 5%;
-  --border: 0 0% 85.1%; /* @radix-ui/colors gray-6 #d9d9d9 */
-  --radius: 0.375rem; /* Preserving existing value */
-  --primary: 0 0% 12.5%; /* @radix-ui/colors gray-12 */
-  --primary-foreground: 0 0% 98.8%; /* @radix-ui/colors gray-1 */
-  --secondary: 0 0% 87.8%; /* @radix-ui/colors gray-5 #e0e0e0 */
-  --secondary-foreground: 0 0% 12.5%; /* @radix-ui/colors gray-12 */
-  --destructive: 0 84.2% 60.2%; /* Preserving existing value */
-  --destructive-foreground: 0 0% 100%; /* Preserving existing value */
-  --popover: 0 0% 98.8%; /* @radix-ui/colors gray-1 */
-  --popover-foreground: 0 0% 12.5%; /* @radix-ui/colors gray-12 */
-  --input: 0 0% 85.1%; /* @radix-ui/colors gray-6 */
-  --ring: var(--zia-green);
+  color-scheme: light;
+  --font-arabic: "IBM Plex Sans Arabic";
+  --font-display-stack: var(--font-alexandria), "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
 
-  /* Shadcn default chart colors (added from diff) */
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  /* Bare HSL triplets: Tailwind utilities below wrap them in hsl(). */
+  --background: 40 21.4% 94.5%;        /* paper  #F4F2EE */
+  --foreground: 60 2.6% 7.6%;          /* ink    #141413 */
+  --card: 45 28.6% 97.3%;              /* raised #FAF9F6 */
+  --card-foreground: 60 2.6% 7.6%;
+  --popover: 45 28.6% 97.3%;
+  --popover-foreground: 60 2.6% 7.6%;
+  --muted: 40 19% 90.8%;               /* recess #ECE9E3 */
+  --muted-foreground: 50 3.4% 36%;     /* stone, a step darker than #6B6A65 so it holds 4.5:1 on --muted too */
+  --secondary: 40 19% 90.8%;
+  --secondary-foreground: 60 2.6% 7.6%;
+  --border: 44 12.6% 82.9%;            /* line   #D9D6CE */
+  --input: 50 4% 58%;                  /* field edges need 3:1 */
+  --primary: 60 2.6% 7.6%;
+  --primary-foreground: 40 21.4% 94.5%;
+  --accent: 153.3 79.4% 26.7%;         /* Zia green #0E7A4A */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 4 70% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 153.3 79.4% 26.7%;
+  --radius: 4px;
 
-  /* Shadcn default sidebar colors (added from diff) */
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --site-accent: #0e7a4a;
+  --site-accent-text: #0e7a4a;
+  --accent-fill: #0e7a4a;
+  --accent-fill-hover: #0b6139;
 
-  /* Zia Studio brand – electric lime on black */
-  --zia-green: 142 70% 45%;
-  --zia-lime: 84 100% 50%;
-  --zia-lime-hex: #AAFF00;
-
-  /* Design token system – 8px grid */
-  --space-1: 8px;
-  --space-2: 16px;
-  --space-3: 24px;
-  --space-4: 32px;
-  --space-6: 48px;
-  --space-8: 64px;
-  --space-12: 96px;
-
-  /* Palette: primary #0A0A0A, surface #111111, borders #1F1F1F, accent #AAFF00 */
-  --brand: #AAFF00;
-  --brand-light: #f0fdf4;
-  --brand-mid: #dcfce7;
-  --brand-glow: rgba(34, 197, 94, 0.25);
-  --surface-0: #ffffff;
-  --surface-1: #f8fafc;
-  --surface-2: #f0fdf4;
-  --surface-dark: #0f172a;
-  --surface-card: #ffffff;
-  --ink-1: #0f172a;
-  --ink-2: #334155;
-  --ink-3: #64748b;
-  --ink-4: #94a3b8;
-  --border-token: #e2e8f0;
-  --border-hover: #16a34a;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
-  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.06);
-  --shadow-green: 0 4px 20px rgba(22,163,74,0.30);
-  --shadow-green-lg: 0 8px 32px rgba(22,163,74,0.35);
+  --gutter: clamp(16px, 4.2vw, 64px);
+  --header-h: 64px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+@media (min-width: 1024px) { :root { --header-h: 76px; } }
 
 .dark {
   color-scheme: dark;
-  --background: 0 0% 6.7%; /* @radix-ui/colors gray-1 dark #111111 */
-  --foreground: 0 0% 93.3%; /* @radix-ui/colors gray-12 dark #eeeeee */
-  --card: 0 0% 9.8%; /* @radix-ui/colors gray-2 dark #191919 */
-  --card-foreground: 0 0% 93.3%; /* @radix-ui/colors gray-12 dark */
-  --muted: 0 0% 16.5%; /* @radix-ui/colors gray-4 dark #2a2a2a */
-  --muted-foreground: 0 0% 70.6%; /* @radix-ui/colors gray-11 dark #b4b4b4 */
-  --accent: var(--zia-green);
-  --accent-foreground: 0 0% 6.7%; /* @radix-ui/colors gray-1 dark */
-  --border: 0 0% 22.7%; /* @radix-ui/colors gray-6 dark #3a3a3a */
-  --primary: 0 0% 93.3%; /* @radix-ui/colors gray-12 dark */
-  --primary-foreground: 0 0% 6.7%; /* @radix-ui/colors gray-1 dark */
-  --secondary: 0 0% 19.2%; /* @radix-ui/colors gray-5 dark #313131 */
-  --secondary-foreground: 0 0% 93.3%; /* @radix-ui/colors gray-12 dark */
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 6.7%; /* @radix-ui/colors gray-1 dark */
-  --popover: 0 0% 9.8%; /* @radix-ui/colors gray-2 dark */
-  --popover-foreground: 0 0% 93.3%; /* @radix-ui/colors gray-12 dark */
-  --input: 0 0% 22.7%; /* @radix-ui/colors gray-6 dark */
-  --ring: var(--zia-green);
-
-  /* Shadcn default chart colors (added from diff) */
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-
-  /* Shadcn default sidebar colors (added from diff) */
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
-
+  --background: 60 2.9% 6.9%;          /* #121211 */
+  --foreground: 50 13.6% 91.4%;        /* #ECEBE6 */
+  --card: 60 4% 9.8%;
+  --card-foreground: 50 13.6% 91.4%;
+  --popover: 60 4% 11%;
+  --popover-foreground: 50 13.6% 91.4%;
+  --muted: 60 3.5% 13.5%;
+  --muted-foreground: 47 4.9% 66%;
+  --secondary: 60 3.5% 16%;
+  --secondary-foreground: 50 13.6% 91.4%;
+  --border: 45 4.5% 20%;
+  --input: 47 4% 42%;
+  --primary: 50 13.6% 91.4%;
+  --primary-foreground: 60 2.9% 6.9%;
+  --accent: 146.9 60.5% 52.4%;         /* #3CCF7E */
+  --accent-foreground: 60 2.9% 6.9%;
+  --ring: 146.9 60.5% 52.4%;
+  --destructive: 4 80% 68%;
+  --destructive-foreground: 60 2.9% 6.9%;
+  --site-accent: #3ccf7e;
+  --site-accent-text: #3ccf7e;
 }
 
 @theme inline {
-  /* Site default typeface (Sep 30): Inter, loaded in app/layout.tsx via
-     next/font/google as --font-inter. IBM Plex Sans Arabic is inserted right after it
-     (not at the very end) so Arabic glyphs -- which Inter doesn't have --
-     still resolve to IBM Plex Sans Arabic's design instead of falling through to a
-     generic system font; Latin text is unaffected since Inter covers it. */
   --font-sans: var(--font-plex-sans), var(--font-arabic), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  /* These wrap the raw "H S% L%" triplets below in hsl(...) so the Tailwind
-     utilities generated from them (bg-popover, bg-card, bg-background,
-     text-foreground, border-border, and every shadcn primitive built on
-     those — Dialog, DropdownMenu, Accordion, Carousel, ...) get a real,
-     valid CSS color instead of an invalid bare triplet. Without this,
-     `background-color: var(--color-popover)` resolved to the literal text
-     "0 0% 100%" — invalid, so the browser dropped the declaration and the
-     popover rendered fully transparent (the Resume dropdown's "see-through"
-     bug). The root --background/--popover/etc. variables themselves stay
-     bare on purpose: other rules in this file already wrap them manually
-     (e.g. `hsl(var(--muted-foreground))`), and double-wrapping those would
-     break instead of fix them. */
+  --font-display: var(--font-display-stack);
+
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-card: hsl(var(--card));
@@ -533,633 +112,284 @@ html.custom-cursor-active * {
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: 8px;
-  --radius-3xl: 10px;
-  --radius-4xl: 12px;
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Square-cornered by default; only tiny controls round. */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
 }
 
+@theme {
+  /* Body 17px on a 16px root. One family weight ceiling: 600. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.4;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
+
+  /* Tailwind's slate carries a blue cast and its greens are off-palette.
+     Same names, our neutrals and our green, so every utility stays on it. */
+  --color-slate-50: #faf9f6;
+  --color-slate-100: #ece9e3;
+  --color-slate-200: #d9d6ce;
+  --color-slate-300: #c4c1b8;
+  --color-slate-400: #8f8d86;
+  --color-slate-500: #5f5e59;
+  --color-slate-600: #52514c;
+  --color-slate-700: #3d3c38;
+  --color-slate-800: #292926;
+  --color-slate-900: #141413;
+  --color-slate-950: #0d0d0c;
+  --color-green-50: #e9f1ec;
+  --color-green-100: #d5e6dc;
+  --color-green-200: #a9ccb8;
+  --color-green-300: #86dfae;
+  --color-green-400: #3ccf7e;
+  --color-green-500: #17935b;
+  --color-green-600: #0e7a4a;
+  --color-green-700: #0c683f;
+  --color-green-800: #0a5232;
+  --color-green-900: #0b3c27;
+  --color-green-950: #0c2118;
+}
+
+/* ---------- Base ---------- */
 @layer base {
-  * {
-    @apply border-border outline-ring/50; /* Updated from diff */
-  }
+  * { @apply border-border; }
 
-  /* Global keyboard-focus fallback: guarantees every interactive element
-     gets a visible focus ring even if it doesn't opt into its own
-     focus-visible:ring-* utility. Components that already set their own
-     focus-visible treatment (e.g. shadcn's ring + outline-none) take
-     precedence since their utility classes load after this base rule. */
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible,
-  textarea:focus-visible,
-  select:focus-visible,
-  [tabindex]:focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
-
-  html {
-    color-scheme: light dark;
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 24px); }
 
   body {
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    caret-color: var(--site-accent);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    @apply bg-background text-foreground;
   }
 
-  html.dark {
-    color-scheme: dark;
+  a, button, input, textarea, select, summary {
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
   }
 
-  /* General Sans is the site's single principal typeface (replaces the
-     earlier Clash Display + Satoshi pairing) — a clean grotesque sans used
-     for both headings and body text, matching the reference portfolio Dhia
-     asked to match. It doesn't need Clash Display's extra tracking, so
-     letter-spacing on headings has been brought back down to near-default. */
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    letter-spacing: 0.005em;
-    font-family: var(--font-sans);
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
-  /* Display voice: IBM Plex Serif for the two top heading levels. The
-     Arabic face follows it in the stack, so /ar headings are unaffected. */
-  h1,
-  h2 {
-    font-family: var(--font-plex-serif), var(--font-arabic), Georgia, "Times New Roman", serif;
-  }
-
-  /* Coherent default weight per heading level — a plain <h1>/<h2>/<h3> with
-     no extra weight utility used to inherit the body's regular (400) weight
-     from Tailwind's preflight reset, which is why some headings sitewide
-     rendered "gras" and others "regular" purely by accident of whether the
-     author remembered to add a font-* weight class. These defaults make
-     every heading bold-by-default; a utility class on a specific heading
-     (e.g. font-black on a hero h1) still wins, since utilities load after
-     this base layer. */
-  /* h1's clamp floor is 2.75rem (44px), always past the 40px "large title"
-     threshold, so it gets Inter's tight tracking-[-0.04em]/leading-none
-     treatment site-wide by default here rather than needing that pair of
-     utility classes repeated on every hero/page h1 individually. h2/h3 can
-     fall below 40px on small viewports (their clamps dip to 28px), so they
-     keep the gentler shared letter-spacing above instead. */
-  h1 { font-size: clamp(2.75rem, 7.5vw, 5.25rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.02; }
-  h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 600; }
-  h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); font-weight: 700; }
-  h4, h5, h6 { font-weight: 600; }
-  p { @apply leading-relaxed; }
-
-  a,
-  button,
-  li,
-  span {
-    font-family: var(--font-sans);
-  }
-
-  /* Spans inside headings keep the heading's face (the rule above forced
-     them back to sans, splitting two-tone headlines across two fonts). */
-  h1 span,
-  h2 span,
-  .font-display span {
-    font-family: inherit;
-  }
+  p { text-wrap: pretty; }
+  ::selection { background: hsl(var(--foreground)); color: hsl(var(--background)); }
 }
 
-/* Utility font classes */
-/* IBM Plex Sans Arabic is already folded into --font-sans itself (see the @theme inline
-   block above), so these three just point at the shared token now --
-   General Sans is gone from the codebase entirely as of Sep 30. */
-.font-display {
-  font-family: var(--font-plex-serif), var(--font-arabic), Georgia, "Times New Roman", serif;
-  letter-spacing: 0;
-}
+html { scrollbar-color: hsl(var(--muted-foreground) / 0.5) transparent; }
 
-.font-heading {
-  font-family: var(--font-sans);
-}
-
-.font-body {
-  font-family: var(--font-sans);
-  letter-spacing: 0.005em;
-}
-
-/* Italic serif accent — used sparingly (e.g. the rotating-role word in the
-   homepage hero) for the "end to end."-style flourish under a bold sans
-   headline, per Dhia's reference screenshot. Never used for body copy.
-   Same Arabic-fallback gap as above (Fraunces has no Arabic glyphs), plus
-   Arabic has no real italic form -- a faux-obliqued Arabic glyph reads as
-   broken, not stylish -- so Arabic gets IBM Plex Sans Arabic upright instead of inheriting
-   whatever generic serif the browser happens to pick. */
-.font-accent-italic {
-  /* Name kept for callers; no longer serif italic (Nov 2026 audit). */
-  font-family: var(--font-sans);
-  font-style: normal;
-}
-
-[dir="rtl"] .font-accent-italic {
-  font-family: var(--font-arabic), sans-serif;
-  font-style: normal;
-}
-
-/* The site's one recurring signature decorative motif -- a faint dot-grid
-   wash used behind the homepage hero, the footer's CTA band, the 404 page,
-   and the Designer hero. Before this, each usage hand-rolled its own
-   inline radial-gradient with slightly different dot size (1px/1.5px),
-   spacing (16-28px), and in one case a hardcoded hex instead of the accent
-   token -- close enough to look like copy-paste drift rather than one
-   deliberate signature texture. Callers still control their own opacity
-   and optional mask (each context's fade/placement is legitimately
-   different), just not the shape of the dot itself. */
-.bg-dot-grid {
-  /* Dot-grid wash retired Nov 2026: with the glow it was the site's most
-     template-looking texture. Class kept so callers need no change. */
-  background-image: none;
-}
-
-/* Homepage hero: the dot grid lights up around the mouse
-   (hero-annotated-portrait.tsx sets --mx/--my). */
-.hero-dot-spotlight {
-  display: none;
-  -webkit-mask-image: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), black, transparent 70%);
-  mask-image: radial-gradient(180px circle at var(--mx, -999px) var(--my, -999px), black, transparent 70%);
-}
-
-/* ─── HOMEPAGE HERO: full-bleed blended portrait (Oct 2026) ───
- * The hero photo (hero-annotated-portrait.tsx) is a background layer
- * behind all hero content, masked so it reads as part of the page rather
- * than a pasted rectangle. Two masks, combined with mask-composite:
- * intersect (-webkit-mask-composite: source-in as the prefixed
- * equivalent) so there is no hard edge anywhere:
- *   1. a directional fade that dissolves the photo into the section
- *      background on the side where the hero text sits;
- *   2. a feather on the remaining edges (never the subject-facing edge).
- * The crop and the fade direction both change by breakpoint: horizontal
- * on desktop/tablet (photo lives beside a text column), vertical on
- * mobile (photo sits above the stacked text instead of behind it). The
- * subject (head, beard, shoulders) is always inside the fully-opaque
- * zone -- the stops below were chosen and screenshot-verified against
- * the actual portrait (public/images/photos/dhia-hero-green.jpg) so the
- * fade never touches skin or hair, only the photo's own dark background.
- */
-
-/* Mobile + tablet (<1024px), Oct 2026: photo fills the top of the hero
-   and dissolves slowly downward, so the hero text (which now starts at
-   ~36vh, over the shoulders) overlays the photo's faded lower half -- the
-   vertical counterpart of the desktop left-side fade. The face stays in
-   the fully opaque top half. Tablet used to have its own side-by-side
-   crop; it put the H1 across the face, so it now shares this layout. */
-.hero-photo-mask {
-  -webkit-mask-image:
-    linear-gradient(to bottom, black 0%, black 50%, rgba(0, 0, 0, 0.8) 62%, rgba(0, 0, 0, 0.5) 74%, rgba(0, 0, 0, 0.2) 87%, transparent 100%),
-    linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, black 0%, black 50%, rgba(0, 0, 0, 0.8) 62%, rgba(0, 0, 0, 0.5) 74%, rgba(0, 0, 0, 0.2) 87%, transparent 100%),
-    linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
-  mask-composite: intersect;
-}
-.hero-photo-dots {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 48%, black 88%, black 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, transparent 48%, black 88%, black 100%);
-}
-
-/* Desktop (≥1024px): photo full-height on the right, fading left behind
-   the text column. */
-@media (min-width: 1024px) {
-  .hero-photo-mask {
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, transparent 35%, rgba(0, 0, 0, 0.08) 41%, rgba(0, 0, 0, 0.28) 47%, rgba(0, 0, 0, 0.55) 52%, rgba(0, 0, 0, 0.82) 57%, black 62%, black 100%),
-      linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%),
-      linear-gradient(to right, black 0%, black 90%, transparent 100%);
-    -webkit-mask-composite: source-in, source-in;
-    mask-image:
-      linear-gradient(to right, transparent 0%, transparent 35%, rgba(0, 0, 0, 0.08) 41%, rgba(0, 0, 0, 0.28) 47%, rgba(0, 0, 0, 0.55) 52%, rgba(0, 0, 0, 0.82) 57%, black 62%, black 100%),
-      linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%),
-      linear-gradient(to right, black 0%, black 90%, transparent 100%);
-    mask-composite: intersect;
-  }
-  .hero-photo-dots {
-    -webkit-mask-image: linear-gradient(to right, black 0%, black 28%, transparent 52%);
-    mask-image: linear-gradient(to right, black 0%, black 28%, transparent 52%);
-  }
-}
-
-/* The cursor-reactive-looking blur circle from the old HUD stage is
-   retargeted here to sit over the photo's own lime glow disc instead of
-   floating separately -- it extends that glow a little past the photo's
-   masked edge so the dissolve into the dot-grid/background reads as one
-   continuous light source, not two overlapping circles. Static (no
-   mouse-tracking ever existed), with a slow opacity breathe gated behind
-   prefers-reduced-motion. */
-@keyframes hero-glow-breathe {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 0.7; }
-}
-.hero-glow-pulse {
-  animation: hero-glow-breathe 6s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-glow-pulse {
-    animation: none;
-    opacity: 0.6;
-  }
-}
-
-/* Card shadows from design token system */
-.shadow-card {
-  box-shadow: var(--shadow-card);
-}
-.shadow-card-hover {
-  box-shadow: var(--shadow-card-hover);
-}
-.shadow-green {
-  box-shadow: var(--shadow-green);
-}
-.shadow-green-lg {
-  box-shadow: var(--shadow-green-lg);
-}
-
-/* Section heading style — canonical H2 treatment used across every page's
-   "label + heading + intro" section header. Previously aliased to 'Clash
-   Display', a typeface the site stopped loading when it switched to
-   General Sans as its single principal font — so every heading using this
-   class was silently falling back to the browser's default serif/system
-   font instead of matching the rest of the page. That mismatch (a
-   different family, and no explicit weight) is very likely what read as
-   "fonts not coherent" between sections. */
-.font-serif {
-  font-family: var(--font-plex-serif), var(--font-arabic), Georgia, "Times New Roman", serif;
-  font-weight: 700;
-  letter-spacing: 0.005em;
-}
-
-/* Canonical hero H1 — used for the big page-intro headline on Home, About,
-   Trainer, Designer and Developer. One size, one weight, one leading value
-   instead of each page picking its own clamp() range and mixing
-   font-extrabold with font-black. */
-.h1-hero {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  /* Tightened to -0.04em/leading-none for Inter (Sep 30 font switch) -- its
-     upper clamp bound (4rem/64px) is well past the 40px "large title"
-     threshold where tight tracking reads best. */
-  letter-spacing: -0.04em;
-  line-height: 1;
-  font-size: clamp(2.25rem, 6vw, 4rem);
-  text-wrap: balance;
-}
-
-/* Home hero specifically holds a full-sentence positioning statement (the
-   promoted tagline, see HomePageClient.tsx), not a 2-4 word headline like
-   the Designer/Trainer/Developer heroes that share .h1-hero above -- at the
-   same clamp/line-height that sentence wrapped into a huge multi-line block
-   and visibly inflated the whole hero section. Same family/weight, smaller
-   scale and slightly looser leading so a full sentence reads comfortably. */
-.h1-hero-tagline {
-  font-family: var(--font-plex-serif), var(--font-arabic), Georgia, serif;
+/* ---------- Type ----------
+   Unlayered on purpose: heading scale is decided here, not by per-component
+   size utilities. Use .h-sm to opt a heading down to label size. */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display-stack);
   font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 1.12;
-  font-size: clamp(2rem, 3.6vw, 2.875rem);
   text-wrap: balance;
 }
+h1 { font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.06; letter-spacing: -0.028em; }
+h2 { font-size: clamp(1.625rem, 3.1vw, 2.75rem); line-height: 1.12; letter-spacing: -0.02em; }
+h3 { font-size: clamp(1.1875rem, 1.6vw, 1.375rem); line-height: 1.3; letter-spacing: -0.01em; }
+h4 { font-size: 1.0625rem; line-height: 1.4; }
+.h-sm { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; letter-spacing: 0; font-weight: 600; }
+.h-lg { font-size: clamp(2rem, 5.2vw, 4.75rem); line-height: 1.04; letter-spacing: -0.03em; }
+.lead { font-size: clamp(1.1875rem, 1.6vw, 1.4375rem); line-height: 1.5; }
+.meta { font-size: 0.875rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+.measure { max-width: 62ch; }
+.tnum { font-variant-numeric: tabular-nums; }
 
-/* Canonical article/detail H1 — used for Insights articles, Work case
-   studies, and the Freebies hero, which read as a page title rather than a
-   full marketing headline and don't need hero-scale type. */
-.h1-article {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  /* Tightened for Inter (Sep 30) -- upper clamp bound (3rem/48px) clears
-     the 40px "large title" threshold even though the lower bound doesn't. */
-  letter-spacing: -0.04em;
-  line-height: 1;
-  font-size: clamp(1.875rem, 4vw, 3rem);
-  text-wrap: balance;
+/* Arabic: Plex Arabic first (the Latin fallback face would otherwise claim
+   Arabic glyphs), no tracking (it breaks the joins), taller lines. */
+html[dir="rtl"] body, div[dir="rtl"].contents, html[dir="rtl"] :is(input, textarea, select) {
+  font-family: var(--font-arabic), var(--font-plex-sans), sans-serif;
+  line-height: 1.8;
 }
+[dir="rtl"] :is(h1, h2, h3, h4, .font-display, .h-lg, .h-sm) { letter-spacing: 0; }
+[dir="rtl"] :is(h1, .h-lg) { line-height: 1.3; }
+[dir="rtl"] h2 { line-height: 1.35; }
+[dir="rtl"] h3 { line-height: 1.5; }
+[dir="rtl"] .h-sm { font-family: var(--font-arabic), sans-serif; }
+[dir="rtl"] .text-left { text-align: right; }
+[dir="rtl"] .text-right { text-align: left; }
+.font-ar { font-family: var(--font-display-stack); letter-spacing: 0; }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
+/* ---------- Layout ---------- */
+.wrap { width: 100%; max-width: calc(1320px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: clamp(72px, 9.5vw, 144px); }
+.section-tight { padding-block: clamp(48px, 5.5vw, 80px); }
+.page-top { padding-top: calc(var(--header-h) + clamp(32px, 5vw, 80px)); }
+.grid12 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 24px; }
+@media (min-width: 1024px) { .grid12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+.rule { border-top: 1px solid hsl(var(--border)); }
+/* Rows split by hairlines: indexes, facts, price lists, steps. */
+.rows > * { border-top: 1px solid hsl(var(--border)); }
+.rows > *:last-child { border-bottom: 1px solid hsl(var(--border)); }
 
-/* Selection styles */
-::selection {
-  @apply bg-foreground text-background;
-}
+/* ---------- Colour helpers ---------- */
+.text-accent { color: var(--site-accent-text); }
+html .bg-accent { background-color: var(--accent-fill); }
+.bg-accent-subtle { background-color: color-mix(in oklab, var(--site-accent) 9%, transparent); }
+.border-accent { border-color: var(--site-accent); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--site-accent); flex: none; }
+/* Muted text utilities read the token in both themes. */
+:is(.text-slate-400, .text-slate-500) { color: hsl(var(--muted-foreground)); }
+.dark .text-slate-600 { color: hsl(var(--muted-foreground)); }
 
-/* Theme transition utilities */
-.theme-transition {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-/* Ensure all interactive elements transition smoothly */
-button,
-a,
-input,
-textarea,
-select {
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: hsl(var(--background));
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary) / 0.5);
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary) / 0.7);
-}
-
-/* Modern animations */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
+/* ---------- Actions ----------
+   In the components layer so utilities (hidden, md:inline-flex) still win. */
+@layer components {
+  .btn-green {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 10px 22px; border-radius: 6px;
+    background: var(--accent-fill); color: #fff;
+    font-size: 1rem; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none;
+    cursor: pointer;
   }
-  50% {
-    transform: translateY(-10px);
+  .btn-green:hover { background: var(--accent-fill-hover); }
+  .btn-green:active { transform: translateY(1px); }
+  .btn-green:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .btn-ink {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 42px; padding: 8px 16px; border-radius: 6px;
+    border: 1px solid hsl(var(--foreground)); color: hsl(var(--foreground));
+    font-size: 0.9375rem; font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer;
   }
-}
+  .btn-ink:hover { background: hsl(var(--foreground)); color: hsl(var(--background)); }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* Testimonials ticker */
-@keyframes ticker {
-  0% {
-    transform: translateX(0);
+  .link, .btn-outline {
+    color: hsl(var(--foreground)); font-weight: 500; cursor: pointer;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em;
+    text-decoration-color: hsl(var(--foreground) / 0.35);
   }
-  100% {
-    transform: translateX(-50%);
+  .link:hover, .btn-outline:hover { text-decoration-color: currentColor; color: var(--site-accent-text); }
+  .btn-outline { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; }
+
+  /* Form fields */
+  .field {
+    width: 100%; min-height: 48px; padding: 11px 14px; border-radius: 4px;
+    border: 1px solid hsl(var(--input)); background: hsl(var(--card)); color: hsl(var(--foreground));
+    font-size: 1rem;
   }
+  .field::placeholder { color: hsl(var(--muted-foreground)); }
+  .field:hover { border-color: hsl(var(--foreground) / 0.6); }
+  .field:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 1px; }
+  .field[aria-invalid="true"] { border-color: hsl(var(--destructive)); }
+
+  /* Filter tabs: text, the active one underlined. */
+  .tab { padding: 8px 0; min-height: 44px; color: hsl(var(--muted-foreground)); font-weight: 500; border-bottom: 2px solid transparent; cursor: pointer; }
+  .tab:hover { color: hsl(var(--foreground)); }
+  .tab[aria-pressed="true"] { color: hsl(var(--foreground)); border-bottom-color: hsl(var(--foreground)); }
 }
 
-.animate-ticker {
-  animation: ticker 40s linear infinite;
+/* ---------- Images of work ---------- */
+.shot { position: relative; overflow: hidden; background: hsl(var(--muted)); }
+.shot img { transition: transform 0.6s var(--ease); }
+a:hover > .shot img, .group:hover .shot img { transform: scale(1.025); }
+
+/* ---------- Signature: the name in two scripts ----------
+   "Dhia" starts at the left margin, "ضياء" at the right: each script from
+   the side it is read from. On load they sit on each other's side, then swap
+   once, each wiped in along its own reading direction (window and content
+   move by opposite amounts, so only transforms animate). */
+.lockup {
+  direction: ltr; display: flex; justify-content: space-between; align-items: flex-start;
+  font-family: var(--font-display-stack); font-weight: 800;
+  font-size: clamp(64px, 17.4vw, 256px); line-height: 1; letter-spacing: 0;
+  user-select: none;
+}
+/* The inner padding leaves room for the tall alif and the dots below the
+   line; the slot margins pull both words optically onto the page margins. */
+.lockup-slot { display: grid; overflow: hidden; }
+.lockup-slot-start { margin-inline-start: -0.062em; }
+.lockup-slot-end { margin-inline-end: -0.052em; }
+.lockup-slot > span { grid-area: 1 / 1; overflow: hidden; padding-block: 0.12em 0.26em; }
+.lockup-slot > span > span { display: block; white-space: nowrap; padding-inline: 0.02em; }
+.lockup-slot [lang="en"] { letter-spacing: -0.045em; }
+.lockup-slot-end { text-align: right; }
+.lockup-slot > .is-out { transform: translateX(102%); }
+.lockup-slot > .is-out > span { transform: translateX(-102%); }
+.lockup-slot-end > .is-out { transform: translateX(-102%); }
+.lockup-slot-end > .is-out > span { transform: translateX(102%); }
+@media (prefers-reduced-motion: no-preference) {
+  .lockup-slot > span, .lockup-slot > span > span { animation: 0.95s cubic-bezier(0.65, 0, 0.2, 1) 0.3s both; }
+  .lockup-slot-start > .is-in { animation-name: from-left; }
+  .lockup-slot-start > .is-in > span { animation-name: from-right; }
+  .lockup-slot-start > .is-out { animation-name: to-right; }
+  .lockup-slot-start > .is-out > span { animation-name: to-left; }
+  .lockup-slot-end > .is-in { animation-name: from-right; }
+  .lockup-slot-end > .is-in > span { animation-name: from-left; }
+  .lockup-slot-end > .is-out { animation-name: to-left; }
+  .lockup-slot-end > .is-out > span { animation-name: to-right; }
+}
+@keyframes from-left { from { transform: translateX(-102%); } to { transform: translateX(0); } }
+@keyframes from-right { from { transform: translateX(102%); } to { transform: translateX(0); } }
+@keyframes to-right { from { transform: translateX(0); } to { transform: translateX(102%); } }
+@keyframes to-left { from { transform: translateX(0); } to { transform: translateX(-102%); } }
+
+/* ---------- Case study body: heading in the margin, text beside it ---------- */
+.case-body > h2 { font-size: clamp(1.375rem, 2vw, 1.75rem); margin: 0 0 12px; }
+.case-body > * { max-width: 66ch; }
+.case-body > :where(p, ul, ol, .case-table) + * { margin-top: 1.1em; }
+.case-body > * + h2 { margin-top: 64px; }
+.case-body > .case-img { max-width: none; margin-block: 48px; }
+@media (min-width: 900px) {
+  .case-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  .case-body > h2 { grid-column: 1 / span 4; }
+  .case-body > * { grid-column: 5 / span 7; }
+  .case-body > * + h2, .case-body > h2 + * { margin-top: 88px; }
+  .case-body > h2:first-child, .case-body > h2:first-child + * { margin-top: 0; }
+  .case-body > .case-img { grid-column: 1 / -1; margin-block: 72px 0; }
+  .case-body > .case-img + .case-img { margin-top: 24px; }
+  .case-body > .case-img + :not(h2, .case-img) { margin-top: 48px; }
 }
 
-/* The testimonials ticker (and the other two plain-CSS keyframe loops below)
-   are outside Framer Motion, so useReducedMotion() never touches them --
-   a real gap a 3-way audit (Sep 2026) caught: someone with
-   prefers-reduced-motion set still got an infinite auto-scrolling marquee.
-   This is the one catch-all needed since every other animation on the site
-   already goes through Framer Motion's per-component handling. */
+/* ---------- Utilities ---------- */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { scrollbar-width: none; }
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+
+/* Page change: a short cross-fade (next-view-transitions). */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; animation-timing-function: var(--ease); }
+
+@media (pointer: coarse) {
+  footer a, nav a, nav button { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+/* ---------- Reduced motion, contrast ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .animate-ticker,
-  .animate-float,
-  .animate-fade-up {
-    animation: none;
-  }
-}
-
-/* Master roadmap 3.2 (Oct 2026): catch-all for every other plain-CSS
-   animation/transition (Tailwind animate-*, hover lifts, keyframes added
-   later) that the list above doesn't name. Near-zero durations rather than
-   `none` so anything that animates FROM a hidden state still lands on its
-   final, visible frame. Only applies when the visitor asks for reduced
-   motion; everyone else keeps the full motion. Framer Motion is handled
-   separately by MotionConfig reducedMotion="user" (motion-provider.tsx). */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
-
-/* Modern button effects */
-.btn-modern {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-.btn-modern::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: left 0.5s;
-}
-
-.btn-modern:hover::before {
-  left: 100%;
-}
-
-/* Scroll reveal - fade up animation */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-up {
-  animation: fade-up 0.6s ease-out forwards;
-}
-
-/* ─── HIGH CONTRAST / FORCED COLORS SUPPORT ───
-   The site already respects prefers-reduced-motion via framer-motion's
-   useReducedMotion() throughout. This extends the same care to Windows
-   High Contrast Mode and a general prefers-contrast: more preference,
-   which cost little to add and are increasingly checked by accessibility
-   tooling and audits. */
 @media (prefers-contrast: more) {
-  :root { --border: 0 0% 55%; }
-  .dark { --border: 0 0% 45%; }
+  :root { --border: 44 8% 45%; --muted-foreground: 50 3% 25%; }
+  .dark { --border: 44 5% 55%; --muted-foreground: 50 6% 82%; }
 }
-
 @media (forced-colors: active) {
-  .btn-green,
-  .btn-outline {
-    border: 1px solid ButtonText;
-  }
-  :focus-visible {
-    outline: 2px solid Highlight;
-    outline-offset: 2px;
-  }
+  .btn-green, .btn-ink { border: 1px solid ButtonText; }
+  :focus-visible { outline: 2px solid Highlight; }
 }
-
-/* Nov 2026 audit: the pulsing blur behind the hero portrait is off. */
-.hero-glow-pulse { display: none; }
-
-/* Nov 2026 audit: boxes. Bordered, filled, rounded cards were stacked on
-   every page (cards inside sections inside cards). .flat-card turns a card
-   into a ruled block: one hairline on top, no fill, no side walls. */
-.flat-card:not(.tactile) {
-  background: transparent !important;
-  border-width: 1px 0 0 0 !important;
-  border-style: solid !important;
-  border-color: hsl(var(--border)) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding-inline: 0 !important;
-  transform: none !important;
-}
-.flat-card:has(> img:first-child),
-.flat-card:has(> div:first-child img) {
-  border-top-width: 0 !important;
-}
-
-/* Nov 2026 audit: one type scale. Headings had drifted page by page: h1 was
-   serif 600 on role pages and sans 800 on articles, case studies, freebies;
-   h2 ran from 23px to 60px; some h3s were larger than the h2 above them.
-   Unlayered so it wins over per-component size utilities. Headings used as
-   small labels (text-xs / text-sm / text-base) are left alone. */
-main h1 {
-  font-family: var(--font-plex-serif), var(--font-arabic), Georgia, serif !important;
-  font-weight: 600 !important;
-  font-size: clamp(2rem, 3.6vw, 2.875rem) !important;
-  line-height: 1.12 !important;
-  letter-spacing: -0.01em !important;
-}
-main h2:not([class*="text-xs"]):not([class*="text-sm"]):not([class*="text-base"]) {
-  font-family: var(--font-plex-serif), var(--font-arabic), Georgia, serif !important;
-  font-weight: 600 !important;
-  font-size: clamp(1.5rem, 2.6vw, 2.125rem) !important;
-  line-height: 1.2 !important;
-  letter-spacing: 0 !important;
-}
-main h3:not([class*="text-xs"]):not([class*="text-sm"]):not(.title-lg) {
-  font-family: var(--font-sans) !important;
-  font-weight: 600 !important;
-  font-size: clamp(1.0625rem, 1.4vw, 1.25rem) !important;
-  line-height: 1.35 !important;
-  letter-spacing: 0 !important;
-}
-main h3.title-lg {
-  font-weight: 600 !important;
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem) !important;
-  line-height: 1.2 !important;
-}
-[dir="rtl"] main h1, [dir="rtl"] main h2 { letter-spacing: 0 !important; line-height: 1.5 !important; }
-/* One button shape site-wide (pills and 8px/11.5px corners were mixed). */
-.btn-green, .btn-outline, .btn-ghost { border-radius: 8px !important; }
-
-/* Touch targets: 44px minimum on coarse pointers */
-@media (pointer: coarse) {
-  footer a, nav a, nav button, main .btn-green, main .btn-outline, main .btn-ghost {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-}
-
-/* ---------- Nov 2026 "tactile editorial" layer ----------
-   Replaces the flat-only pass. Real objects instead of ghosted boxes:
-   solid ink outline, hard offset shadow (no blur, no glow), colour blocks
-   per discipline, a slow marquee and a rotated sticker. Motion only where
-   it tells you something: lift on hover, strip drift, count-up. */
-:root { --tactile-ink: #14140f; --tactile-shadow: #14140f; --block-lime: #c8ff3d; --block-sand: #f3e3c3; --block-ink: #14140f; }
-.dark { --tactile-ink: #f4f4ef; --tactile-shadow: #aaff00; }
-
-.tactile {
-  border: 2px solid var(--tactile-ink) !important;
-  border-radius: 16px !important;
-  box-shadow: 6px 6px 0 var(--tactile-shadow) !important;
-  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s cubic-bezier(.2,.8,.2,1);
-}
-a.tactile:hover, .tactile-hover:hover {
-  transform: translate(-3px, -3px) !important;
-  box-shadow: 9px 9px 0 var(--tactile-shadow) !important;
-}
-a.tactile:active { transform: translate(3px, 3px) !important; box-shadow: 2px 2px 0 var(--tactile-shadow) !important; }
-[dir="rtl"] .tactile { box-shadow: -6px 6px 0 var(--tactile-shadow) !important; }
-
-.block-lime { background: var(--block-lime); color: #14140f; }
-.block-sand { background: var(--block-sand); color: #14140f; }
-.block-ink  { background: var(--block-ink);  color: #f4f4ef; }
-.dark .block-ink { border-color: #f4f4ef !important; }
-.block-lime *, .block-sand * { --tw-text-opacity: 1; }
-.block-lime .muted, .block-sand .muted { color: rgba(20,20,15,.72); }
-.block-ink .muted { color: rgba(244,244,239,.72); }
-
-.marquee { overflow: hidden; border-block: 2px solid var(--tactile-ink); background: var(--block-lime); color: #14140f; }
-.marquee-track { display: flex; width: max-content; animation: marquee-x 38s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee-item { padding: .9rem 1.6rem; font-family: var(--font-display, inherit); font-size: clamp(1.25rem, 2.6vw, 1.9rem); font-weight: 600; white-space: nowrap; }
-.marquee-item::after { content: "✺"; margin-inline-start: 1.6rem; font-size: .7em; }
-@keyframes marquee-x { to { transform: translateX(-50%); } }
-[dir="rtl"] .marquee-track { animation-name: marquee-x-rtl; }
-@keyframes marquee-x-rtl { to { transform: translateX(50%); } }
-@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } .marquee { overflow-x: auto; } }
-
-.sticker {
-  display: inline-block; transform: rotate(-4deg); padding: .35rem .8rem; border-radius: 999px;
-  background: var(--block-lime); color: #14140f; border: 2px solid var(--tactile-ink);
-  font-weight: 700; font-size: .8rem;
-}
-.tilt-l { transform: rotate(-.8deg); } .tilt-r { transform: rotate(.8deg); }
-.tilt-l:hover, .tilt-r:hover { transform: rotate(0) translate(-3px,-3px) !important; }
-
-/* defaults for cards converted from .flat-card */
-.tactile { overflow: hidden; }
-.tactile:not([class*="block-"]) { background: hsl(var(--card)) !important; }
-.tactile:not([class*="p-"]):not([class*="px-"]):not([class*="py-"]):not(:has(> img:first-child)):not(:has(> div:first-child img)) { padding: 1.25rem !important; }
-/* friendlier buttons: same ink outline + hard shadow language */
-.btn-green, .btn-outline, .btn-ghost { border-radius: 999px !important; }
-.btn-green { border: 2px solid var(--tactile-ink) !important; box-shadow: 3px 3px 0 var(--tactile-shadow) !important; transition: transform .15s, box-shadow .15s; }
-.btn-green:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--tactile-shadow) !important; }
-.btn-outline { border: 2px solid var(--tactile-ink) !important; }
-.sticker { max-width: 100%; white-space: normal; }
-
-:root { --block-sky: #a9bde8; }
-.block-sky { background: var(--block-sky); color: #14140f; }
-.block-sky .muted { color: rgba(20,20,15,.72); }
-.paren { font-size: .8rem; letter-spacing: .06em; font-weight: 600; opacity: .75; }
-.paren::before { content: "("; } .paren::after { content: ")"; }
-.desk-chip { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 999px; background: hsl(var(--card)); border: 2px solid var(--tactile-ink); box-shadow: 3px 3px 0 var(--tactile-shadow); font-weight: 700; font-size: .8rem; color: hsl(var(--foreground)); }
-@media (max-width: 1023px) { .desk-chip { display: none; } }
-@media (prefers-reduced-motion: no-preference) { .desk-chip { animation: chip-bob 5s ease-in-out infinite; } .desk-chip:nth-of-type(2n) { animation-delay: -2s; } }
-@keyframes chip-bob { 50% { translate: 0 -6px; } }
-.gallery-tile { border: 2px solid var(--tactile-ink); box-shadow: 4px 4px 0 var(--tactile-shadow); transition: transform .18s; }
-.gallery-tile:nth-child(3n+1) { rotate: -1.2deg; } .gallery-tile:nth-child(3n+2) { rotate: .9deg; }
-.gallery-tile:hover { rotate: 0deg; transform: translate(-2px,-2px); }
-html:not(.dark) body { background-color: #faf6e3 !important; }
-.taped::before { content: ""; position: absolute; top: 10px; left: 50%; width: 76px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: rgba(200,255,61,.92); border: 1px solid rgba(20,20,15,.4); z-index: 5; }

@@ -1,59 +1,48 @@
 "use client"
 
 import { useRouter, usePathname } from "next/navigation"
-import { Languages, Check } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { getLocalizedPath } from "@/lib/locale-routes"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 
 const LANGUAGES = [
-  { code: "en", label: "English" },
-  { code: "fr", label: "Français" },
-  { code: "ar", label: "العربية" },
+  { code: "en", short: "EN", label: "English" },
+  { code: "fr", short: "FR", label: "Français" },
+  { code: "ar", short: "ع", label: "العربية" },
 ] as const
 
-export function LanguageToggle() {
+/** Three words instead of an icon and a menu: one click, and the visitor sees
+ *  which languages exist. `full` spells the names out (drawer, footer). */
+export function LanguageToggle({ full = false, className = "" }: { full?: boolean; className?: string }) {
   const { language, setLanguage, t } = useLanguage()
   const router = useRouter()
   const pathname = usePathname()
 
-  const handleSelect = (next: (typeof LANGUAGES)[number]["code"]) => {
+  const select = (next: (typeof LANGUAGES)[number]["code"]) => {
     if (next === language) return
     const target = pathname ? getLocalizedPath(pathname, next) : null
     setLanguage(next)
-    if (target && target !== pathname) {
-      router.push(target)
-    }
+    if (target && target !== pathname) router.push(target)
   }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+    <div role="group" aria-label={t("languageMenuLabel", { lang: language.toUpperCase() })} className={`inline-flex items-center ${full ? "gap-5" : "gap-1"} ${className}`}>
+      {LANGUAGES.map(({ code, short, label }) => (
         <button
+          key={code}
           type="button"
-          aria-label={t("languageMenuLabel", { lang: language.toUpperCase() })}
-          className="w-9 h-9 rounded-full bg-slate-100/90 dark:bg-muted/70 ring-1 ring-black/10 dark:ring-white/10 hover:scale-105 flex items-center justify-center transition-all duration-200"
+          lang={code}
+          aria-pressed={language === code}
+          aria-label={full ? undefined : label}
+          onClick={() => select(code)}
+          className={`inline-flex min-h-11 items-center justify-center text-sm ${full ? "" : "min-w-9"} ${code === "ar" ? "font-ar" : ""} ${
+            language === code
+              ? "font-semibold text-foreground underline decoration-1 underline-offset-[0.4em]"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
         >
-          <Languages className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+          {full ? label : short}
         </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-[9rem]">
-        {LANGUAGES.map(({ code, label }) => (
-          <DropdownMenuItem
-            key={code}
-            onSelect={() => handleSelect(code)}
-            className="flex items-center justify-between gap-2 cursor-pointer"
-          >
-            <span>{label}</span>
-            {language === code ? <Check className="w-3.5 h-3.5 text-primary" /> : null}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      ))}
+    </div>
   )
 }
