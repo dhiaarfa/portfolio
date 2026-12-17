@@ -1,527 +1,165 @@
 "use client"
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Link } from "next-view-transitions"
-import Navbar from "@/components/navbar-new"
-import RoleHero from "@/components/role-hero"
-import Footer from "@/components/footer"
 import Image from "next/image"
-import DeviceFrame from "@/components/ui/device-frame"
-import ContactForm from "@/components/contact-form"
-import ResourcesInsightsStrip from "@/components/resources-insights-strip"
-import { siteConfig } from "@/lib/site-config"
-import { devWorkProjects, devCardAspectRatio, devCardTheme, localizedWork } from "@/lib/work"
-import { otherDevProjects, localizedOtherDevProject } from "@/lib/dev-projects"
-import { ExternalLink, Github, Download, ArrowRight, Gift, Clock, FolderGit2, Images } from "lucide-react"
-import ToolsStackSection from "@/components/tools-stack-section"
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
-import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel"
-import { useLanguage } from "@/components/language-provider"
+import Navbar from "@/components/navbar-new"
+import Footer from "@/components/footer"
+import { ContactSection } from "@/components/contact-form"
 import DevPricing from "@/components/dev-pricing"
+import ResourcesInsightsStrip from "@/components/resources-insights-strip"
+import ToolsStackSection from "@/components/tools-stack-section"
 import TrackFaq from "@/components/track-faq"
+import { LLink } from "@/components/l-link"
+import { useLanguage } from "@/components/language-provider"
+import { localizedWork, workBySlug } from "@/lib/work"
+import { NATURE_LABEL, natureOf, workCovers } from "@/lib/work-covers"
+import { localizedOtherDevProject, otherDevProjects } from "@/lib/dev-projects"
 
-// Real phone-width captures (390px viewport, Oct 2026) of each live client
-// site, for the Desktop / Mobile toggle on its card (inspiration brief,
-// step 8): proves the mobile-first promise instead of only stating it.
-const MOBILE_PREVIEWS: Record<string, string> = {
-  digimytch: "/images/mobile-previews/digimytch.png",
-  "crit-tunisie": "/images/mobile-previews/crit-tunisie.png",
-  "best-dates-fruits": "/images/mobile-previews/best-dates-fruits.png",
-}
+/** One full-width screen and its phone version per project, no laptop or
+ *  browser frames. */
+const PROJECTS = [
+  { slug: "best-dates-fruits", desktop: "/images/bdaf-thumbnail.png", mobile: "/images/mobile-previews/best-dates-fruits.png" },
+  { slug: "crit-tunisie", desktop: "/images/crit-screenshots/homepage.png", mobile: "/images/mobile-previews/crit-tunisie.png" },
+  { slug: "digimytch", desktop: "/images/projects/digimytch/kanban.png", mobile: "/images/mobile-previews/digimytch.png" },
+] as const
+
+const COPY = {
+  en: {
+    start: "Start a project", cv: "CV (PDF)", projects: "Sites and apps", live: "Live site", story: "Case study", mobile: "phone version", desktop: "desktop version",
+    other: "Also built", photoAlt: "Dhia working on a laptop in a classroom",
+    how: "How I build", howText: "What you can check, and where.",
+    points: [
+      ["Design and code by one person", "The layout you approve is the layout that ships. I design it, then build it in React and Next.js."],
+      ["Three languages, properly", "Arabic pages are laid out right to left, with their own type and spacing, not a mirrored copy. This site is the example: switch the language at the top."],
+      ["Checked before every release", "For this site, every change runs through automatic checks before it goes online: code rules, a full build, page tests, and Lighthouse scores for accessibility and search."],
+      ["Phone first", "Pages are designed at phone width before desktop. The phone screens above are real captures of the live sites."],
+    ],
+  },
+  fr: {
+    start: "Démarrer un projet", cv: "CV (PDF)", projects: "Sites et applications", live: "Site en ligne", story: "Étude de cas", mobile: "version mobile", desktop: "version ordinateur",
+    other: "Aussi réalisés", photoAlt: "Dhia travaille sur un ordinateur portable dans une salle de classe",
+    how: "Comment je travaille", howText: "Ce que vous pouvez vérifier, et où.",
+    points: [
+      ["Design et code par une seule personne", "La maquette que vous validez est celle qui est mise en ligne. Je la conçois, puis je la développe en React et Next.js."],
+      ["Trois langues, pour de vrai", "Les pages en arabe sont mises en page de droite à gauche, avec leur typographie et leurs espacements, pas une copie en miroir. Ce site en est l'exemple : changez de langue en haut."],
+      ["Vérifié avant chaque mise en ligne", "Pour ce site, chaque modification passe des contrôles automatiques avant d'être publiée : règles de code, compilation complète, tests des pages, et scores Lighthouse pour l'accessibilité et le référencement."],
+      ["Mobile d'abord", "Les pages sont conçues à la largeur d'un téléphone avant l'ordinateur. Les écrans mobiles ci-dessus sont de vraies captures des sites en ligne."],
+    ],
+  },
+  ar: {
+    start: "ابدأ مشروعاً", cv: "السيرة الذاتية (PDF)", projects: "مواقع وتطبيقات", live: "الموقع المباشر", story: "دراسة الحالة", mobile: "نسخة الهاتف", desktop: "نسخة الحاسوب",
+    other: "أعمال أخرى", photoAlt: "ضياء يعمل على حاسوب محمول في قاعة دراسة",
+    how: "كيف أعمل", howText: "ما يمكنك التحقق منه، وأين.",
+    points: [
+      ["التصميم والبرمجة بيد واحدة", "التصميم الذي توافق عليه هو الذي يُنشر. أصمّمه ثم أبنيه بـ React وNext.js."],
+      ["ثلاث لغات كما يجب", "الصفحات العربية مصمّمة من اليمين إلى اليسار بخطوطها ومسافاتها، لا نسخة معكوسة. هذا الموقع مثال: غيّر اللغة من الأعلى."],
+      ["فحص قبل كل إصدار", "في هذا الموقع يمر كل تعديل بفحوص آلية قبل نشره: قواعد الكود، وبناء كامل، واختبارات للصفحات، ونتائج Lighthouse لسهولة الوصول ومحركات البحث."],
+      ["الهاتف أولاً", "تُصمَّم الصفحات بعرض الهاتف قبل الحاسوب. شاشات الهاتف أعلاه لقطات حقيقية من المواقع المنشورة."],
+    ],
+  },
+} as const
 
 export default function DeveloperPageClient() {
   const { t, language } = useLanguage()
-  const projects = devWorkProjects()
-  const [mobileView, setMobileView] = useState<Record<string, boolean>>({})
-  // Which project's full screenshot pack is open in the lightbox (by slug),
-  // or null when closed, one Dialog reused for every card instead of one
-  // per project.
-  const [galleryOpen, setGalleryOpen] = useState<string | null>(null)
-  const activeProject = projects.find((p) => p.slug === galleryOpen)
-  const activeTheme = activeProject ? devCardTheme[activeProject.slug] : undefined
-  const activeScreenshots =
-    activeTheme?.screenshots?.length ? activeTheme.screenshots : activeProject ? [activeProject.cardImage] : []
-  const bridgeItems = [
-    {
-      titleKey: "bridgeUiuxTitle",
-      descKey: "bridgeUiuxDesc",
-      proofKey: "bridgeUiuxProof",
-      href: "/work/digimytch",
-    },
-    {
-      titleKey: "bridgeScalableTitle",
-      descKey: "bridgeScalableDesc",
-      proofKey: "bridgeScalableProof",
-      href: "https://github.com/dhiaarfa/portfolio",
-      external: true,
-    },
-    {
-      titleKey: "bridgePerfTitle",
-      descKey: "bridgePerfDesc",
-      proofKey: "bridgePerfProof",
-      href: "/work/best-dates-fruits",
-    },
-    {
-      titleKey: "bridgeProtoTitle",
-      descKey: "bridgeProtoDesc",
-      proofKey: "bridgeProtoProof",
-      href: "/work/best-dates-fruits",
-    },
-  ]
-
-  const capabilities = [
-    {
-      titleKey: "capResponsiveTitle",
-      descKey: "capResponsiveDesc",
-      tags: ["React", "Tailwind", "Framer Motion"],
-      href: "/work/crit-tunisie",
-    },
-    {
-      titleKey: "capReactArchTitle",
-      descKey: "capReactArchDesc",
-      tags: ["TypeScript", "Next.js", "Component API"],
-      href: "https://github.com/dhiaarfa/portfolio",
-      external: true,
-    },
-    {
-      titleKey: "capAiTitle",
-      descKey: "capAiDesc",
-      tags: ["OpenRouter", "Supabase", "Next.js"],
-      href: "/work/digimytch",
-    },
-  ]
+  const c = COPY[language]
 
   return (
-    <div className="w-full min-h-screen bg-background relative">
+    <div className="min-h-screen bg-background">
       <Navbar />
-
-      <main id="main-content" className="w-full pt-0">
-        {/* Hero */}
-        <RoleHero
-          variant="split-contained"
-          decoration={
-            <>
-            </>
-          }
-          media={
-            <div className="bg-[#2E2E2E] rounded-2xl overflow-hidden border border-[#383838]/60 ">
-              {/* Real "Dhia at the keyboard" photo, replacing the generic
-                  branded headshot that was previously reused here -- per
-                  Dhia's request to put an actual photo of him with a laptop
-                  in this hero instead. */}
-              <Image src="/images/photos/dhia-laptop-classroom.jpg" alt="Dhia working on his laptop in a classroom" width={380} height={460} priority sizes="(max-width: 768px) 90vw, 380px" className="w-full aspect-[380/460] object-cover object-[55%_50%]" />
+      <main id="main-content">
+        <header className="wrap page-top">
+          <div className="grid12 items-end">
+            <div className="lg:col-span-7 lg:pb-4">
+              <h1 className="h-lg">{t("devHeroHeadlinePart1")} {t("devHeroHeadlinePart2")}</h1>
+              <p className="lead mt-7 max-w-[34em] text-muted-foreground">{t("devHeroSubtext")}</p>
+              <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
+                <a href="#contact-form" className="btn-green">{c.start}</a>
+                <a href="#pricing" className="btn-outline">{t("servicePackageDevTitle")}: {language === "en" ? "prices" : language === "fr" ? "tarifs" : "الأسعار"}</a>
+              </p>
             </div>
-          }
-        >
-          <h1 className="h1-hero-tagline mb-4">
-            {t("devHeroHeadlinePart1")}<br /><span className="text-accent">{t("devHeroHeadlinePart2")}</span>
-          </h1>
-          <p className="text-muted-foreground text-[17px] leading-relaxed max-w-md mb-8">
-            {t("devHeroSubtext")}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#projects" className="btn-green">{t("devBtnViewProjects")}</a>
-            <a
-              href={siteConfig.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[14px] border border-border px-6 py-3 font-medium text-muted-foreground transition-all hover:border-accent/40 hover:text-foreground"
-            >
-              <Github className="h-4 w-4" />
-              {t("devBtnViewGithub")}
-            </a>
-            <Link
-              href="/freebies?category=development"
-              className="inline-flex items-center gap-2 rounded-[14px] border border-border px-6 py-3 font-medium text-muted-foreground transition-all hover:border-accent/60 hover:text-foreground"
-            >
-              <Gift className="h-4 w-4" />
-              {t("devBtnGetFreeChecklist")}
-            </Link>
-            <a href="#contact-form" className="text-sm font-medium text-muted-foreground px-2 py-3 hover:text-foreground transition-colors">
-              {/* "Demander un devis" on French pages (inspiration brief). */}
-              {language === "fr" ? `${t("requestQuote")} →` : t("devBtnLetsTalk")}
-            </a>
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={siteConfig.resumePdfUrl}
-              className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-accent transition-colors"
-            >
-              <Download className="h-3.5 w-3.5" />
-              {t("downloadResumePdf")}
-            </a>
-          </div>
-        </RoleHero>
-
-        {/* Featured projects */}
-        <section id="projects" className="w-full section-compact px-4 md:px-8">
-          <div className="max-w-7xl mx-auto">
-            <div className="space-y-10">
-              <div className="text-center space-y-4">
-                <p className="text-xs font-medium text-muted-foreground">{t("devFeaturedLabel")}</p>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">{t("devFeaturedHeading")}</h2>
-                <p className="text-muted-foreground max-w-2xl mx-auto text-sm md:text-base">
-                  {t("devFeaturedIntro")}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {projects.map((project, i) => {
-                  const lw = localizedWork(project, language)
-                  const theme = devCardTheme[project.slug]
-                  const mobileSrc = MOBILE_PREVIEWS[project.slug]
-                  const showMobile = !!mobileSrc && !!mobileView[project.slug]
-                  return (
-                  <motion.article
-                    key={project.slug}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.08 }}
-                    viewport={{ once: true }}
-                    className={`group relative tactile bg-card`}
-                  >
-                    {/* Colour-blocked header: real screenshot "sheet(s)" peek out of
-                        the top, over a project-specific dark gradient, a category
-                        tag, bold title and compact meta line sit below the peek. */}
-                    <div className={`relative overflow-visible bg-gradient-to-br ${theme?.gradient ?? "from-slate-900 to-slate-950"} pt-14 pb-5 px-6`}>
-                      <div className="pointer-events-none absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "16px 16px" }} />
-                      <span className="absolute top-4 right-5 z-10 font-mono text-[12px] font-semibold text-white/40 tracking-wider">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      {mobileSrc && (
-                        <div
-                          role="group"
-                          aria-label={t("devPreviewLabel")}
-                          className="absolute top-3 left-4 z-20 inline-flex rounded-full bg-black/30 p-0.5 text-[11px] font-semibold backdrop-blur-sm"
-                        >
-                          {[false, true].map((mobile) => (
-                            <button
-                              key={String(mobile)}
-                              type="button"
-                              aria-pressed={showMobile === mobile}
-                              onClick={() => setMobileView((v) => ({ ...v, [project.slug]: mobile }))}
-                              className={`rounded-full px-2.5 py-1 transition-colors ${
-                                showMobile === mobile ? "bg-white text-slate-900" : "text-white/70 hover:text-white"
-                              }`}
-                            >
-                              {mobile ? t("devPreviewMobile") : t("devPreviewDesktop")}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-
-                      {/* Peeking screenshot "sheet(s)", sized by a fixed HEIGHT with
-                          width left to the image's own aspect ratio (not the other
-                          way around), so a tall or wide source screenshot always
-                          shows as one small, legible thumbnail instead of a huge
-                          cropped fragment. The whole stack is a real button: this
-                          is only a preview of the pack, clicking opens every
-                          screenshot for this project in a lightbox carousel, and
-                          a "View N screens" pill fades in on hover/focus as the
-                          affordance for that. */}
-                      <button
-                        type="button"
-                        onClick={() => setGalleryOpen(project.slug)}
-                        aria-label={t("devViewScreensAriaLabel", { count: theme?.screenshots?.length ?? 1, title: project.title })}
-                        className={`group/gallery relative flex w-full justify-center items-end gap-3 -mt-4 mb-6 cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background`}
-                      >
-                        {showMobile ? (
-                          <div className="w-[min(44%,170px)] pt-2"><DeviceFrame variant="phone" src={mobileSrc!} alt={`${project.title}, mobile view`} sizes="170px" /></div>
-                        ) : (
-                          <div className="w-full max-w-[440px] pt-2"><DeviceFrame variant={i % 2 ? "window" : "laptop"} src={project.cardImage} alt={project.title} sizes="440px" /></div>
-                        )}
-                        <span className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover/gallery:opacity-100 group-focus-visible/gallery:opacity-100">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-900 shadow-xl">
-                            <Images className="h-3.5 w-3.5" />
-                            {t("devViewScreensPill", { count: theme?.screenshots?.length ?? 1 })}
-                          </span>
-                        </span>
-                      </button>
-
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
-                        {project.slug === "digimytch" && <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />}
-                        {(language === "fr" ? theme?.tagFr : language === "ar" ? theme?.tagAr : theme?.tag) ?? "Web Dev"}
-                      </span>
-                      <h3 className="text-white text-xl sm:text-2xl font-bold mt-3 leading-snug">{lw.title}</h3>
-                      {theme?.meta && (
-                        <p className="text-white/60 text-xs mt-2 flex flex-wrap gap-x-1.5">
-                          {(language === "fr" ? theme.metaFr : language === "ar" ? theme.metaAr : theme.meta).split(" | ").map((part, idx, arr) => (
-                            <span key={part}>
-                              {part}
-                              {idx < arr.length - 1 && <span className="text-white/30 ml-1.5">|</span>}
-                            </span>
-                          ))}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="p-6 space-y-4">
-                      <div>
-                        {lw.metrics && (
-                          <p className="text-sm font-medium text-accent">{lw.metrics}</p>
-                        )}
-                        <p className="text-sm text-muted-foreground mt-2">{lw.excerpt}</p>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {project.tools.map((t) => (
-                          <span key={t} className="text-xs px-2.5 py-1 rounded-full bg-accent/10 text-accent font-medium transition-colors group-hover:bg-accent/15">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                      <p className="text-xs text-muted-foreground">{lw.outcome}</p>
-                      <div className="flex flex-wrap items-center gap-4 border-t border-border/60 mt-1 pt-4">
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-transform"
-                          >
-                            <ExternalLink className="h-4 w-4" />
-                            {t("devLiveDemo")}
-                          </a>
-                        )}
-                        {project.repoUrl && (
-                          <a
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-transform hover:text-accent"
-                          >
-                            <Github className="h-4 w-4" />
-                            {t("devGithubLabel")}
-                          </a>
-                        )}
-                        <Link href={`/work/${project.slug}`} className="group/link ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-accent">
-                          {t("caseStudyLabel")}
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
-                        </Link>
-                      </div>
-                    </div>
-                  </motion.article>
-                  )
-                })}
-              </div>
-
-              {/* Screenshot pack lightbox, one Dialog reused for every card.
-                  Opens on click of a card's screenshot stack and carousels
-                  through every real screenshot for that project. */}
-              <Dialog open={!!galleryOpen} onOpenChange={(open) => !open && setGalleryOpen(null)}>
-                <DialogContent
-                  showCloseButton
-                  className="max-w-3xl w-[calc(100%-2rem)] gap-0 overflow-hidden border-slate-800 bg-slate-950 p-0 sm:max-w-3xl"
-                >
-                  {activeProject && (
-                    <>
-                      <DialogTitle className="sr-only">
-                        {activeProject.title}, screenshots
-                      </DialogTitle>
-                      <Carousel className="w-full" opts={{ loop: true }}>
-                        <CarouselContent className="ml-0">
-                          {activeScreenshots.map((src, idx) => (
-                            <CarouselItem key={src} className="pl-0">
-                              <div className="relative h-[55vh] w-full bg-slate-900 sm:h-[70vh]">
-                                <Image
-                                  src={src}
-                                  alt={`${activeProject.title}, screenshot ${idx + 1} of ${activeScreenshots.length}`}
-                                  fill
-                                  className="object-contain"
-                                  sizes="(max-width: 768px) 100vw, 768px"
-                                  priority={idx === 0}
-                                />
-                              </div>
-                            </CarouselItem>
-                          ))}
-                        </CarouselContent>
-                        {activeScreenshots.length > 1 && (
-                          <>
-                            <CarouselPrevious className="left-3 border-slate-700 bg-slate-900/80 text-white hover:bg-slate-800 hover:text-white" />
-                            <CarouselNext className="right-3 border-slate-700 bg-slate-900/80 text-white hover:bg-slate-800 hover:text-white" />
-                          </>
-                        )}
-                      </Carousel>
-                      <div className="flex items-center justify-between gap-3 border-t border-slate-800 px-5 py-3.5">
-                        <div>
-                          <p className="text-sm font-semibold text-white">{activeProject.title}</p>
-                          <p className="text-xs text-slate-400">{t("devScreenshotsCount", { count: activeScreenshots.length })}</p>
-                        </div>
-                        {activeProject.liveUrl && (
-                          <a
-                            href={activeProject.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
-                          >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                            {t("devLiveDemo")}
-                          </a>
-                        )}
-                      </div>
-                    </>
-                  )}
-                </DialogContent>
-              </Dialog>
-
-              {/* Other noteworthy */}
-              <div className="pt-8 border-t border-border">
-                <h3 className="text-lg font-bold mb-4">{t("devOtherNoteworthy")}</h3>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {otherDevProjects.map((p) => localizedOtherDevProject(p, language)).map((p) => (
-                    <div
-                      key={p.title}
-                      className="tactile tactile-hover group relative overflow-hidden flex flex-col rounded-[28px] border border-border bg-card p-5 transition-all duration-300 hover:border-accent/40 hover:shadow-[0_16px_36px_-12px_rgba(0,0,0,0.2)] dark:hover:shadow-[0_16px_36px_-12px_rgba(0,0,0,0.55)]"
-                    >
-                      <div className="pointer-events-none absolute -top-8 -right-8 w-20 h-20 rounded-full bg-accent-subtle/40 group-hover:scale-110 transition-transform" aria-hidden />
-                      <div className="relative flex items-start justify-between gap-2 mb-3">
-                        <span className="flex w-10 h-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent transition-colors group-hover:bg-accent/15">
-                          {p.status ? <Clock className="w-4 h-4" /> : <FolderGit2 className="w-4 h-4" />}
-                        </span>
-                        <div className="flex items-center gap-1">
-                          {p.liveUrl && (
-                            <a
-                              href={p.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={t("devOpenLiveSiteAria", { title: p.title })}
-                              title={t("devLiveSiteTitle")}
-                              className="flex w-8 h-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent/10 hover:text-accent"
-                            >
-                              <ExternalLink className="w-4 h-4" />
-                            </a>
-                          )}
-                          {p.repoUrl && (
-                            <a
-                              href={p.repoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={t("devOpenGithubAria", { title: p.title })}
-                              title={t("devGithubLabel")}
-                              className="flex w-8 h-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent/10 hover:text-accent"
-                            >
-                              <Github className="w-4 h-4" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                      <div className="relative flex items-center gap-2 mb-1.5">
-                        <h4 className="font-semibold leading-snug">{p.title}</h4>
-                        {p.status && (
-                          // Neutral status tag (e.g. "In progress"), not a
-                          // discipline color -- kept off the green accent so
-                          // it still reads as a status flag, not a CTA.
-                          <span className="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-600 dark:text-slate-300">
-                            {p.status}
-                          </span>
-                        )}
-                      </div>
-                      <p className="relative text-sm text-muted-foreground mb-4 flex-1">{p.excerpt}</p>
-                      <div className="relative flex flex-wrap gap-1.5">
-                        {p.tech.map((t) => (
-                          <span key={t} className="text-[10px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <div className="shot aspect-[4/5] lg:col-span-4 lg:col-start-9">
+              <Image src="/images/photos/dhia-laptop-classroom.jpg" alt={c.photoAlt} fill priority sizes="(min-width: 1024px) 430px, 100vw" className="object-cover object-[55%_50%]" />
             </div>
           </div>
-        </section>
+        </header>
 
-        {/* Dev-relevant roles section removed (Master to-do): it restated the
-            same jobs/timeline already covered by the projects above and by
-            the site-wide Journey/credentials section, so it was pure
-            repetition rather than new information. */}
-        <ToolsStackSection compact groups={["frontend", "backend", "ai"]} />
-
-        {/* Design-to-Development Bridge */}
-        <section className="w-full section-compact px-4 md:px-8">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">{t("devBridgeHeading")}</h2>
-            <p className="text-muted-foreground mb-10 max-w-2xl">
-              {t("devBridgeIntro")}
-            </p>
-            <div className="grid md:grid-cols-2 gap-6">
-              {bridgeItems.map((item) => (
-                <div key={item.titleKey} className="tactile tactile-hover relative overflow-hidden rounded-[28px] border border-border p-5">
-                  <div className="pointer-events-none absolute -top-8 -right-8 w-20 h-20 rounded-full bg-accent-subtle/40" aria-hidden />
-                  <h3 className="relative font-semibold mb-2">{t(item.titleKey)}</h3>
-                  <p className="relative text-sm text-muted-foreground mb-3">{t(item.descKey)}</p>
-                  {"external" in item && item.external ? (
-                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="relative inline-block text-sm font-medium text-accent hover:underline">
-                      {t("devProofExternal", { proof: t(item.proofKey) })}
-                    </a>
-                  ) : (
-                    <Link href={item.href} className="relative inline-block text-sm font-medium text-accent hover:underline">
-                      {t("devProofInternal", { proof: t(item.proofKey) })}
-                    </Link>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Capabilities with proof links */}
-        <section className="py-16 px-6 bg-card">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl font-bold text-center mb-10">{t("devBuildTodayHeading")}</h2>
-            <div className="grid sm:grid-cols-3 gap-5">
-              {capabilities.map((cap) => (
-                <div key={cap.titleKey} className="tactile tactile-hover relative overflow-hidden rounded-[28px] border border-border bg-card p-5 flex flex-col">
-                  <div className="pointer-events-none absolute -top-8 -right-8 w-20 h-20 rounded-full bg-accent-subtle/40" aria-hidden />
-                  <h3 className="relative font-bold text-sm mb-2">{t(cap.titleKey)}</h3>
-                  <p className="relative text-xs text-muted-foreground mb-4 flex-1">{t(cap.descKey)}</p>
-                  <div className="relative flex flex-wrap gap-1.5 mb-4">
-                    {cap.tags.map((tag) => (
-                      <span key={tag} className="text-[10px] bg-muted px-2 py-0.5 rounded-full text-muted-foreground">
-                        {tag}
-                      </span>
-                    ))}
+        <section id="projects" aria-labelledby="projects-heading" className="wrap section">
+          <h2 id="projects-heading" className="mb-10 lg:mb-14">{c.projects}</h2>
+          <div className="space-y-20 lg:space-y-28">
+            {PROJECTS.map(({ slug, desktop, mobile }) => {
+              const project = workBySlug(slug)!
+              const lw = localizedWork(project, language)
+              const year = workCovers[slug].year
+              return (
+                <article key={slug}>
+                  <LLink href={`/work/${slug}`} className="grid grid-cols-[minmax(0,3.35fr)_minmax(0,1fr)] items-start gap-3 sm:gap-6" aria-label={`${lw.title}: ${c.story}`}>
+                    <span className="shot block aspect-[16/10] border border-border">
+                      <Image src={desktop} alt={`${lw.title}, ${c.desktop}`} fill sizes="(min-width: 1440px) 1000px, 75vw" className="object-cover object-left-top" />
+                    </span>
+                    <span className="shot block aspect-[10/21] border border-border">
+                      <Image src={mobile} alt={`${lw.title}, ${c.mobile}`} fill sizes="(min-width: 1440px) 300px, 24vw" className="object-cover object-top" />
+                    </span>
+                  </LLink>
+                  <div className="grid12 mt-6 !gap-y-3">
+                    <div className="lg:col-span-4">
+                      <h3 className="!text-[clamp(1.375rem,2vw,1.75rem)]">{lw.title}</h3>
+                      <p className="meta">{NATURE_LABEL[natureOf(project)][language]}{year ? `, ${year}` : ""}</p>
+                    </div>
+                    <p className="max-w-[56ch] text-muted-foreground lg:col-span-5">{lw.outcome}</p>
+                    <p className="flex gap-x-6 lg:col-span-3 lg:justify-end">
+                      <LLink href={`/work/${slug}`} className="link inline-flex min-h-11 items-center lg:min-h-0 lg:items-start">{c.story}</LLink>
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center lg:min-h-0 lg:items-start">{c.live}</a>
+                    </p>
                   </div>
-                  {cap.external ? (
-                    <a href={cap.href} target="_blank" rel="noopener noreferrer" className="relative text-xs font-semibold text-accent hover:underline">
-                      {t("devSeeProofExternal")}
-                    </a>
-                  ) : (
-                    <Link href={cap.href} className="relative text-xs font-semibold text-accent hover:underline">
-                      {t("devSeeCaseStudyInternal")}
-                    </Link>
-                  )}
-                </div>
+                </article>
+              )
+            })}
+          </div>
+
+          <div className="grid12 mt-24">
+            <h2 className="lg:col-span-4">{c.other}</h2>
+            <ul className="rows lg:col-span-8">
+              {otherDevProjects.map((p) => localizedOtherDevProject(p, language)).map((p) => (
+                <li key={p.title} className="py-6">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+                    <h3>{p.title}</h3>
+                    {p.liveUrl ? (
+                      <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="link text-sm">{c.live}<span className="sr-only">: {p.title}</span></a>
+                    ) : (
+                      <span className="meta">{p.status}</span>
+                    )}
+                  </div>
+                  <p className="mt-2 max-w-[66ch] text-muted-foreground">{p.excerpt}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
-        {/* The hero already offers the GitHub link up front, and the
-            contact-form section right below closes the page with the same
-            "let's talk" ask, so the generic "Let's build together" band
-            that used to sit here just restated both a third time on one
-            scroll. Removed (Master to-do list, Tier 4, CTA redundancy),
-            same fix already applied on /trainer. */}
-        <ResourcesInsightsStrip focus="development" className="bg-section-tint" />
+        <section aria-labelledby="how-heading" className="bg-muted section">
+          <div className="wrap grid12">
+            <div className="lg:col-span-4">
+              <h2 id="how-heading">{c.how}</h2>
+              <p className="mt-3 text-muted-foreground">{c.howText}</p>
+            </div>
+            <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+              {c.points.map(([title, text]) => (
+                <div key={title}>
+                  <dt className="font-display text-[1.1875rem] font-semibold leading-snug">{title}</dt>
+                  <dd className="mt-2 max-w-[44ch] text-muted-foreground">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
 
         <DevPricing />
-
+        <ToolsStackSection groups={["frontend", "backend", "ai"]} />
+        <ResourcesInsightsStrip focus="development" />
+        <div className="rule" />
         <TrackFaq track="development" />
-
-        <section id="contact-form" className="w-full section-compact px-4 md:px-8 bg-card">
-          <div className="max-w-4xl mx-auto space-y-8">
-            <div className="text-center space-y-3">
-              <h2 className="text-3xl font-bold">{t("devContactHeading")}</h2>
-              <p className="text-muted-foreground">{t("devContactSubtext")}</p>
-            </div>
-            <ContactForm defaultService="development" />
-          </div>
-        </section>
+        <ContactSection heading={t("devContactHeading")} text={t("devContactSubtext")} service="development" />
       </main>
-
-      <Footer variant="development" />
+      <Footer cta={false} />
     </div>
   )
 }

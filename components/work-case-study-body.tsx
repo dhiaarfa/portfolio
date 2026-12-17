@@ -1,88 +1,83 @@
 "use client"
 
-import { Link } from "next-view-transitions"
 import Image from "next/image"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { PhotoProvider, PhotoView } from "react-photo-view"
 import "react-photo-view/dist/react-photo-view.css"
+import { LLink } from "@/components/l-link"
 
-export default function WorkCaseStudyBody({ content }: { content: string }) {
+/** Intrinsic sizes, so every picture keeps its own proportions instead of
+ *  being cropped to one box. */
+const SIZES: Record<string, [number, number]> = {
+  "/images/speranza-pasta.jpg": [3024, 4032],
+  "/images/speranza-benna.jpg": [1080, 1350],
+  "/images/445771850-916829483581375-1053755579034856379-n.png": [1080, 1080],
+  "/images/one-space-gold.png": [1080, 1080],
+  "/images/one-space-cards.jpg": [6000, 4500],
+  "/images/one-space-mockup.jpg": [2300, 1534],
+  "/images/affiche-traveltodo.jpg": [1200, 1593],
+  "/images/billboard-48x14-ft-mockup-3.jpeg": [4000, 3000],
+  "/projects/nakkla.jpg": [6094, 4352],
+  "/projects/crit-tunisie-brand.png": [1080, 1080],
+}
+
+type MdNode = { type: string; tagName?: string; properties?: { src?: unknown }; children?: MdNode[] }
+
+/** Story text: headings in the margin, text beside them, pictures full width
+ *  (.case-body in globals.css). `skipImage` drops the picture already used as
+ *  the cover, so no case study shows the same file twice. */
+export default function WorkCaseStudyBody({ content, skipImage }: { content: string; skipImage?: string }) {
   return (
     <PhotoProvider>
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      components={{
-        // Rendered as h2, not h3: the page's own <h1> is the project title, and
-        // these subsections (The brief / The approach / Outcome / …) are the only
-        // heading level inside the case-study body, h1 -> h3 was skipping a level
-        // (Lighthouse heading-order / WCAG 1.3.1). The markdown source uses "##"
-        // to match.
-        h2: ({ children }) => (
-          <h2 className="text-xl lg:text-2xl font-bold text-foreground mt-10 mb-4 leading-snug">{children}</h2>
-        ),
-        p: ({ children, node }) => {
-          // Markdown always wraps a standalone image in a <p>, but the img
-          // renderer below outputs a <div> (needed for next/image's `fill`
-          // layout), a <div> can't legally sit inside a <p>, which produced
-          // "In HTML, div cannot be a descendant of p" and a hydration
-          // mismatch on every case-study image. When the paragraph's only
-          // child is an image, render the wrapper as a <div> instead of a
-          // <p> so the nesting stays valid.
-          const soleChild = node?.children?.length === 1 ? node.children[0] : null
-          if (soleChild && soleChild.type === "element" && soleChild.tagName === "img") {
-            return <div className="mb-5">{children}</div>
-          }
-          return (
-            <p className="text-muted-foreground text-base lg:text-lg leading-relaxed mb-5">{children}</p>
-          )
-        },
-        ul: ({ children }) => (
-          <ul className="list-disc list-inside space-y-2 mb-6 text-muted-foreground text-base lg:text-lg pl-1">{children}</ul>
-        ),
-        li: ({ children }) => <li className="mb-1">{children}</li>,
-        strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
-        table: ({ children }) => (
-          <div className="my-8 overflow-x-auto rounded-2xl border border-border">
-            <table className="w-full min-w-[480px] text-sm">{children}</table>
-          </div>
-        ),
-        thead: ({ children }) => <thead className="border-b border-border bg-muted/50">{children}</thead>,
-        tbody: ({ children }) => <tbody>{children}</tbody>,
-        tr: ({ children }) => <tr className="border-b border-border/60 last:border-0">{children}</tr>,
-        th: ({ children }) => (
-          <th className="px-4 py-3 text-left font-semibold text-foreground">{children}</th>
-        ),
-        td: ({ children }) => (
-          <td className="px-4 py-3 text-muted-foreground">{children}</td>
-        ),
-        img: ({ src, alt }) =>
-          src ? (
-            <PhotoView src={String(src)}>
-              <div className="relative my-8 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-muted cursor-zoom-in">
-                <Image src={String(src)} alt={alt ?? ""} fill className="object-cover" sizes="(max-width: 768px) 100vw, 720px" />
-              </div>
-            </PhotoView>
-          ) : null,
-        a: ({ href, children }) => {
-          const url = href ?? "#"
-          if (url.startsWith("/")) {
-            return (
-              <Link href={url} className="text-accent font-medium hover:underline">
-                {children}
-              </Link>
-            )
-          }
-          return (
-            <a href={url} target="_blank" rel="noopener noreferrer" className="text-accent font-medium hover:underline">
-              {children}
-            </a>
-          )
-        },
-      }}
-    >
-      {content}
-    </ReactMarkdown>
+      <div className="case-body">
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            p: ({ children, node }) => {
+              // Markdown wraps a lone image in <p>; a <div> cannot sit inside
+              // one, so the image renders without the paragraph.
+              const only = (node as MdNode | undefined)?.children?.length === 1 ? (node as MdNode).children![0] : null
+              if (only?.type === "element" && only.tagName === "img") {
+                return only.properties?.src === skipImage ? null : <>{children}</>
+              }
+              return <p>{children}</p>
+            },
+            ul: ({ children }) => <ul className="list-disc space-y-2 ps-5 marker:text-muted-foreground">{children}</ul>,
+            ol: ({ children }) => <ol className="list-decimal space-y-2 ps-5 marker:text-muted-foreground">{children}</ol>,
+            strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
+            table: ({ children }) => (
+              <div className="case-table !max-w-none overflow-x-auto"><table className="w-full min-w-[480px] text-sm">{children}</table></div>
+            ),
+            tr: ({ children }) => <tr className="border-b border-border">{children}</tr>,
+            th: ({ children }) => <th className="py-3 pe-5 text-start font-semibold">{children}</th>,
+            td: ({ children }) => <td className="py-3 pe-5 align-top text-muted-foreground">{children}</td>,
+            img: ({ src, alt }) => {
+              const s = String(src ?? "")
+              if (!s || s === skipImage) return null
+              const [w, h] = SIZES[s] ?? [1600, 1000]
+              const tall = h >= w
+              return (
+                <PhotoView src={s}>
+                  <button type="button" className={`case-img block w-full cursor-zoom-in ${tall ? "lg:!col-span-7 lg:!col-start-5" : ""}`}>
+                    <Image src={s} alt={alt ?? ""} width={w} height={h} sizes={tall ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1440px) 1320px, 100vw"} className="h-auto w-full" />
+                  </button>
+                </PhotoView>
+              )
+            },
+            a: ({ href, children }) => {
+              const url = href ?? "#"
+              return url.startsWith("/") ? (
+                <LLink href={url} className="link">{children}</LLink>
+              ) : (
+                <a href={url} target="_blank" rel="noopener noreferrer" className="link">{children}</a>
+              )
+            },
+          }}
+        >
+          {content}
+        </ReactMarkdown>
+      </div>
     </PhotoProvider>
   )
 }

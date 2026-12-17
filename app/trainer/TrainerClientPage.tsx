@@ -1,282 +1,216 @@
 "use client"
 
 import Image from "next/image"
-import { Link } from "next-view-transitions"
-import { motion } from "framer-motion"
-import { Calendar, Gift } from "lucide-react"
 import Navbar from "@/components/navbar-new"
-import RoleHero from "@/components/role-hero"
 import Footer from "@/components/footer"
-import ContactForm from "@/components/contact-form"
-import TrainingMethodologySection from "@/components/training-methodology-section"
-import CertificationsSection from "@/components/certifications-section"
-import ToolsStackSection from "@/components/tools-stack-section"
+import { ContactSection } from "@/components/contact-form"
 import ClientLogosStrip from "@/components/client-logos-strip"
-import TrainerOffersSection from "@/components/trainer-offers-section"
-import TrainerHowWeWorkSection from "@/components/trainer-how-we-work-section"
-import TrainerRoleClarifier from "@/components/trainer-role-clarifier"
+import OfferRows from "@/components/offer-rows"
+import ProcessLines from "@/components/how-we-work-section"
 import ResourcesInsightsStrip from "@/components/resources-insights-strip"
+import TrackFaq, { FaqRows } from "@/components/track-faq"
 import TrainerImpactMap from "@/components/trainer-impact-map"
 import { useLanguage } from "@/components/language-provider"
-import { siteConfig } from "@/lib/site-config"
-import { formatStat, trainingMilestones } from "@/lib/profile"
-import TrainerImpactWall from "@/components/trainer-impact-wall"
-import SectionIndex from "@/components/section-index"
-import TrainerProfileCard from "@/components/trainer-profile-card"
-import TrackFaq from "@/components/track-faq"
+import { formatStat, trainerCredentials, trainingMilestones } from "@/lib/profile"
+import { publishedTrainingCaseStudies, publishedTrainingOffers, trainingHowWeWork } from "@/lib/trainer"
 
-const SECTION_INDEX = [
-  { id: "trainer-impact", labelKey: "secImpact" },
-  { id: "training-offers", labelKey: "secOffers" },
-  { id: "trainer-process", labelKey: "secProcess" },
-  { id: "journey", labelKey: "secJourney" },
-  { id: "contact-form", labelKey: "secContact" },
-]
+const n = formatStat
 
-// One real photo per timeline era (Dhia's own event/training photos,
-// already used elsewhere on the site), for the compact photo-led timeline
-// below -- purely illustrative of that period, not a claim about the exact
-// event named in the milestone's title.
-// One consistent portrait (the site's own icon photo) for every node instead
-// of a different, unrelated photo per year -- per Dhia's "irrelevant photos,
-// just use my website icon photo portrait for all instead" request.
-const milestonePhotos: Record<string, string> = {
-  "2019": "/images/photos/dhia-main.png",
-  "2022": "/images/photos/dhia-main.png",
-  "2024": "/images/photos/dhia-main.png",
-  "2025": "/images/photos/dhia-main.png",
-  "2026": "/images/photos/dhia-main.png",
-}
+const COPY = {
+  en: {
+    h1: "Training for NGOs, schools and youth programmes.",
+    sub: "Workshops, multi-session programmes and training of trainers, in Arabic, French and English. Each starts with a needs analysis and ends with a report you can show your funders.",
+    book: "Request a training", sheet: "One-page profile (PDF)",
+    figures: `So far: ${n("participantsTrained")} participants in ${n("trainingCycles")} training sessions. That is ${n("trainingHours")} hours as a trainer and ${n("facilitationHours")} hours as a facilitator, in Tunisia, in Morocco and online.`,
+    heroAlt: "Dhia raising his arm in front of a wall covered with flip-chart sheets and sticky notes",
+    groupAlt: "Around thirty young participants and trainers posing together in a bright training room",
+    offers: "What you can book", offersText: "A needs analysis is part of every offer. Travel and accommodation are added when a session needs them.", for: "For",
+    cases: "Two programmes in detail", brief: "Brief", delivered: "What I did", outcome: "Result",
+    participant: "As a participant", participantText: "IOM Youth and Innovation Hackathon, Doha, December 2024. Selected among 11 from more than 200 applications; our team finished second with a new version of MigApp, the migrant information app.",
+    participantAlt: "Dhia and two teammates holding the Tunisian flag on stage at the IOM hackathon in Doha",
+    process: "How we work together",
+    method: "How I train", methodText: "The sessions rest on four published models: Kolb's learning cycle (1984), McCarthy's 4MAT (1980), Dewey on reflection (1933) and the Council of Europe's work on non-formal education.",
+    journey: "Since 2019", creds: "Certifications",
+  },
+  fr: {
+    h1: "Des formations pour les ONG, les écoles et les programmes jeunesse.",
+    sub: "Ateliers, programmes en plusieurs sessions et formations de formateurs, en arabe, français et anglais. Chaque mission part d'une analyse des besoins et se termine par un rapport à montrer à vos bailleurs.",
+    book: "Demander une formation", sheet: "Profil d'une page (PDF)",
+    figures: `À ce jour : ${n("participantsTrained").replace(",", " ")} participants en ${n("trainingCycles")} sessions de formation. Soit ${n("trainingHours")} heures comme formateur et ${n("facilitationHours")} heures comme facilitateur, en Tunisie, au Maroc et en ligne.`,
+    heroAlt: "Dhia lève le bras devant un mur couvert de feuilles de paperboard et de post-it",
+    groupAlt: "Une trentaine de jeunes participants et formateurs posent ensemble dans une salle de formation lumineuse",
+    offers: "Ce que vous pouvez réserver", offersText: "L'analyse des besoins fait partie de chaque offre. Le déplacement et l'hébergement s'ajoutent quand la session le nécessite.", for: "Pour",
+    cases: "Deux programmes en détail", brief: "Brief", delivered: "Ce que j'ai fait", outcome: "Résultat",
+    participant: "Comme participant", participantText: "Hackathon Jeunesse et Innovation de l'OIM, Doha, décembre 2024. Sélectionné parmi 11 personnes sur plus de 200 candidatures ; notre équipe a fini deuxième avec une nouvelle version de MigApp, l'application d'information pour les migrants.",
+    participantAlt: "Dhia et deux coéquipières tiennent le drapeau tunisien sur scène au hackathon de l'OIM à Doha",
+    process: "Comment on travaille ensemble",
+    method: "Ma façon de former", methodText: "Les sessions s'appuient sur quatre modèles publiés : le cycle d'apprentissage de Kolb (1984), le 4MAT de McCarthy (1980), Dewey sur la réflexion (1933) et les travaux du Conseil de l'Europe sur l'éducation non formelle.",
+    journey: "Depuis 2019", creds: "Certifications",
+  },
+  ar: {
+    h1: "تدريبات للجمعيات والمدارس وبرامج الشباب.",
+    sub: "ورشات وبرامج متعددة الجلسات وتدريب مدرّبين، بالعربية والفرنسية والإنجليزية. تبدأ كل مهمة بتحليل للاحتياجات وتنتهي بتقرير يمكنك عرضه على المموّلين.",
+    book: "اطلب تدريباً", sheet: "ملف تعريفي في صفحة (PDF)",
+    figures: `حتى الآن: أكثر من ${n("participantsTrained").replace("+", "")} مشارك في ${n("trainingCycles")} جلسة تدريب، أي أكثر من ${n("trainingHours").replace("+", "")} ساعة كمدرّب و${n("facilitationHours").replace("+", "")} ساعة كميسّر، في تونس والمغرب وعن بعد.`,
+    heroAlt: "ضياء يرفع ذراعه أمام جدار مغطى بأوراق كبيرة وملصقات ملاحظات",
+    groupAlt: "نحو ثلاثين مشاركاً شاباً ومدرّبين في صورة جماعية داخل قاعة تدريب مضيئة",
+    offers: "ما يمكنك حجزه", offersText: "تحليل الاحتياجات جزء من كل عرض. تُضاف تكاليف التنقل والإقامة عندما تتطلبها الجلسة.", for: "لـ",
+    cases: "برنامجان بالتفصيل", brief: "الموجز", delivered: "ما قمت به", outcome: "النتيجة",
+    participant: "كمشارك", participantText: "هاكاثون الشباب والابتكار للمنظمة الدولية للهجرة، الدوحة، ديسمبر 2024. اختِرت ضمن 11 شخصاً من أكثر من 200 طلب، وحلّ فريقنا ثانياً بنسخة جديدة من MigApp، تطبيق معلومات المهاجرين.",
+    participantAlt: "ضياء وزميلتان يحملون العلم التونسي على المنصة في هاكاثون المنظمة الدولية للهجرة بالدوحة",
+    process: "كيف نعمل معاً",
+    method: "طريقتي في التدريب", methodText: "تستند الجلسات إلى أربعة نماذج منشورة: دورة التعلّم لكولب (1984)، و4MAT لماكارثي (1980)، وديوي حول التأمل (1933)، وأعمال مجلس أوروبا حول التعليم غير النظامي.",
+    journey: "منذ 2019", creds: "الشهادات",
+  },
+} as const
+
+const SHEET = { en: "/freebies/trainer-one-sheet.pdf", fr: "/freebies/trainer-one-sheet-fr.pdf", ar: "/freebies/trainer-one-sheet-ar.pdf" } as const
+const SUFFIX = { en: "En", fr: "Fr", ar: "Ar" } as const
+const PILLARS = ["pillarTna", "pillarKolb", "pillar4mat", "pillarGroup", "pillarTot", "pillarNfe"] as const
 
 export default function TrainerClientPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const c = COPY[language]
+  const L = SUFFIX[language]
+  // The Doha hackathon was attended as a participant, so it is not shown among
+  // the programmes he ran.
+  const studies = publishedTrainingCaseStudies().filter((s) => s.id !== "iom-doha")
 
   return (
-    <div className="w-full min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <SectionIndex items={SECTION_INDEX} />
-
-      <main id="main-content" className="w-full pt-0">
-        {/* 1. Hero, who + outcome + dual CTAs */}
-        <RoleHero
-          variant="background"
-          media={
-            <>
-              <Image
-                src="/images/photos/dhia-trainer-hero.png"
-                alt="Dhia facilitating a youth training workshop"
-                fill
-                className="object-cover object-top"
-                priority
-                sizes="100vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#1C1C1C]/70 to-[#1C1C1C]/20" />
-            </>
-          }
-        >
-            <p className="label text-green-400 mb-4">{t("trainerHeroTitle")}</p>
-            <h1 className="h1-hero-tagline text-white mb-4 max-w-3xl">
-              {t("trainerHeroHeadline")}
-            </h1>
-            <p className="text-slate-300 text-[17px] max-w-2xl leading-relaxed mb-8">
-              {formatStat("participantsTrained")} {t("trainerHeroSubtitleRest")}
-            </p>
-            {/* Oct 2026: a 4-number stats row used to sit here, repeating
-                the exact figures the "Measurable results" rings show (with
-                more detail) one section below. The subtitle above already
-                leads with the participant count, so the hero now goes
-                straight from claim to booking. */}
-            <div className="flex flex-wrap gap-3">
-              <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="btn-green inline-flex items-center gap-2">
-                <Calendar className="h-4 w-4" />
-                {t("trainerBtnBookWorkshop")}
-              </a>
-              <Link
-                href="/freebies?category=training"
-                className="inline-flex items-center gap-2 rounded-[14px] border border-white/25 px-6 py-3 font-medium text-white transition-all hover:border-white/50 hover:bg-white/5"
-              >
-                <Gift className="h-4 w-4" />
-                {t("trainerBtnFreeResources")}
-              </Link>
-              <a
-                href="#training-portfolio"
-                className="inline-flex items-center rounded-[14px] border border-white/15 px-6 py-3 text-sm font-medium text-slate-300 transition-all hover:border-white/40 hover:text-white"
-              >
-                {t("trainerBtnViewPortfolio")}
-              </a>
+      <main id="main-content">
+        <header className="wrap page-top">
+          <div className="grid12 items-end">
+            <div className="lg:col-span-6 lg:pb-4">
+              <h1>{c.h1}</h1>
+              <p className="lead mt-6 max-w-[32em] text-muted-foreground">{c.sub}</p>
+              <p className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
+                <a href="#contact-form" className="btn-green">{c.book}</a>
+                <a href={SHEET[language]} download className="btn-outline">{c.sheet}</a>
+              </p>
             </div>
-        </RoleHero>
+            <div className="shot aspect-[4/3] lg:col-span-6 lg:aspect-[6/5]">
+              <Image src="/images/photos/dhia-facilitating-board.jpg" alt={c.heroAlt} fill priority quality={85} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[42%_30%]" />
+            </div>
+          </div>
+        </header>
 
-        {/* 2. Trusted by */}
+        <section id="trainer-impact" className="wrap section">
+          <p className="max-w-[30em] text-[clamp(1.375rem,2.6vw,2.25rem)] leading-[1.4] [text-wrap:pretty]">{c.figures}</p>
+        </section>
+
+        <div className="wrap">
+          <div className="shot aspect-[3/2] lg:aspect-[21/9]">
+            <Image src="/images/trainer/moment-group.jpg" alt={c.groupAlt} fill quality={85} sizes="(min-width: 1440px) 1320px, 100vw" className="object-cover object-[50%_62%]" />
+          </div>
+        </div>
+
+        <section id="training-offers" aria-labelledby="offers-heading" className="wrap section">
+          <div className="grid12 mb-10 items-end lg:mb-14">
+            <h2 id="offers-heading" className="lg:col-span-7">{c.offers}</h2>
+            <p className="max-w-[46ch] text-muted-foreground lg:col-span-5">{c.offersText}</p>
+          </div>
+          <OfferRows
+            offers={publishedTrainingOffers().map((o) => ({
+              name: o[`name${L}`],
+              text: `${o[`outcome${L}`]}.`,
+              note: o[`format${L}`].replaceAll(" · ", ", "),
+              includes: o[`includes${L}`],
+              priceId: o.priceId,
+            }))}
+          />
+        </section>
+
+        <section id="training-portfolio" aria-labelledby="cases-heading" className="bg-muted section">
+          <div className="wrap">
+            <h2 id="cases-heading" className="mb-12">{c.cases}</h2>
+            <div className="space-y-16 lg:space-y-24">
+              {studies.map((s, i) => (
+                <article key={s.id} className="grid12 items-center">
+                  <div className={`shot aspect-[4/3] lg:col-span-6 ${i % 2 ? "lg:order-2" : ""}`}>
+                    <Image src={s.image} alt={`${t(s.titleKey)}`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                  </div>
+                  <div className={`lg:col-span-5 ${i % 2 ? "" : "lg:col-start-8"}`}>
+                    <h3 className="!text-[clamp(1.25rem,1.9vw,1.625rem)]">{t(s.titleKey)}</h3>
+                    <p className="meta mt-1">{s[`client${L}`].replaceAll(" · ", ", ")}</p>
+                    <dl className="mt-6 space-y-4">
+                      {([[c.brief, s[`brief${L}`]], [c.delivered, s[`delivered${L}`]], [c.outcome, s[`outcome${L}`]]] as const).map(([k, v]) => (
+                        <div key={k}><dt className="font-semibold">{k}</dt><dd className="text-muted-foreground">{v}</dd></div>
+                      ))}
+                    </dl>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="mt-20 grid12 items-center border-t border-foreground/20 pt-10">
+              <div className="shot aspect-[3/2] lg:col-span-3">
+                <Image src="/images/trainer/iom-hackathon-doha-2024.png" alt={c.participantAlt} fill sizes="(min-width: 1024px) 25vw, 100vw" className="object-cover object-[50%_40%]" />
+              </div>
+              <div className="lg:col-span-8">
+                <h3>{c.participant}</h3>
+                <p className="mt-2 max-w-[64ch] text-muted-foreground">{c.participantText}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <TrainerImpactMap />
         <ClientLogosStrip />
 
-        {/* 3. Profile at a glance: languages, topics, formats, references */}
-        <TrainerProfileCard />
+        <div className="rule" />
+        <ProcessLines
+          id="trainer-process"
+          heading={c.process}
+          steps={trainingHowWeWork.map((s) => ({ title: s[`title${L}`], text: s[`desc${L}`] }))}
+        />
 
-        {/* 4. Measurable results -- photo-backed impact wall (Oct 2026),
-            replaces the six progress rings; see trainer-impact-wall.tsx. */}
-        <TrainerImpactWall />
-
-        {/* 4.5. Where it happened -- real geographic footprint (Tunisia
-            governorates + Morocco/Qatar + online), sourced from the
-            "Delivered Trainings"/"Delivered Facilitations" sheets. Sits
-            right after the numbers so "here's the impact" is immediately
-            followed by "here's where it happened". */}
-        <TrainerImpactMap />
-
-        {/* 5. Bookable offers */}
-        <TrainerOffersSection />
-
-        {/* 6. How we work */}
-        <TrainerHowWeWorkSection />
-
-        {/* 7. Trainer vs facilitator vs coach */}
-        <TrainerRoleClarifier />
-
-        {/* 8. Methodology depth */}
-        <TrainingMethodologySection />
-
-        {/* 9. Journey + In Action (credibility narrative) */}
-        <section id="journey" className="w-full section-compact px-4 md:px-8">
-          <div className="max-w-7xl mx-auto">
-            <motion.div
-              className="space-y-16"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <div className="space-y-4">
-                <p className="text-xs font-medium text-muted-foreground">{t("myTrainingJourney")}</p>
-                <h2 className="text-4xl md:text-5xl font-bold">{t("evolutionAsEducator")}</h2>
-                <p className="text-muted-foreground text-lg max-w-3xl">{t("trainerJourneyIntro")}</p>
-              </div>
-
-              {/* Was a 50/50 grid with the image forced to aspect-square --
-                  on a wide desktop viewport that made the row extremely
-                  tall (the image's own width dictated its height), so the
-                  short text column ended up centered inside a huge box with
-                  a lot of empty space below it ("beaucoup de gaspillage").
-                  Fixed by capping the row's overall height and letting the
-                  image use a normal landscape aspect ratio instead of a
-                  square, so both columns stay compact and proportional. */}
-              <div className="tactile tactile-hover bg-card">
-                <div className="grid md:grid-cols-2 gap-0 md:max-h-[320px]">
-                  <div className="relative aspect-[16/10] md:aspect-auto md:h-full">
-                    <Image
-                      src="/images/photos/dhia-facilitating-board.jpg"
-                      alt="Mohamed Dhia facilitating a training session in front of flip-chart notes"
-                      fill
-                      className="object-cover object-[50%_25%]"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                  </div>
-                  <div className="p-6 md:p-8 flex flex-col justify-center bg-card/50">
-                    <h3 className="text-2xl md:text-3xl font-bold mb-3">{t("trainerInActionTitle")}</h3>
-                    <p className="text-muted-foreground leading-relaxed mb-4">
-                      {t("trainerInActionDesc")}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      <span className="px-3 py-1 bg-[var(--site-accent)]/10 text-[var(--site-accent)] rounded-full text-sm font-medium">{t("tagInteractiveSessions")}</span>
-                      <span className="px-3 py-1 bg-[var(--site-accent)]/10 text-[var(--site-accent)] rounded-full text-sm font-medium">{t("tagYouthDevelopment")}</span>
-                      <span className="px-3 py-1 bg-[var(--site-accent)]/10 text-[var(--site-accent)] rounded-full text-sm font-medium">{t("tagLeadershipTraining")}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Was 5 large bordered boxes, each with a giant standalone
-                  "YEAR" + 4xl digit taking a full grid column purely for
-                  decoration -- tall, repetitive, and static (no motion once
-                  the page had loaded). Replaced with a compact connected
-                  timeline: a real photo from that era sits in each node on
-                  the connecting line, and the year moves into a small pill
-                  next to the title instead of its own oversized block, so
-                  the whole thing takes roughly half the vertical space and
-                  reads as a photo-led story rather than a data table. */}
-              <div className="relative pl-16 sm:pl-20">
-                <div className="absolute left-[27px] sm:left-[31px] top-2 bottom-2 w-px bg-border" aria-hidden />
-                <div className="space-y-6">
-                  {trainingMilestones.map((milestone, i) => (
-                    <motion.div
-                      key={milestone.year}
-                      className="group relative"
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.45, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                      viewport={{ once: true, margin: "-60px" }}
-                    >
-                      <div className="absolute -left-16 sm:-left-20 top-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-background ring-1 ring-border shadow-sm">
-                        <Image
-                          src={milestonePhotos[milestone.year]}
-                          alt=""
-                          fill
-                          className="object-cover"
-                          sizes="64px"
-                          aria-hidden
-                        />
-                      </div>
-                      <div className="tactile tactile-hover rounded-2xl border border-border p-4 sm:p-5 transition-all group-hover:border-foreground/30 group-hover:bg-card">
-                        <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                          <span className="text-xs font-bold text-accent bg-accent/10 rounded-full px-2.5 py-0.5">{milestone.year}</span>
-                          <h4 className="text-lg sm:text-xl font-bold">{t(milestone.titleKey)}</h4>
-                        </div>
-                        <p className="text-muted-foreground text-sm leading-relaxed mb-3">{t(milestone.descKey, milestone.params)}</p>
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-background border border-border rounded-full text-xs font-medium">
-                          {t(milestone.statsKey, milestone.params)}
-                        </span>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+        <section aria-labelledby="method-heading" className="pb-[clamp(72px,9.5vw,144px)]">
+          <div className="wrap grid12">
+            <div className="lg:col-span-4">
+              <h2 id="method-heading">{c.method}</h2>
+              <p className="mt-4 max-w-[40ch] text-muted-foreground">{c.methodText}</p>
+            </div>
+            <FaqRows className="lg:col-span-8" items={PILLARS.map((p) => ({ q: t(`${p}Title`), a: t(`${p}Desc`) }))} />
           </div>
         </section>
 
-        {/* Facilitation-relevant slice of the full tools table -- the
-            complete list lives on the homepage now (see HomePageClient.tsx),
-            per Dhia's ask to avoid repeating the whole table on every page. */}
-        <ToolsStackSection compact groups={["productivity"]} />
-
-        {/* 10. Credentials + case studies */}
-        <CertificationsSection />
-
-        {/* 11. Final CTA + contact, the hero already offers both "book a
-            call" and "free resources" up front (see Book a Workshop / Get
-            free training resources above), so this used to repeat both
-            verbatim in an amber band right before this section. Removed:
-            the navbar's persistent CTA plus this one closing CTA is enough
-            reinforcement without restating the same two links a third time
-            on one scroll (Master to-do list, Tier 4, CTA redundancy). */}
-        <ResourcesInsightsStrip focus="training" className="bg-section-tint" />
-
-        <TrackFaq track="training" />
-
-        <section id="contact-form" className="w-full section-compact px-4 md:px-8 bg-card">
-          <div className="max-w-4xl mx-auto">
-            <div className="space-y-12">
-              <div className="text-center space-y-4">
-                <p className="text-xs font-medium text-muted-foreground">{t("requestTraining")}</p>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold px-2">{t("readyToTransformLearning")}</h2>
-                <p className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-2">{t("requestTrainingDesc")}</p>
-                <a
-                  href={siteConfig.calendlyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-green inline-flex items-center gap-2 mt-2"
-                >
-                  <Calendar className="h-4 w-4" />
-                  {t("trainerBookCalendly")}
-                </a>
-              </div>
-              <ContactForm defaultService="training" />
+        <section id="journey" className="pb-[clamp(72px,9.5vw,144px)]">
+          <div className="wrap grid12 !gap-y-16">
+            <div className="lg:col-span-7">
+              <h2 className="mb-8">{c.journey}</h2>
+              <ol className="rows">
+                {trainingMilestones.map((m) => (
+                  <li key={m.year} className="grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[5rem_minmax(0,1fr)]">
+                    <span className="tnum text-muted-foreground">{m.year}</span>
+                    <span>
+                      <span className="block font-semibold">{t(m.titleKey)}</span>
+                      <span className="block text-muted-foreground">{t(m.descKey, m.params)}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-9">
+              <h2 className="mb-8">{c.creds}</h2>
+              <ul className="rows">
+                {trainerCredentials.map((cert) => (
+                  <li key={cert.id} className="py-5">
+                    <span className="block font-semibold">{t(cert.titleKey)}</span>
+                    <span className="meta block">{t(cert.orgKey)}, <span className="tnum">{cert.year}</span></span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
-      </main>
 
-      <Footer variant="training" />
+        <ResourcesInsightsStrip focus="training" />
+        <div className="rule" />
+        <TrackFaq track="training" />
+        <ContactSection heading={t("footerReadyProjectTraining")} text={t("requestTrainingDesc")} service="training" />
+      </main>
+      <Footer cta={false} />
     </div>
   )
 }

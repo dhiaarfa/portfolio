@@ -1,101 +1,26 @@
 "use client"
 
-import { Link } from "next-view-transitions"
-import { Compass, Palette, Code2 } from "lucide-react"
 import Navbar from "@/components/navbar-new"
 import Footer from "@/components/footer"
+import { LLink } from "@/components/l-link"
 import { useLanguage } from "@/components/language-provider"
 
 export default function NotFound() {
   const { t } = useLanguage()
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <main id="main-content" className="relative flex-1 flex items-center justify-center px-6 pt-24 pb-16 overflow-hidden">
-        {/* Dot-network motif, echoing the homepage hero, a 404 is still a
-            moment where a visitor is evaluating the site, so it gets the
-            same visual language instead of a generic bare card. */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.16] bg-dot-grid"
-          style={{
-            maskImage: "radial-gradient(ellipse 60% 60% at 50% 40%, black, transparent)",
-            WebkitMaskImage: "radial-gradient(ellipse 60% 60% at 50% 40%, black, transparent)",
-          }}
-          aria-hidden
-        />
-
-        <div
-          className="pointer-events-none absolute left-[12%] top-[22%] h-3 w-3 rounded-full bg-accent/50 animate-float"
-          style={{ animationDelay: "0.3s" }}
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute right-[16%] top-[30%] h-2.5 w-2.5 rounded-full bg-accent/35 animate-float"
-          style={{ animationDelay: "1.4s" }}
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute right-[22%] bottom-[26%] h-3 w-3 rounded-full bg-accent/60 animate-float"
-          style={{ animationDelay: "2.2s" }}
-          aria-hidden
-        />
-
-        <div className="relative text-center max-w-lg">
-          <div className="mb-5 flex justify-center">
-            <span className="relative grid h-20 w-20 place-items-center rounded-full bg-accent-subtle animate-float">
-              <Compass className="h-9 w-9 text-accent" />
-            </span>
-          </div>
-          <p className="text-7xl sm:text-8xl font-display font-black text-accent mb-2 leading-none">404</p>
-          <h1 className="text-2xl lg:text-3xl font-bold text-foreground mb-3">
-            {t("notFoundHeading")}
-          </h1>
-          <p className="text-muted-foreground text-base lg:text-lg mb-8 leading-relaxed">
-            {t("notFoundDesc")}
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
-            <Link
-              href="/designer"
-              className="tactile tactile-hover group flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 transition-all hover:border-accent/40 hover:shadow-md"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-accent-gradient text-white">
-                <Palette className="h-5 w-5" />
-              </span>
-              <span className="text-sm font-semibold text-foreground">{t("notFoundDesignLabel")}</span>
-            </Link>
-            <Link
-              href="/trainer"
-              className="tactile tactile-hover group flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 transition-all hover:border-accent/40 hover:shadow-md"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-accent-gradient text-white">
-                <Compass className="h-5 w-5" />
-              </span>
-              <span className="text-sm font-semibold text-foreground">{t("notFoundTrainingLabel")}</span>
-            </Link>
-            <Link
-              href="/developer"
-              className="tactile tactile-hover group flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 transition-all hover:border-accent/40 hover:shadow-md"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-accent-gradient text-white">
-                <Code2 className="h-5 w-5" />
-              </span>
-              <span className="text-sm font-semibold text-foreground">{t("notFoundWebDevLabel")}</span>
-            </Link>
-          </div>
-
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Link href="/" className="btn-green">
-              {t("notFoundGoHome")}
-            </Link>
-            <Link href="/freebies" className="btn-outline">
-              {t("notFoundFreeResources")}
-            </Link>
-            <Link href="/#contact" className="btn-outline">
-              {t("contact")}
-            </Link>
-          </div>
-        </div>
+      <main id="main-content" className="wrap page-top pb-[clamp(72px,9.5vw,144px)]">
+        <h1 className="h-lg max-w-[14ch]">{t("notFoundHeading")}</h1>
+        <p className="lead mt-6 max-w-[36em] text-muted-foreground">{t("notFoundDesc")}</p>
+        <ul className="rows mt-12 max-w-3xl">
+          {([["navWork", "/designer"], ["navTraining", "/trainer"], ["navWebsites", "/developer"]] as const).map(([key, href]) => (
+            <li key={href}>
+              <LLink href={href} className="flex min-h-16 items-center font-display text-[1.5rem] font-semibold decoration-1 underline-offset-[0.25em] hover:underline">{t(key)}</LLink>
+            </li>
+          ))}
+        </ul>
+        <LLink href="/" className="btn-green mt-10">{t("notFoundGoHome")}</LLink>
       </main>
       <Footer />
     </div>

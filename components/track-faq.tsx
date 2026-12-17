@@ -1,6 +1,5 @@
 "use client"
 
-import { ChevronDown } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { priceAmount, type PriceId } from "@/lib/pricing"
 
@@ -125,10 +124,10 @@ const FAQS: Record<FaqTrack, Record<Lang, QA[]>> = {
   },
 }
 
-const HEADING: Record<Lang, { label: string; title: string }> = {
-  en: { label: "FAQ", title: "Questions before you write" },
-  fr: { label: "FAQ", title: "Les questions avant de m'écrire" },
-  ar: { label: "أسئلة شائعة", title: "أسئلة قبل أن تراسلني" },
+const HEADING: Record<Lang, string> = {
+  en: "Questions before you write",
+  fr: "Les questions avant de m'écrire",
+  ar: "أسئلة قبل أن تراسلني",
 }
 
 export default function TrackFaq({ track }: { track: FaqTrack }) {
@@ -142,23 +141,32 @@ export default function TrackFaq({ track }: { track: FaqTrack }) {
   }
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="section-compact w-full px-4 md:px-8">
+    <section id="faq" aria-labelledby="faq-heading" className="section">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto max-w-3xl">
-        <p className="label mb-2">{HEADING[lang].label}</p>
-        <h2 id="faq-heading" className="mb-6 text-2xl font-bold md:text-3xl">{HEADING[lang].title}</h2>
-        <div className="tactile tactile-hover divide-y divide-border rounded-2xl border border-border bg-card">
-          {items.map(({ q, a }) => (
-            <details key={q} className="group px-5 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                {q}
-                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
-              </summary>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{a}</p>
-            </details>
-          ))}
-        </div>
+      <div className="wrap grid12">
+        <h2 id="faq-heading" className="lg:col-span-4">{HEADING[lang]}</h2>
+        <FaqRows items={items} className="lg:col-span-8" />
       </div>
     </section>
+  )
+}
+
+/** Native <details>: answers are in the HTML and work without JavaScript. */
+export function FaqRows({ items, className = "" }: { items: QA[]; className?: string }) {
+  return (
+    <div className={`rows ${className}`}>
+      {items.map(({ q, a }) => (
+        <details key={q} className="group">
+          <summary className="flex min-h-14 items-center justify-between gap-6 py-4 font-semibold">
+            {q}
+            <span aria-hidden className="relative block h-3 w-3 shrink-0">
+              <span className="absolute inset-x-0 top-1/2 h-px bg-current" />
+              <span className="absolute inset-y-0 start-1/2 w-px bg-current transition-transform duration-300 group-open:rotate-90" />
+            </span>
+          </summary>
+          <p className="max-w-[62ch] pb-6 text-muted-foreground">{a}</p>
+        </details>
+      ))}
+    </div>
   )
 }

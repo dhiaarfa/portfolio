@@ -1,10 +1,9 @@
 "use client"
 
 import React, { useEffect, useRef, useState } from "react"
-import { motion } from "framer-motion"
-import { Mail, AlertCircle, CheckCircle2 } from "lucide-react"
 import { toast } from "sonner"
-import { Link } from "next-view-transitions"
+import { LLink } from "@/components/l-link"
+import { siteConfig } from "@/lib/site-config"
 import { useLanguage } from "@/components/language-provider"
 import { CONTACT_INTEREST_EVENT } from "@/lib/contact-interest"
 import { fromPrice, priceLabel, priceService, type PriceId } from "@/lib/pricing"
@@ -13,13 +12,6 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 type Service = "design" | "development" | "training" | "other"
 type Field = "name" | "email" | "message"
-
-const inputClass = (invalid: boolean) =>
-  `w-full px-4 py-3 border rounded-xl bg-background focus:outline-none focus:ring-2 transition-all touch-manipulation text-base disabled:opacity-60 ${
-    invalid
-      ? "border-red-500 focus:ring-red-500/40 focus:border-red-500"
-      : "border-border focus:ring-accent focus:border-accent"
-  }`
 
 /** `defaultService` preselects the dropdown for the page the form sits on
  *  (it used to say "Design" even on /trainer and /developer). */
@@ -93,10 +85,7 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
   })
   const fieldError = (field: Field) =>
     fieldErrors[field] ? (
-      <p id={`${field}-error`} className="flex items-center gap-1.5 text-sm text-red-600 dark:text-red-400">
-        <AlertCircle className="h-4 w-4 shrink-0" />
-        {fieldErrors[field]}
-      </p>
+      <p id={`${field}-error`} className="text-sm text-destructive">{fieldErrors[field]}</p>
     ) : null
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -144,19 +133,12 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
   }
 
   return (
-    <motion.div
-      className="w-full max-w-2xl mx-auto"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true }}
-    >
-      <form onSubmit={handleSubmit} noValidate className="space-y-6">
+      <form onSubmit={handleSubmit} noValidate className="w-full max-w-2xl space-y-6">
         <input type="text" name="website" value={formData.website} readOnly tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
         {/* Name Field */}
-        <div className="space-y-2">
-          <label htmlFor="name" className="block text-sm font-semibold">
-            {t("contactFormNameLabel")} <span className="text-accent">*</span>
+        <div className="space-y-1.5">
+          <label htmlFor="name" className="block text-sm font-medium">
+            {t("contactFormNameLabel")}
           </label>
           <input
             type="text"
@@ -169,16 +151,16 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
             onChange={handleChange}
             required
             placeholder={t("contactFormNamePlaceholder")}
-            className={`${inputClass(!!fieldErrors.name)} min-h-[44px]`}
+            className="field"
             disabled={status === "loading"}
           />
           {fieldError("name")}
         </div>
 
         {/* Email Field */}
-        <div className="space-y-2">
-          <label htmlFor="email" className="block text-sm font-semibold">
-            {t("contactFormEmailLabel")} <span className="text-accent">*</span>
+        <div className="space-y-1.5">
+          <label htmlFor="email" className="block text-sm font-medium">
+            {t("contactFormEmailLabel")}
           </label>
           <input
             type="email"
@@ -191,16 +173,16 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
             onChange={handleChange}
             required
             placeholder={t("contactFormEmailPlaceholder")}
-            className={`${inputClass(!!fieldErrors.email)} min-h-[44px]`}
+            className="field"
             disabled={status === "loading"}
           />
           {fieldError("email")}
         </div>
 
         {/* Service Type Dropdown */}
-        <div className="space-y-2">
-          <label htmlFor="service" className="block text-sm font-semibold">
-            {t("contactFormServiceLabel")} <span className="text-accent">*</span>
+        <div className="space-y-1.5">
+          <label htmlFor="service" className="block text-sm font-medium">
+            {t("contactFormServiceLabel")}
           </label>
           <select
             id="service"
@@ -208,7 +190,7 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
             value={formData.service}
             onChange={handleChange}
             required
-            className={`${inputClass(false)} min-h-[44px]`}
+            className="field"
             disabled={status === "loading"}
           >
             <option value="design">{t("contactFormServiceDesign")}</option>
@@ -219,9 +201,9 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
         </div>
 
         {/* Message Field */}
-        <div className="space-y-2">
-          <label htmlFor="message" className="block text-sm font-semibold">
-            {t("contactFormMessageLabel")} <span className="text-accent">*</span>
+        <div className="space-y-1.5">
+          <label htmlFor="message" className="block text-sm font-medium">
+            {t("contactFormMessageLabel")}
           </label>
           <textarea
             id="message"
@@ -233,82 +215,64 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
             required
             placeholder={t("contactFormMessagePlaceholder")}
             rows={5}
-            className={`${inputClass(!!fieldErrors.message)} min-h-[120px] resize-y`}
+            className="field min-h-[160px] resize-y"
             disabled={status === "loading"}
           />
           {fieldError("message")}
         </div>
 
-        {/* Error Message */}
         {status === "error" && (
-          <motion.div
-            role="alert"
-            className="flex gap-3 p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
-            <AlertCircle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
-            <div>
-              <p className="text-sm text-red-700 dark:text-red-300">{errorMessage}</p>
-              {errorHint && <p className="text-xs text-red-600 dark:text-red-400 mt-2">{errorHint}</p>}
-            </div>
-          </motion.div>
+          <div role="alert" className="border-s border-destructive ps-4 text-sm">
+            <p className="text-destructive">{errorMessage}</p>
+            {errorHint && <p className="mt-1 text-muted-foreground">{errorHint}</p>}
+          </div>
         )}
-
-        {/* Success Message */}
         {status === "success" && (
-          <motion.div
-            role="status"
-            className="flex gap-3 p-4 rounded-xl bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
-            <CheckCircle2 className="h-5 w-5 text-green-700 dark:text-green-400 flex-shrink-0 mt-0.5" />
-            <div>
-              <p className="text-sm font-semibold text-green-700 dark:text-green-300">{t("contactFormSuccessTitle")}</p>
-              <p className="text-sm text-green-700 dark:text-green-400">{t("contactFormSuccessDesc")}</p>
-            </div>
-          </motion.div>
+          <div role="status" className="border-s border-accent ps-4 text-sm">
+            <p className="font-semibold">{t("contactFormSuccessTitle")}</p>
+            <p className="text-muted-foreground">{t("contactFormSuccessDesc")}</p>
+          </div>
         )}
 
-        {/* Submit Button */}
-        <motion.button
-          type="submit"
-          aria-busy={status === "loading"}
-          disabled={status === "loading" || status === "success"}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          className="w-full px-6 py-3 min-h-[48px] btn-green disabled:opacity-60 disabled:cursor-not-allowed font-semibold rounded-xl transition-all flex items-center justify-center gap-2 touch-manipulation text-base"
-        >
-          {status === "loading" ? (
-            <>
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              {t("contactFormSending")}
-            </>
-          ) : status === "success" ? (
-            <>
-              <CheckCircle2 className="w-5 h-5" />
-              {t("contactFormSent")}
-            </>
-          ) : (
-            <>
-              <Mail className="w-5 h-5" />
-              {t("contactFormSendMessage")}
-            </>
-          )}
-        </motion.button>
+        <button type="submit" aria-busy={status === "loading"} disabled={status === "loading" || status === "success"} className="btn-green w-full sm:w-auto sm:min-w-56">
+          {status === "loading" ? t("contactFormSending") : status === "success" ? t("contactFormSent") : t("contactFormSendMessage")}
+        </button>
 
-        <p className="text-xs text-muted-foreground text-center">
-          {t("contactFormPrivacyNote")}{" "}
-          <Link href="/privacy" className="underline hover:text-accent">{t("footerPrivacyLink")}</Link>
+        <p className="meta max-w-[60ch]">
+          {t("contactFormPrivacyNote")} <LLink href="/privacy" className="link !font-normal">{t("footerPrivacyLink")}</LLink>
         </p>
-        <p className="text-xs text-muted-foreground text-center">
-          {t("contactFormFooterNote")}{" "}
-          <a href="mailto:mohameddhiaarfa@gmail.com" className="text-accent hover:underline font-medium">
-            mohameddhiaarfa@gmail.com
-          </a>
+        <p className="meta max-w-[60ch]">
+          {t("contactFormFooterNote")} <a href={`mailto:${siteConfig.email}`} className="link !font-normal" dir="ltr">{siteConfig.email}</a>
         </p>
       </form>
-    </motion.div>
+  )
+}
+
+const COPY = {
+  en: { call: "Or talk it through", callText: "A free 30-minute call, in Arabic, French or English." },
+  fr: { call: "Ou parlons-en de vive voix", callText: "Un appel gratuit de 30 minutes, en arabe, en français ou en anglais." },
+  ar: { call: "أو لنتحدث مباشرة", callText: "مكالمة مجانية مدتها 30 دقيقة، بالعربية أو الفرنسية أو الإنجليزية." },
+} as const
+
+/** The one closing ask of a service page: heading and call link in the
+ *  margin, the form beside them. Holds the #contact anchor of the header. */
+export function ContactSection({ heading, text, service }: { heading: string; text: string; service: Service }) {
+  const { t, language } = useLanguage()
+  const c = COPY[language]
+  return (
+    <section id="contact-form" className="rule section">
+      <div id="contact" className="wrap grid12">
+        <div className="lg:col-span-5">
+          <h2>{heading}</h2>
+          <p className="mt-4 max-w-[40ch] text-muted-foreground">{text}</p>
+          <p className="mt-10 hidden max-w-[34ch] lg:block">
+            <span className="block font-semibold">{c.call}</span>
+            <span className="block text-muted-foreground">{c.callText}</span>
+            <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center">{t("bookFreeConsultation")}</a>
+          </p>
+        </div>
+        <div className="lg:col-span-7"><ContactForm defaultService={service} /></div>
+      </div>
+    </section>
   )
 }

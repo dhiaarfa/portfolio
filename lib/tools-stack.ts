@@ -56,11 +56,12 @@ export const toolsStackGroups: ToolGroup[] = [
   },
   {
     id: "frontend",
+    // Angular, NestJS, PHP and Symfony were listed with no project to show; add
+    // them back here with one.
     label: "Frontend",
     tools: [
       { name: "React", slug: "react" },
       { name: "Next.js", slug: "nextdotjs" },
-      { name: "Angular", slug: "angular" },
       { name: "TypeScript", slug: "typescript" },
       { name: "Tailwind CSS", slug: "tailwindcss" },
       { name: "Framer Motion", slug: "framer" },
@@ -71,9 +72,6 @@ export const toolsStackGroups: ToolGroup[] = [
     label: "Backend & Infra",
     tools: [
       { name: "Node.js", slug: "nodedotjs" },
-      { name: "NestJS", slug: "nestjs" },
-      { name: "PHP", slug: "php" },
-      { name: "Symfony", slug: "symfony" },
       { name: "PostgreSQL", slug: "postgresql" },
       { name: "Supabase", slug: "supabase" },
       { name: "Vercel", slug: "vercel" },

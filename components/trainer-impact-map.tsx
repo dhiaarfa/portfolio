@@ -1,9 +1,6 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { motion } from "framer-motion"
-import { Radio } from "lucide-react"
-import Image from "next/image"
 import { useLanguage } from "@/components/language-provider"
 import {
   DJERBA_OUTLINE,
@@ -37,14 +34,8 @@ function smoothClosedPath(points: { x: number; y: number }[]): string {
   return d.join(" ")
 }
 
-/**
- * Real training/facilitation footprint: Tunisia's governorates (dots sized
- * by how many confirmed events happened there), plus Morocco and Qatar as
- * "beyond Tunisia" cards, plus online/remote sessions -- which get no pin at
- * all (there's no single point for a video call) and instead a pulsing
- * "broadcast" treatment centered on the home base, per Dhia's ask for "a
- * smart trick" to represent the online ones.
- */
+/** Where the sessions took place: Tunisia's governorates on a map (dots sized
+ *  by how often), other countries and online sessions as a list beside it. */
 export default function TrainerImpactMap() {
   const { t } = useLanguage()
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -74,37 +65,31 @@ export default function TrainerImpactMap() {
     []
   )
 
-  const tunisDot = dots.find((d) => d.id === "tunis")!
   const activeDot = dots.find((d) => d.id === activeId) ?? null
 
   return (
-    <section className="w-full section-compact px-4 md:px-8" aria-labelledby="impact-map-heading">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          className="space-y-10 md:space-y-12"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <div className="text-center space-y-3 md:space-y-4">
-            <p className="text-xs font-medium text-muted-foreground">
-              {t("trainerImpactMapEyebrow")}
-            </p>
-            <h2 id="impact-map-heading" className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold px-2">
-              {t("trainerImpactMapTitle")}
-            </h2>
-            <p className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-2">
-              {t("trainerImpactMapDesc")}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-[1fr_320px] gap-8 md:gap-12 items-start">
-            {/* Tunisia map -- SVG is purely decorative (aria-hidden); real
-                interaction happens via the overlaid HTML buttons below it,
-                so this stays keyboard- and screen-reader-accessible instead
-                of relying on SVG click targets. */}
-            <div className="mx-auto w-full max-w-sm md:max-w-md" dir="ltr">
+    <section className="wrap section" aria-labelledby="impact-map-heading">
+      <div className="grid12">
+        <div className="lg:col-span-5">
+          <h2 id="impact-map-heading">{t("trainerImpactMapTitle")}</h2>
+          <p className="mt-4 max-w-[44ch] text-muted-foreground">{t("trainerImpactMapDesc")}</p>
+          <dl className="rows mt-10">
+            {internationalLocations.map((loc) => (
+              <div key={loc.id} className="py-4">
+                <dt className="font-semibold">{t(loc.nameKey)}</dt>
+                <dd className="text-muted-foreground">{t(loc.exampleKey)}</dd>
+              </div>
+            ))}
+            <div className="py-4">
+              <dt className="font-semibold">{t("mapOnlineTitle")}</dt>
+              <dd className="text-muted-foreground">{t("mapOnlineDesc")}</dd>
+            </div>
+          </dl>
+        </div>
+        {/* The SVG is decorative; the HTML buttons over it carry the names, so
+            the map works with a keyboard and a screen reader. */}
+        <div className="lg:col-span-6 lg:col-start-7">
+            <div className="mx-auto w-full max-w-[21rem] lg:max-w-[25rem]" dir="ltr">
               <div className="relative">
                 <svg
                   viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
@@ -113,28 +98,18 @@ export default function TrainerImpactMap() {
                 >
                   <path
                     d={outlinePath}
-                    className="fill-[var(--site-accent)]/[7%] stroke-[var(--site-accent)]"
-                    strokeOpacity={0.4}
-                    strokeWidth={1.5}
+                    className="fill-muted stroke-foreground"
+                    strokeOpacity={0.35}
+                    strokeWidth={1}
                   />
                   {/* Djerba -- a real island, rendered as its own separate
                       closed path rather than joined to the mainland ring. */}
                   <path
                     d={djerbaPath}
-                    className="fill-[var(--site-accent)]/[7%] stroke-[var(--site-accent)]"
-                    strokeOpacity={0.4}
-                    strokeWidth={1.5}
+                    className="fill-muted stroke-foreground"
+                    strokeOpacity={0.35}
+                    strokeWidth={1}
                   />
-                  {/* Broadcast pulse over the home base -- the "smart
-                      trick" for online/remote sessions: no pin fits a
-                      video call, so instead of faking a location, the
-                      signal radiates outward from Tunisia itself. */}
-                  <g transform={`translate(${tunisDot.x} ${tunisDot.y - 46})`}>
-                    <circle r={3.5} className="fill-[var(--site-accent)]" />
-                    <circle r={3.5} className="fill-none stroke-[var(--site-accent)] animate-ping" strokeWidth={1.5} />
-                    <circle r={9} className="fill-none stroke-[var(--site-accent)]" strokeOpacity={0.35} strokeWidth={1} />
-                    <circle r={15} className="fill-none stroke-[var(--site-accent)]" strokeOpacity={0.2} strokeWidth={1} />
-                  </g>
                   {dots.map((d) => (
                     <g key={d.id} transform={`translate(${d.x} ${d.y})`}>
                       <circle
@@ -158,7 +133,7 @@ export default function TrainerImpactMap() {
                     onBlur={() => setActiveId((cur) => (cur === d.id ? null : cur))}
                     onClick={() => setActiveId((cur) => (cur === d.id ? null : d.id))}
                     aria-expanded={activeId === d.id}
-                    aria-label={`${t(d.nameKey)} — ${t(d.exampleKey)}`}
+                    aria-label={`${t(d.nameKey)}: ${t(d.exampleKey)}`}
                     className="absolute rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-accent)]"
                     style={{
                       left: `${d.xPct}%`,
@@ -173,7 +148,7 @@ export default function TrainerImpactMap() {
                 {activeDot && (
                   <div
                     role="tooltip"
-                    className="pointer-events-none absolute z-10 w-max max-w-[200px] rounded-xl border border-border bg-background px-3 py-2 shadow-lg"
+                    className="pointer-events-none absolute z-10 w-max max-w-[200px] border border-foreground bg-background px-3 py-2"
                     style={{
                       left: `${Math.min(78, Math.max(22, activeDot.xPct))}%`,
                       top: `${activeDot.yPct}%`,
@@ -185,49 +160,9 @@ export default function TrainerImpactMap() {
                   </div>
                 )}
               </div>
-              <p className="text-center text-xs text-muted-foreground mt-3">{t("mapTapHint")}</p>
+              <p className="meta mt-4 text-center">{t("mapTapHint")}</p>
             </div>
-
-            {/* Beyond Tunisia + online, stacked beside the map on desktop,
-                below it on mobile via the grid's implicit row order. */}
-            <div className="space-y-4">
-              <div className="tactile tactile-hover rounded-2xl border border-border p-5">
-                <p className="text-xs font-medium text-muted-foreground mb-4">
-                  {t("mapBeyondTunisia")}
-                </p>
-                <div className="space-y-4">
-                  {internationalLocations.map((loc) => (
-                    <div key={loc.id} className="flex gap-3 items-start">
-                      <span className="inline-block shrink-0 rounded-[2px] overflow-hidden shadow-sm ring-1 ring-black/5 mt-0.5">
-                        <Image
-                          src={loc.flagSrc}
-                          alt=""
-                          width={loc.flagWidth}
-                          height={loc.flagHeight}
-                          unoptimized
-                          className="block object-cover"
-                          aria-hidden
-                        />
-                      </span>
-                      <div>
-                        <p className="font-semibold text-sm">{t(loc.nameKey)}</p>
-                        <p className="text-muted-foreground text-xs leading-relaxed mt-0.5">{t(loc.exampleKey)}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="tactile tactile-hover rounded-2xl border border-border p-5 bg-gradient-to-br from-[var(--site-accent)]/[6%] to-transparent">
-                <div className="flex items-center gap-2 mb-2">
-                  <Radio className="h-4 w-4 text-[var(--site-accent)]" aria-hidden="true" />
-                  <p className="font-semibold text-sm">{t("mapOnlineTitle")}</p>
-                </div>
-                <p className="text-muted-foreground text-xs leading-relaxed">{t("mapOnlineDesc")}</p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
