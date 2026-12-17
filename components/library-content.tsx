@@ -1,6 +1,5 @@
 "use client"
 
-import { ExternalLink } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 
 /**
@@ -18,9 +17,8 @@ const OPEN_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/htmlview?gi
 
 type Lang = "en" | "fr" | "ar"
 
-const COPY: Record<Lang, { label: string; title: string; intro: string; open: string; frame: string }> = {
+const COPY: Record<Lang, { title: string; intro: string; open: string; frame: string }> = {
   en: {
-    label: "Off the clock",
     title: "My movie, series & documentary library",
     intro:
       "The movies, series and documentaries I've watched, the ones I recommend, and what's next on my list. It updates live from my own sheet.",
@@ -28,7 +26,6 @@ const COPY: Record<Lang, { label: string; title: string; intro: string; open: st
     frame: "Movies, series and documentaries library",
   },
   fr: {
-    label: "Hors du travail",
     title: "Ma bibliothèque de films, séries et documentaires",
     intro:
       "Les films, séries et documentaires que j'ai vus, ceux que je recommande et ceux qui m'attendent. La liste se met à jour en direct depuis mon tableau.",
@@ -36,7 +33,6 @@ const COPY: Record<Lang, { label: string; title: string; intro: string; open: st
     frame: "Bibliothèque de films, séries et documentaires",
   },
   ar: {
-    label: "خارج العمل",
     title: "مكتبتي من الأفلام والمسلسلات والوثائقيات",
     intro:
       "الأفلام والمسلسلات والوثائقيات التي شاهدتها، وما أوصي به، وما سأشاهده لاحقًا. القائمة تتحدّث مباشرة من جدولي الخاص.",
@@ -51,23 +47,21 @@ export default function LibraryContent() {
   const c = COPY[lang]
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-20 pt-[6.5rem] md:px-6">
-      <p className="mb-2 text-sm font-semibold text-accent">{c.label}</p>
-      <h1 className="mb-3 text-3xl font-bold md:text-4xl">{c.title}</h1>
-      <p className="mb-6 max-w-2xl leading-relaxed text-muted-foreground">{c.intro}</p>
+    <section className="wrap page-top pb-[clamp(72px,9.5vw,144px)]">
+      <h1 className="max-w-[18em]">{c.title}</h1>
+      <p className="lead mt-5 max-w-[34em] text-muted-foreground">{c.intro}</p>
       <a
         href={OPEN_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="mb-6 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+        className="link mb-6 mt-4 inline-flex min-h-11 items-center"
       >
         {c.open}
-        <ExternalLink className="h-4 w-4" aria-hidden="true" />
       </a>
       {/* Visually hidden h2 so the outline doesn't jump from this h1 to the
           footer's h3 (heading-level skip flagged by the OpenSEO audit). */}
       <h2 className="sr-only">{c.frame}</h2>
-      <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+      <div className="overflow-hidden border border-border bg-white">
         <iframe
           src={EMBED_URL}
           title={c.frame}

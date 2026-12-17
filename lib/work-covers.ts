@@ -38,7 +38,7 @@ export const NATURE_LABEL: Record<Nature, Record<L, string>> = {
 
 export const workCovers: Record<string, Cover> = {
   "best-dates-fruits": {
-    src: "/projects/nakkla.jpg", width: 6094, height: 4352, focus: "50% 55%", nature: "client",
+    src: "/projects/nakkla.jpg", width: 2600, height: 1857, focus: "50% 55%", nature: "client",
     alt: {
       en: "Two Délice Nakkla boxes on a dark stone surface, one open and full of dates, with a patterned sleeve and kraft interior",
       fr: "Deux boîtes Délice Nakkla sur une surface en pierre sombre, l'une ouverte et remplie de dattes, avec un étui à motifs et un intérieur kraft",
@@ -70,7 +70,7 @@ export const workCovers: Record<string, Cover> = {
     },
   },
   "tafani-travel": {
-    src: "/images/tafani-white-png.png", width: 4267, height: 4267, contain: true, nature: "client",
+    src: "/images/tafani-white-png.png", width: 2600, height: 2600, contain: true, nature: "client",
     alt: {
       en: "Tafani logo: dark blue lettering with an orange plane rising from the letter f",
       fr: "Logo Tafani : lettres bleu foncé et un avion orange qui s'élève depuis la lettre f",
@@ -86,7 +86,7 @@ export const workCovers: Record<string, Cover> = {
     },
   },
   "traveltodo-campaign": {
-    src: "/images/billboard-48x14-ft-mockup-3.jpeg", width: 4000, height: 3000, focus: "50% 45%", nature: "mockup",
+    src: "/images/billboard-48x14-ft-mockup-3.jpeg", width: 2600, height: 1950, focus: "50% 45%", nature: "mockup",
     alt: {
       en: "Mockup of a TravelTodo billboard against a blue sky, with an Arabic slogan and the 2025 customer service award badge",
       fr: "Maquette d'un panneau TravelTodo sur fond de ciel bleu, avec un slogan en arabe et le badge Élu service client 2025",

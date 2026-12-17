@@ -10,15 +10,15 @@ import { LLink } from "@/components/l-link"
 /** Intrinsic sizes, so every picture keeps its own proportions instead of
  *  being cropped to one box. */
 const SIZES: Record<string, [number, number]> = {
-  "/images/speranza-pasta.jpg": [3024, 4032],
+  "/images/speranza-pasta.jpg": [1950, 2600],
   "/images/speranza-benna.jpg": [1080, 1350],
   "/images/445771850-916829483581375-1053755579034856379-n.png": [1080, 1080],
   "/images/one-space-gold.png": [1080, 1080],
-  "/images/one-space-cards.jpg": [6000, 4500],
+  "/images/one-space-cards.jpg": [2600, 1950],
   "/images/one-space-mockup.jpg": [2300, 1534],
   "/images/affiche-traveltodo.jpg": [1200, 1593],
-  "/images/billboard-48x14-ft-mockup-3.jpeg": [4000, 3000],
-  "/projects/nakkla.jpg": [6094, 4352],
+  "/images/billboard-48x14-ft-mockup-3.jpeg": [2600, 1950],
+  "/projects/nakkla.jpg": [2600, 1857],
   "/projects/crit-tunisie-brand.png": [1080, 1080],
 }
 

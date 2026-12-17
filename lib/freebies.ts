@@ -37,9 +37,9 @@ export const freebieCatalog: Freebie[] = [
     id: "color-palette-guide",
     category: "design",
     emoji: "🎨",
-    title: "Color Psychology Guide",
+    title: "Colour Psychology Guide",
     description:
-      "How to choose brand colors that set the right expectation, plus 12 ready-to-use palettes with HEX codes.",
+      "How to choose brand colours that set the right expectation, plus 12 ready-to-use palettes with HEX codes.",
     format: "PDF · 5 pages",
     benefit: "12 palettes with HEX codes",
     color: "pink",

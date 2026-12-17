@@ -36,34 +36,30 @@ const fontUrl = (f) => pathToFileURL(path.join(root, "scripts", "fonts", f)).hre
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 
 // Same layout and palette as app/api/og/route.tsx, mirrored for RTL:
-// text panel on the right, photo on the left fading into the background.
+// text panel on the right, photo on the left.
 const html = (c) => `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
 @font-face { font-family: Plex Arabic; font-weight: 400; src: url("${fontUrl("ibm-plex-sans-arabic-arabic-400-normal.woff2")}"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
 @font-face { font-family: Plex Arabic; font-weight: 700; src: url("${fontUrl("ibm-plex-sans-arabic-arabic-700-normal.woff2")}"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
 @font-face { font-family: Plex Arabic; font-weight: 400; src: url("${fontUrl("ibm-plex-sans-arabic-latin-400-normal.woff2")}"); unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: Plex Arabic; font-weight: 700; src: url("${fontUrl("ibm-plex-sans-arabic-latin-700-normal.woff2")}"); unicode-range: U+0000-00FF, U+2000-206F; }
-@font-face { font-family: Instrument; font-weight: 400; src: url("${fontUrl("InstrumentSans-Regular.ttf")}"); }
+@font-face { font-family: Alexandria; font-weight: 600; src: url("${fontUrl("alexandria-arabic-600-normal.woff")}"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: Alexandria; font-weight: 600; src: url("${fontUrl("alexandria-latin-600-normal.woff")}"); unicode-range: U+0000-00FF, U+2000-206F; }
 * { margin: 0; box-sizing: border-box; }
-html, body { width: 1200px; height: 630px; overflow: hidden; background: #0A0A0A; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: #F4F2EE; color: #141413; }
 body { display: flex; font-family: "Plex Arabic", sans-serif; }
-.text { width: 660px; height: 630px; padding: 56px 64px; display: flex; flex-direction: column; }
-.bar { width: 56px; height: 6px; background: #22c55e; }
-.kicker { margin-top: 36px; font-size: 26px; font-weight: 700; color: #22c55e; }
-.title { margin-top: 14px; font-size: ${c.title.length > 26 ? 50 : 58}px; font-weight: 700; color: #fff; line-height: 1.3; }
-.sub { margin-top: 16px; font-size: 26px; color: #a3a3a3; line-height: 1.6; max-height: calc(26px * 1.6 * 3); overflow: hidden; }
-.foot { margin-top: auto; border-top: 1px solid #262626; padding-top: 18px; }
-.name { font-size: 26px; font-weight: 700; color: #fff; }
-.site { font-family: Instrument, sans-serif; font-size: 22px; color: #a3a3a3; direction: ltr; text-align: right; }
-.photo { position: relative; width: 540px; height: 630px; }
+.text { width: 660px; height: 630px; padding: 56px; display: flex; flex-direction: column; }
+.name { font-family: Alexandria; font-weight: 600; font-size: 28px; line-height: 1; }
+.title { margin-top: auto; font-family: Alexandria; font-size: ${c.title.length > 26 ? 54 : 66}px; font-weight: 600; line-height: 1.3; }
+.sub { margin-top: 16px; font-size: 26px; color: #5F5E59; line-height: 1.6; max-height: calc(26px * 1.6 * 3); overflow: hidden; }
+.foot { margin-top: 28px; font-size: 22px; color: #5F5E59; display: flex; justify-content: space-between; }
+.photo { width: 540px; height: 630px; }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: ${c.top ? "top" : c.pos ?? "center"}; }
-.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to left, #0A0A0A 0, rgba(10,10,10,0) 220px), rgba(10,10,10,0.12); }
 </style></head><body>
 <div class="text">
-  <div class="bar"></div>
-  <div class="kicker">${esc(c.kicker)}</div>
+  <div class="name">ضياء عرفة</div>
   <div class="title">${esc(c.title)}</div>
   <div class="sub">${esc(c.subhead)}</div>
-  <div class="foot"><div class="name">محمد ضياء عرفة</div><div class="site">dhia-portfolio.com</div></div>
+  <div class="foot"><span>${esc(c.kicker)}</span><span dir="ltr">dhia-portfolio.com</span></div>
 </div>
 <div class="photo"><img src="${pathToFileURL(path.join(root, "public", c.image)).href}" alt=""></div>
 </body></html>`

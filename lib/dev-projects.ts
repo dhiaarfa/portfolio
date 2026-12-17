@@ -21,7 +21,7 @@ export const devProjects: DevProject[] = [
     slug: "digimytch",
     title: "DigiMyTech Talent Hub",
     excerpt:
-      "AI-powered talent hub (PFE capstone): CV prep, skill matching, LinkedIn optimization, and application tracking.",
+      "AI-powered talent hub (PFE capstone): CV prep, skill matching, LinkedIn optimisation, and application tracking.",
     outcome: "All 21 planned user stories delivered, 109 automated tests passing",
     image: "/images/projects/digimytch/landing.png",
     liveUrl: "https://digimytch-talent-hub.vercel.app/",

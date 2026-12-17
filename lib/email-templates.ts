@@ -20,14 +20,14 @@ import { publishedInsightArticles } from "@/lib/insights"
 export type EmailLang = Language
 
 const C = {
-  ink: "#0A0A0A",
-  accent: "#16a34a",
-  accentDark: "#15803d",
-  soft: "#f0fdf4",
-  text: "#1f2937",
-  muted: "#6b7280",
-  rule: "#e5e7eb",
-  page: "#f3f4f6",
+  ink: "#141413",
+  accent: "#0e7a4a",
+  accentDark: "#0b6139",
+  soft: "#e9f1ec",
+  text: "#292926",
+  muted: "#5f5e59",
+  rule: "#d9d6ce",
+  page: "#f4f2ee",
 }
 
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
@@ -42,8 +42,8 @@ const SIGN = {
 }
 
 function button(href: string, label: string) {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr><td bgcolor="${C.accent}" style="border-radius:999px">
-<a href="${href}" target="_blank" style="display:inline-block;padding:14px 30px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px">${label}</a>
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto"><tr><td bgcolor="${C.accent}" style="border-radius:6px">
+<a href="${href}" target="_blank" style="display:inline-block;padding:14px 30px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:6px">${label}</a>
 </td></tr></table>`
 }
 
@@ -96,7 +96,7 @@ function layout({
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.page}">${preheader}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.page}" dir="${rtl ? "rtl" : "ltr"}">
 <tr><td align="center" style="padding:28px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid ${C.rule};font-family:${font};text-align:${align}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#ffffff;border-radius:0;overflow:hidden;border:1px solid ${C.rule};font-family:${font};text-align:${align}">
   <tr><td style="background:${C.ink};padding:22px 32px">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
       <td width="52" style="vertical-align:middle"><img src="${avatar}" width="40" height="40" alt="" style="display:block;border-radius:10px;border:2px solid ${C.accent}"></td>
@@ -110,7 +110,7 @@ function layout({
   </td></tr>
   ${signature}
 </table>
-<p style="margin:16px 0 0;font-family:${font};font-size:11px;color:#9ca3af;text-align:center">${social}</p>
+<p style="margin:16px 0 0;font-family:${font};font-size:11px;color:#5f5e59;text-align:center">${social}</p>
 </td></tr>
 </table>
 </body></html>`
@@ -134,7 +134,7 @@ function latestArticles(lang: EmailLang, count: number) {
 function articleList(lang: EmailLang, count: number) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0 18px">${latestArticles(lang, count)
     .map(
-      (a) => `<tr><td style="padding:10px 14px;border:1px solid ${C.rule};border-radius:10px;background:#fafafa">
+      (a) => `<tr><td style="padding:10px 14px;border:1px solid ${C.rule};border-radius:0;background:#faf9f6">
 <a href="${a.url}" target="_blank" style="color:${C.ink};font-weight:600;text-decoration:none;font-size:14px">${escHtml(a.title)}</a></td></tr><tr><td style="height:8px;font-size:0;line-height:8px">&nbsp;</td></tr>`,
     )
     .join("")}</table>`

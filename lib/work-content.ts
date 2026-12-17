@@ -3,7 +3,7 @@ export type WorkContentLocale = "en" | "fr" | "ar"
 
 export const workContent: Record<string, Record<WorkContentLocale, string>> = {
   "speranza-cafe": {
-    en: `Speranza is a Tunisian café that wanted to feel warm, premium, and recognizable on Instagram before anyone walked through the door. The brief was not "make a pretty logo." It was build a system that works on cups, bags, posts, and promos without looking like five different brands.
+    en: `Speranza is a Tunisian café that wanted to feel warm, premium, and recognisable on Instagram before anyone walked through the door. The brief was not "make a pretty logo." It was build a system that works on cups, bags, posts, and promos without looking like five different brands.
 
 ## The brief
 
@@ -25,11 +25,11 @@ The two posts at the top come from the same system: the everyday gold version an
 
 ## Outcome
 
-The identity was adopted across **in-store packaging, Instagram, and seasonal promos**. The client could hand templates to staff without re-explaining fonts or colors each time. That consistency is what made the brand feel established faster than the business age suggested.
+The identity was adopted across **in-store packaging, Instagram, and seasonal promos**. The client could hand templates to staff without re-explaining fonts or colours each time. That consistency is what made the brand feel established faster than the business age suggested.
 
 ## Trade-off
 
-Locking the system this early meant prioritizing **consistency over experimentation**, every post fits the same grid and palette, which made the feed cohesive fast but left less room for one-off creative swings on individual posts. Given how quickly the client needed to post daily, that was the right call, but it's a real trade-off, not a free win.
+Locking the system this early meant prioritising **consistency over experimentation**, every post fits the same grid and palette, which made the feed cohesive fast but left less room for one-off creative swings on individual posts. Given how quickly the client needed to post daily, that was the right call, but it's a real trade-off, not a free win.
 
 ## What I'd do differently
 
@@ -107,7 +107,7 @@ Create a full identity: logotype, monogram, business cards and letterhead. The c
 
 ## The logo-mark
 
-I designed a **combination mark**: a geometric monogram paired with a refined wordmark. Gold is used as a spot color for print and as a flat metallic tone for digital. Light and dark versions were built from day one so the logo never gets forced onto the wrong background.
+I designed a **combination mark**: a geometric monogram paired with a refined wordmark. Gold is used as a spot colour for print and as a flat metallic tone for digital. Light and dark versions were built from day one so the logo never gets forced onto the wrong background.
 
 ![White ONE SPACE logo, two stacked words inside an open square, on a gold background](/images/one-space-gold.png)
 
@@ -125,11 +125,11 @@ The gold system is used across **cards, letterhead, and client-facing PDFs**. Th
 
 ## Trade-off
 
-A metallic gold system reads beautifully in print, but flat digital gold doesn't always hold up the same way across screens with different brightness and color calibration, I chose one flat digital gold tone for consistency rather than adapting it per platform, which trades a bit of visual richness on-screen for a system that's simple to apply correctly every time.
+A metallic gold system reads beautifully in print, but flat digital gold doesn't always hold up the same way across screens with different brightness and colour calibration, I chose one flat digital gold tone for consistency rather than adapting it per platform, which trades a bit of visual richness on-screen for a system that's simple to apply correctly every time.
 
 ## What I'd do differently
 
-I'd test the digital gold tone against a wider range of phone screens and lighting conditions earlier, before finalizing it as the single digital spec, rather than relying mostly on my own monitor during design.`,
+I'd test the digital gold tone against a wider range of phone screens and lighting conditions earlier, before finalising it as the single digital spec, rather than relying mostly on my own monitor during design.`,
     fr: `ONE SPACE est un studio créatif qui voulait une **identité dorée et luxueuse** sans paraître générique. La marque devait fonctionner sur fonds sombres, papeterie imprimée et propositions numériques.
 
 ## Le brief
@@ -199,7 +199,7 @@ Je testerais le ton d'or numérique sur un plus large éventail d'écrans de té
 
 ## The brief
 
-Logo, color system, and social templates for a travel agency operating in Tunisia. The identity must work in Arabic and French contexts without separate redesigns.
+Logo, colour system, and social templates for a travel agency operating in Tunisia. The identity must work in Arabic and French contexts without separate redesigns.
 
 ## The approach
 
@@ -219,7 +219,7 @@ Travel branding leans hard on palm trees, sunsets, and postcard imagery, I delib
 
 ## What I'd do differently
 
-I'd introduce a secondary graphic motif earlier, something distinct enough to signal "travel" at a glance without leaning on cliché imagery, rather than asking the typography and color alone to carry that signal.`,
+I'd introduce a secondary graphic motif earlier, something distinct enough to signal "travel" at a glance without leaning on cliché imagery, rather than asking the typography and colour alone to carry that signal.`,
     fr: `Tafani Travel avait besoin d'une marque qui se lise comme **digne de confiance et moderne** sur un écran de téléphone comme sur des offres imprimées. Les acheteurs de voyages décident vite ; le logo doit paraître stable, pas tendance pour seulement six mois.
 
 ## Le brief
@@ -281,7 +281,7 @@ Event branding, social campaign assets, and on-site promotional design. Timeline
 
 ## The approach
 
-I built a **campaign identity** around bold type, high contrast, and repeatable layouts: speaker cards, countdown stories, and registration CTAs all share one grid. Photography slots were standardized so the team could swap faces without breaking alignment.
+I built a **campaign identity** around bold type, high contrast, and repeatable layouts: speaker cards, countdown stories, and registration CTAs all share one grid. Photography slots were standardised so the team could swap faces without breaking alignment.
 
 ![MeetUp Pro campaign identity: speaker cards and countdown stories](/images/meetuppro-thumbnail.png)
 
@@ -349,7 +349,7 @@ Avec plus de délai, je concevrais deux ou trois variantes de template plutôt q
 
 ## The brief
 
-Seasonal travel promotion: large-format outdoor mockup, print poster, and feed assets. Emphasis on destination photography with a consistent type and color frame.
+Seasonal travel promotion: large-format outdoor mockup, print poster, and feed assets. Emphasis on destination photography with a consistent type and colour frame.
 
 ## The approach
 
@@ -374,7 +374,7 @@ I'd bring format-specific crops into the client review earlier instead of scalin
 
 ## Le brief
 
-Promotion de voyage saisonnière : maquette d'affichage grand format, affiche imprimée et contenus pour le feed. L'accent était mis sur la photographie de destination avec un cadre typographique et coloré cohérent.
+Promotion de voyage saisonnière : maquette d'affichage grand format, affiche imprimée et contenus pour le feed. L'accent était mis sur la photographie de destination avec un cadre typographique et colouré cohérent.
 
 ## L'approche
 
@@ -423,7 +423,7 @@ J'apporterais des recadrages spécifiques à chaque format plus tôt dans la rev
   },
 
   digimytch: {
-    en: `DigiMyTech Talent Hub is my **PFE capstone** (Licence MDW, ISET Sousse): a full-stack, AI-powered talent platform built solo between **February and May 2026** at Digimytch SUARL, Ariana. It accompanies Tunisian job seekers from CV creation through interview simulation, with AI embedded at every step, not bolted on as a chat widget. **Graduated with highest honors (Mention Très Bien).**
+    en: `DigiMyTech Talent Hub is my **PFE capstone** (Licence MDW, ISET Sousse): a full-stack, AI-powered talent platform built solo between **February and May 2026** at Digimytch SUARL, Ariana. It accompanies Tunisian job seekers from CV creation through interview simulation, with AI embedded at every step, not bolted on as a chat widget. **Graduated with highest honours (Mention Très Bien).**
 
 ## Context & problem
 
@@ -435,9 +435,9 @@ I conducted field analysis at Digimytch with the CTO, CEO (Product Owner), and m
 
 1. **Smart CV editor**, Structured editor with streaming AI assistant, PDF/Word/OCR import, high-fidelity PDF export via @react-pdf/renderer, and AI quality scoring by category.
 2. **Job matching engine**, Deterministic 0–100 compatibility score (not LLM-generated) with NFD tokenization for accent-insensitive skill matching, plus AI-generated explanation in 3–5 sentences.
-3. **Training catalog**, 21 formations ranked by detected skill gaps from matching results, "Recommended for you" instead of a generic list.
+3. **Training catalogue**, 21 formations ranked by detected skill gaps from matching results, "Recommended for you" instead of a generic list.
 4. **Application Kanban**, Four columns (To do, Applied, Interview, Offer) with timestamped status history and soft-delete archiving.
-5. **Interview simulator**, 8 dynamically generated questions, voice mode (Web Speech API on Chrome/Edge) or full text fallback, personalized debrief per answer.
+5. **Interview simulator**, 8 dynamically generated questions, voice mode (Web Speech API on Chrome/Edge) or full text fallback, personalised debrief per answer.
 
 ![DigiMyTech landing page screenshot](/images/projects/digimytch/landing.png)
 
@@ -464,7 +464,7 @@ AI layer: **Vercel AI SDK v4** streaming to **OpenRouter Free** models, Kimi K2.
 | Initiation | Backlog, UML, architecture | Product backlog + tech stack locked |
 | Sprint 1 | Auth & profile | Magic link auth, RLS profiles, dashboard KPIs |
 | Sprint 2 | CV editor | Auto-save editor, PDF export, AI quality score |
-| Sprint 3 | AI & matching | Deterministic matching engine, formations catalog |
+| Sprint 3 | AI & matching | Deterministic matching engine, formations catalogue |
 | Sprint 4 | Kanban & admin | Application tracker, formation import via AI |
 | Sprint 5 | Interview AI | Voice simulator, debrief, 109 tests green |
 
@@ -478,7 +478,7 @@ Other hard problems: token budget management on free OpenRouter models, Supabase
 
 ## Quality & security
 
-- **109 automated tests** across 24 files (Node.js native test runner), all passing at defense
+- **109 automated tests** across 24 files (Node.js native test runner), all passing at defence
 - Rate limiting (60s / 10 requests), CSP, HSTS, prompt injection sanitization via Zod
 - RLS on all 10 PostgreSQL tables; admin access via JWT \`app_metadata.is_admin\`
 

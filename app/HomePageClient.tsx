@@ -123,7 +123,7 @@ export default function HomePageClient() {
         <div className="wrap pt-[calc(var(--header-h)+8px)]">
           <NameLockup />
           <div className="grid12 mt-1 items-end pb-12 lg:pb-14">
-            <h1 className="!text-[clamp(1.75rem,3.35vw,3.125rem)] !leading-[1.14] ![text-wrap:pretty] rtl:!leading-[1.4] lg:col-span-8">{c.h1}</h1>
+            <h1 className="!text-[clamp(1.75rem,3.35vw,3.125rem)] !leading-[1.14] rtl:!leading-[1.4] lg:col-span-8">{c.h1}</h1>
             <div className="lg:col-span-4 lg:ps-6">
               <p className="max-w-[42ch] text-muted-foreground">{c.sub}</p>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -136,8 +136,8 @@ export default function HomePageClient() {
 
         <section aria-label={c.seeWork} id="work">
           <div className="wrap grid12 !gap-y-12">
-            <Cover slug="best-dates-fruits" caption={c.covers["best-dates-fruits"]} className="lg:col-span-7" aspect="aspect-[4/3] lg:aspect-auto lg:h-[min(46vw,640px)]" sizes="(min-width: 900px) 58vw, 100vw" priority />
-            <Cover slug="speranza-cafe" caption={c.covers["speranza-cafe"]} className="lg:col-span-5" aspect="aspect-[4/5] lg:aspect-auto lg:h-[min(46vw,640px)]" sizes="(min-width: 900px) 42vw, 100vw" />
+            <Cover slug="best-dates-fruits" caption={c.covers["best-dates-fruits"]} className="lg:col-span-7" aspect="aspect-[4/3] lg:aspect-auto lg:h-[min(46.5vw,670px)]" sizes="(min-width: 900px) 58vw, 100vw" priority />
+            <Cover slug="speranza-cafe" caption={c.covers["speranza-cafe"]} className="lg:col-span-5" aspect="aspect-[4/5] lg:aspect-auto lg:h-[min(46.5vw,670px)]" sizes="(min-width: 900px) 42vw, 100vw" />
             <Cover slug="one-space" caption={c.covers["one-space"]} className="lg:col-span-12" aspect="aspect-[4/3] lg:aspect-[2/1]" sizes="(min-width: 1440px) 1320px, 100vw" />
           </div>
         </section>

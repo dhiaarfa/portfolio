@@ -21,6 +21,9 @@ const ContactRequestSchema = z.object({
   subject: z.string().trim().max(150).optional(),
   message: z.string().trim().max(5000).optional(),
   freebieId: z.string().trim().max(200).optional(),
+  /** Freebie form: the visitor ticked the (unticked by default) newsletter
+   *  box. Without it a download never adds anyone to the newsletter. */
+  newsletter: z.boolean().optional(),
   // Honeypot -- a real visitor never fills this (it's visually hidden), so
   // any non-empty value marks the submission as a bot.
   website: z.string().max(500).optional(),
@@ -76,7 +79,7 @@ export async function POST(req: NextRequest) {
             : "Invalid request."
       return NextResponse.json({ error }, { status: 400 })
     }
-    const { name, email, subject, message, type, freebieId, website } = parsed.data
+    const { name, email, subject, message, type, freebieId, website, newsletter } = parsed.data
     const lang = parsed.data.lang ?? "en"
     const firstName = name?.trim().split(/\s+/)[0] || undefined
 
@@ -140,7 +143,7 @@ export async function POST(req: NextRequest) {
             from: sender,
             to: [receiver],
             replyTo: trimmedEmail,
-            subject: `Resource download: ${freebie.title}`,
+            subject: `Resource download: ${freebie.title}${newsletter ? " (+ newsletter signup)" : ""}`,
             html: ownerNotification({ kind: "freebie", name, email: trimmedEmail, freebieTitle: freebie.title, lang }),
           })
           .catch((err) => console.error("[EMAIL] owner notify failed", err))
@@ -148,6 +151,16 @@ export async function POST(req: NextRequest) {
         try {
           const mail = freebieDelivery({ lang, firstName, freebie, url: downloadUrl })
           await resend.emails.send({ from: sender, to: [trimmedEmail], replyTo: receiver, ...mail })
+          if (newsletter) {
+            await resend.emails.send({
+              from: sender,
+              to: [receiver],
+              replyTo: trimmedEmail,
+              subject: `Newsletter signup: ${trimmedEmail}`,
+              html: ownerNotification({ kind: "newsletter", name, email: trimmedEmail, lang }),
+            })
+            await resend.emails.send({ from: sender, to: [trimmedEmail], replyTo: receiver, ...newsletterWelcome({ lang, firstName }) })
+          }
         } catch (err) {
           console.error("[EMAIL] visitor delivery email failed", err)
         }

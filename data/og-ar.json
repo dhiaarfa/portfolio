@@ -1,34 +1,32 @@
 {
   "/": {
     "slug": "home",
-    "image": "/images/photos/dhia-hero-green.jpg",
-    "pos": "right",
-    "kicker": "مصمم · مدرب · مطوّر ويب",
-    "title": "محمد ضياء عرفة",
-    "subhead": "هويات بصرية، تدريبات تغيّر السلوك، ومواقع سريعة بثلاث لغات. من تونس إلى العالم.",
+    "image": "/images/trainer/moment-keynote.jpg",
+    "kicker": "تونس",
+    "title": "هويات بصرية بالعربية والفرنسية",
+    "subhead": "والموقع الذي يحملها. وورشات وتدريب مدرّبين للجمعيات وبرامج الشباب.",
     "alt": "محمد ضياء عرفة، مصمم جرافيك ومدرب معتمد ومطوّر ويب في تونس"
   },
   "/designer": {
     "slug": "designer",
-    "image": "/images/one-space-gold.png",
-    "kicker": "الهوية والتصميم · Zia Studio",
+    "image": "/images/speranza-benna.jpg",
+    "kicker": "الأعمال",
     "title": "هوية بصرية متناسقة في كل مكان",
     "subhead": "شعارات، قوالب للتواصل الاجتماعي، تغليف وحملات للمقاهي ووكالات السفر والعلامات التجارية.",
     "alt": "أعمال هوية بصرية من تصميم محمد ضياء عرفة وZia Studio"
   },
   "/trainer": {
     "slug": "trainer",
-    "image": "/images/photos/dhia-red-polo.jpg",
+    "image": "/images/photos/dhia-facilitating-board.jpg",
     "kicker": "مدرب معتمد من CNFCPP",
-    "title": "تدريبات تغيّر السلوك",
-    "subhead": "للجمعيات والمدارس وبرامج الشباب. أكثر من 1,120 مشاركًا في تونس والمغرب.",
+    "title": "تدريبات للجمعيات وبرامج الشباب",
+    "subhead": "ورشات وبرامج وتدريب مدرّبين. أكثر من 1,120 مشاركًا في تونس والمغرب.",
     "alt": "محمد ضياء عرفة، مدرب معتمد للشباب والجمعيات"
   },
   "/developer": {
     "slug": "developer",
-    "image": "/images/projects/digimytch/landing.png",
-    "top": true,
-    "kicker": "مطوّر ويب · بعين المصمم",
+    "image": "/images/photos/dhia-laptop-classroom.jpg",
+    "kicker": "مواقع الويب",
     "title": "نشاطك تجاوز صفحة فيسبوك",
     "subhead": "مواقع سريعة مصممة للهاتف أولًا، بالعربية والفرنسية والإنجليزية.",
     "alt": "مشاريع ويب من تطوير محمد ضياء عرفة"

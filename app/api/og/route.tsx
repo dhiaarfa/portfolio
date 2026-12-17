@@ -7,15 +7,11 @@ export const runtime = "nodejs"
 const W = 1200
 const H = 630
 const LEFT_W = 660
-// Oct 2026: was navy (#020617) + lime (#99FF00) -- off the site's own
-// palette, so every shared link previewed in colours the site no longer
-// uses. Now the site's tokens: near-black --background and --site-accent
-// green (globals.css), neutral grey for secondary text.
-const BG = "#0A0A0A"
-const ACCENT = "#22c55e"
-const GRAY = "#a3a3a3"
-const RULE = "#262626"
-const DEFAULT_IMAGE = "/images/photos/dhia-hero-green.jpg"
+// Same paper, ink and stone as the site (app/globals.css).
+const PAPER = "#F4F2EE"
+const INK = "#141413"
+const STONE = "#5F5E59"
+const DEFAULT_IMAGE = "/images/trainer/moment-keynote.jpg"
 
 /** Only image files inside /public. The `image` param used to be joined
  *  straight onto public/ (so "../.env.local" read files outside it) and
@@ -31,17 +27,16 @@ function safePublicImage(raw: string | null): string {
   return resolved.startsWith(publicDir) ? raw : DEFAULT_IMAGE
 }
 
-let fontsCache: { bold: Buffer; instrumentBold: Buffer; instrumentReg: Buffer } | null = null
+let fontsCache: { display: Buffer; body: Buffer } | null = null
 
 async function loadFonts() {
   if (fontsCache) return fontsCache
   const dir = join(process.cwd(), "scripts", "fonts")
-  const [bold, instrumentBold, instrumentReg] = await Promise.all([
-    readFile(join(dir, "BricolageGrotesque-Bold.ttf")),
-    readFile(join(dir, "InstrumentSans-Bold.ttf")),
-    readFile(join(dir, "InstrumentSans-Regular.ttf")),
+  const [display, body] = await Promise.all([
+    readFile(join(dir, "alexandria-latin-600-normal.woff")),
+    readFile(join(dir, "ibm-plex-sans-latin-400-normal.woff")),
   ])
-  fontsCache = { bold, instrumentBold, instrumentReg }
+  fontsCache = { display, body }
   return fontsCache
 }
 
@@ -91,14 +86,9 @@ async function loadLocalImageAsDataUri(publicPath: string) {
 }
 
 /**
- * Dynamic replacement for scripts/gen-og-images.py's static PNGs (Master
- * to-do list, Tier 6, @vercel/og). Same dark/lime brand layout: a left
- * text panel (kicker, title, subhead, footer) and a right panel with the
- * project/hero image, vignetted into the dark background at the seam.
- * Query params mirror the old script's per-image dict: kicker, title,
- * subhead, image (a /public-relative path), small ("1" for the one case
- * study that used the smaller title size), top ("1" for portrait
- * screenshots that should crop from the top instead of the center).
+ * Link-preview card: text on paper at the left, one picture at the right.
+ * Params: kicker, title, subhead, image (a /images path), small ("1" for the
+ * one long case-study title), top ("1" crops from the top), pos (left|right).
  */
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
@@ -113,10 +103,10 @@ export async function GET(req: Request) {
   // subject sits on the right of a 1.9:1 frame).
   const pos = searchParams.get("pos")
   // Long titles (article cards) step down so they stay within ~3 lines.
-  const titleSize = small || title.length > 60 ? 40 : title.length > 38 ? 46 : 54
+  const titleSize = small || title.length > 60 ? 42 : title.length > 38 ? 50 : 62
   const objectPosition = top ? "top" : pos === "right" ? "right" : pos === "left" ? "left" : "center"
 
-  const { bold, instrumentBold, instrumentReg } = await loadFonts()
+  const { display, body } = await loadFonts()
   // Local /public-relative images are read straight off disk and inlined
   // as a data URI instead of fetched over HTTP from this same deployment.
   // An internal self-fetch was tried first and silently broke in
@@ -130,113 +120,35 @@ export async function GET(req: Request) {
   // normal remote-image fetch.
   const imageUrl = await loadLocalImageAsDataUri(image)
 
+  const pad = 56
   return new ImageResponse(
     (
-      <div style={{ width: W, height: H, display: "flex", background: BG }}>
-        {/* Oct 2026 layout fix: the footer was absolutely positioned at a
-            fixed height, so 3-4 line titles (articles) ran straight into
-            it. Now a normal column -- content block, then the footer pushed
-            to the bottom by marginTop:auto -- with the title size stepping
-            down for long titles and the subhead capped at 3 lines. */}
-        <div
-          style={{
-            width: LEFT_W,
-            height: H,
-            display: "flex",
-            flexDirection: "column",
-            padding: "56px 64px 56px",
-          }}
-        >
-          <div style={{ width: 56, height: 6, background: ACCENT, display: "flex" }} />
-          <div
-            style={{
-              marginTop: 40,
-              fontSize: 24,
-              fontFamily: "InstrumentSans-Bold",
-              color: ACCENT,
-              textTransform: "uppercase",
-              letterSpacing: 1,
-              display: "flex",
-            }}
-          >
-            {kicker}
-          </div>
-          <div
-            style={{
-              marginTop: 20,
-              fontSize: titleSize,
-              fontFamily: "BricolageGrotesque-Bold",
-              color: "#ffffff",
-              lineHeight: 1.15,
-              display: "flex",
-              maxWidth: LEFT_W - 128,
-            }}
-          >
+      <div style={{ width: W, height: H, display: "flex", background: PAPER, color: INK, fontFamily: "Plex" }}>
+        <div style={{ width: LEFT_W, height: H, display: "flex", flexDirection: "column", padding: pad }}>
+          <div style={{ fontFamily: "Alexandria", fontSize: 26, letterSpacing: -0.5, display: "flex" }}>Dhia Arfa</div>
+          <div style={{ marginTop: "auto", fontFamily: "Alexandria", fontSize: titleSize, lineHeight: 1.1, letterSpacing: -1.4, display: "flex", maxWidth: LEFT_W - pad * 2 }}>
             {title}
           </div>
           {subhead ? (
-            <div
-              style={{
-                marginTop: 18,
-                fontSize: 25,
-                fontFamily: "InstrumentSans-Regular",
-                color: GRAY,
-                lineHeight: 1.45,
-                display: "flex",
-                maxWidth: LEFT_W - 128,
-                maxHeight: 25 * 1.45 * 3,
-                overflow: "hidden",
-              }}
-            >
+            <div style={{ marginTop: 22, fontSize: 26, color: STONE, lineHeight: 1.42, display: "flex", maxWidth: LEFT_W - pad * 2, maxHeight: 26 * 1.42 * 3, overflow: "hidden" }}>
               {subhead}
             </div>
           ) : null}
-          <div
-            style={{
-              marginTop: "auto",
-              width: LEFT_W - 128,
-              display: "flex",
-              flexDirection: "column",
-              borderTop: `1px solid ${RULE}`,
-              paddingTop: 20,
-            }}
-          >
-            <div style={{ fontSize: 25, fontFamily: "InstrumentSans-Bold", color: "#ffffff", display: "flex" }}>
-              Mohamed Dhia Arfa
-            </div>
-            <div style={{ fontSize: 22, fontFamily: "InstrumentSans-Regular", color: GRAY, marginTop: 4, display: "flex" }}>
-              dhia-portfolio.com
-            </div>
+          <div style={{ marginTop: 34, fontSize: 22, color: STONE, display: "flex", justifyContent: "space-between", width: LEFT_W - pad * 2 }}>
+            <span>{kicker}</span>
+            <span>dhia-portfolio.com</span>
           </div>
         </div>
-        <div style={{ width: W - LEFT_W, height: H, display: "flex", position: "relative" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={imageUrl}
-            alt=""
-            width={W - LEFT_W}
-            height={H}
-            style={{ display: "flex", objectFit: "cover", objectPosition }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              display: "flex",
-              background: `linear-gradient(to right, ${BG} 0px, rgba(10,10,10,0) 220px)`,
-            }}
-          />
-          <div style={{ position: "absolute", inset: 0, display: "flex", background: "rgba(10,10,10,0.12)" }} />
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={imageUrl} alt="" width={W - LEFT_W} height={H} style={{ display: "flex", objectFit: "cover", objectPosition }} />
       </div>
     ),
     {
       width: W,
       height: H,
       fonts: [
-        { name: "BricolageGrotesque-Bold", data: bold, style: "normal", weight: 700 },
-        { name: "InstrumentSans-Bold", data: instrumentBold, style: "normal", weight: 700 },
-        { name: "InstrumentSans-Regular", data: instrumentReg, style: "normal", weight: 400 },
+        { name: "Alexandria", data: display, style: "normal", weight: 600 },
+        { name: "Plex", data: body, style: "normal", weight: 400 },
       ],
     }
   )

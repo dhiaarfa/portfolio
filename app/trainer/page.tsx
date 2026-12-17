@@ -41,7 +41,7 @@ const jsonLd = {
       name: "Youth Development Training & Facilitation",
       provider: { "@type": "Person", "@id": PERSON_ID, name: "Mohamed Dhia Arfa" },
       areaServed: { "@type": "Country", name: "Tunisia" },
-      description: `Workshops and train-the-trainer programs for NGOs and youth organizations. ${formatStat("participantsTrained")} participants trained.`,
+      description: `Workshops and train-the-trainer programmes for NGOs and youth organisations. ${formatStat("participantsTrained")} participants trained.`,
       url: `${SITE_URL}/trainer`,
       hasOfferCatalog: offerCatalogJsonLd("Training formats", TRAINING_PRICES),
     },

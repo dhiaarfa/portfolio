@@ -26,64 +26,61 @@ type CardDef = { image: string; pos?: "left" | "right"; top?: boolean; en: CardC
  */
 const PAGE_CARDS: Record<string, CardDef> = {
   "/": {
-    image: "/images/photos/dhia-hero-green.jpg",
-    pos: "right",
+    image: "/images/trainer/moment-keynote.jpg",
     en: {
-      kicker: "Designer · Trainer · Web developer",
-      title: "Mohamed Dhia Arfa",
-      subhead: "Brand identity, trainings that change behaviour, and fast trilingual websites. Tunisia & abroad.",
+      kicker: "Tunisia",
+      title: "Arabic and French brand identities",
+      subhead: "And the website that carries them. Also workshops and training of trainers for NGOs and youth programmes.",
       alt: "Mohamed Dhia Arfa, graphic designer, certified trainer and web developer in Tunisia",
     },
     fr: {
-      kicker: "Designer · Formateur · Développeur web",
-      title: "Mohamed Dhia Arfa",
-      subhead: "Identité de marque, formations qui changent les comportements et sites rapides en 3 langues.",
+      kicker: "Tunisie",
+      title: "Identités de marque en arabe et en français",
+      subhead: "Et le site qui les porte. Aussi des ateliers et formations de formateurs pour ONG et programmes jeunesse.",
       alt: "Mohamed Dhia Arfa, designer graphique, formateur certifié et développeur web en Tunisie",
     },
   },
   "/designer": {
-    image: "/images/one-space-gold.png",
+    image: "/images/speranza-benna.jpg",
     en: {
-      kicker: "Brand & design · Zia Studio",
+      kicker: "Work",
       title: "Brand identity that stays consistent everywhere",
       subhead: "Logo, social templates, packaging and campaigns for cafés, travel and product brands.",
       alt: "Brand identity work by Mohamed Dhia Arfa and Zia Studio",
     },
     fr: {
-      kicker: "Marque & design · Zia Studio",
+      kicker: "Projets",
       title: "Une identité de marque cohérente partout",
       subhead: "Logo, templates réseaux sociaux, emballages et campagnes pour cafés, voyages et produits.",
       alt: "Identités de marque par Mohamed Dhia Arfa et Zia Studio",
     },
   },
   "/trainer": {
-    // Dhia in the Association Youth Clubs trainer polo ("Formateur"): reads
-    // instantly as "trainer", face clearly visible at card size.
-    image: "/images/photos/dhia-red-polo.jpg",
+    image: "/images/photos/dhia-facilitating-board.jpg",
     en: {
       kicker: "CNFCPP-certified trainer",
-      title: "Trainings that change behaviour",
-      subhead: `NGOs, schools and youth programmes. ${formatStat("participantsTrained")} participants in Tunisia and Morocco.`,
+      title: "Training for NGOs and youth programmes",
+      subhead: `Workshops, programmes and training of trainers. ${formatStat("participantsTrained")} participants in Tunisia and Morocco.`,
       alt: "Mohamed Dhia Arfa facilitating a youth training workshop",
     },
     fr: {
       kicker: "Formateur certifié CNFCPP",
-      title: "Des formations qui changent les comportements",
-      subhead: `ONG, écoles et programmes jeunesse. ${profileStats.participantsTrained.value}+ participants en Tunisie et au Maroc.`,
+      title: "Des formations pour les ONG et les programmes jeunesse",
+      subhead: `Ateliers, programmes et formations de formateurs. ${profileStats.participantsTrained.value}+ participants en Tunisie et au Maroc.`,
       alt: "Mohamed Dhia Arfa animant un atelier de formation jeunesse",
     },
   },
   "/developer": {
-    image: "/images/projects/digimytch/landing.png",
+    image: "/images/photos/dhia-laptop-classroom.jpg",
     top: true,
     en: {
-      kicker: "Web developer · Design-led",
+      kicker: "Websites",
       title: "Your business has outgrown its Facebook page",
       subhead: "Fast, mobile-first websites in Arabic, French and English.",
       alt: "Web development work by Mohamed Dhia Arfa",
     },
     fr: {
-      kicker: "Développeur web · Pensé design",
+      kicker: "Sites web",
       title: "Votre activité a dépassé sa page Facebook",
       subhead: "Des sites rapides, pensés mobile, en arabe, français et anglais.",
       alt: "Projets web de Mohamed Dhia Arfa",
@@ -107,7 +104,7 @@ const PAGE_CARDS: Record<string, CardDef> = {
   "/insights": {
     image: "/images/insights/social-media-visual-consistency.jpg",
     en: {
-      kicker: "Insights",
+      kicker: "Articles",
       title: "Practical notes on design, training & web",
       subhead: "Written from real projects in Tunisia. In English, French and Arabic.",
       alt: "Insights articles by Mohamed Dhia Arfa",

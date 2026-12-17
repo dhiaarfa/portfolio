@@ -38,6 +38,17 @@ const tests = [
     expect: (d) => d.ok && d.downloadUrl && d.kind === "pdf",
   },
   {
+    name: "freebie with newsletter consent → downloadUrl",
+    body: { type: "freebie", email: "consent@example.com", freebieId: "icebreakers-guide", newsletter: true, website: "" },
+    expectStatus: 200,
+    expect: (d) => d.ok && d.downloadUrl,
+  },
+  {
+    name: "newsletter flag of the wrong type → 400",
+    body: { type: "freebie", email: "consent2@example.com", freebieId: "icebreakers-guide", newsletter: "yes" },
+    expectStatus: 400,
+  },
+  {
     name: "XSS in name escaped in response (no crash)",
     body: { type: "freebie", name: '<script>alert(1)</script>', email: "x@y.com", freebieId: "trainer-checklist", website: "" },
     expectStatus: 200,

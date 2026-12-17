@@ -32,7 +32,7 @@ export function LanguageToggle({ full = false, className = "" }: { full?: boolea
           type="button"
           lang={code}
           aria-pressed={language === code}
-          aria-label={full ? undefined : label}
+          aria-label={full ? undefined : `${short}, ${label}`}
           onClick={() => select(code)}
           className={`inline-flex min-h-11 items-center justify-center text-sm ${full ? "" : "min-w-9"} ${code === "ar" ? "font-ar" : ""} ${
             language === code

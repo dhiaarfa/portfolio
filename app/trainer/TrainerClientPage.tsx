@@ -72,9 +72,7 @@ export default function TrainerClientPage() {
   const { t, language } = useLanguage()
   const c = COPY[language]
   const L = SUFFIX[language]
-  // The Doha hackathon was attended as a participant, so it is not shown among
-  // the programmes he ran.
-  const studies = publishedTrainingCaseStudies().filter((s) => s.id !== "iom-doha")
+  const studies = publishedTrainingCaseStudies()
 
   return (
     <div className="min-h-screen bg-background">

@@ -5,39 +5,39 @@ export type InsightContentLocale = "en" | "fr" | "ar"
 
 export const insightContent: Record<string, Record<InsightContentLocale, string>> = {
   "brand-colors-and-trust": {
-    en: `People decide whether they trust a brand in less time than it takes to read its name. Before anyone reads your tagline or judges your product, they've already reacted to your colors. After years of building brand identities for cafés, NGOs, and startups across Tunisia, I've stopped treating color as decoration and started treating it as the first promise a brand makes.
+    en: `People decide whether they trust a brand in less time than it takes to read its name. Before anyone reads your tagline or judges your product, they've already reacted to your colours. After years of building brand identities for cafés, NGOs, and startups across Tunisia, I've stopped treating colour as decoration and started treating it as the first promise a brand makes.
 
-Here's the honest version: **color psychology is not magic.** A blue logo won't *make* a bank trustworthy, and red won't *force* anyone to buy. What color does is set an expectation. Trust is built when the experience matches the expectation the color created. Get that match right and everything downstream feels coherent. Get it wrong and people feel a friction they usually can't name.
+Here's the honest version: **colour psychology is not magic.** A blue logo won't *make* a bank trustworthy, and red won't *force* anyone to buy. What colour does is set an expectation. Trust is built when the experience matches the expectation the colour created. Get that match right and everything downstream feels coherent. Get it wrong and people feel a friction they usually can't name.
 
-## Color sets the expectation; consistency keeps the promise
+## Colour sets the expectation; consistency keeps the promise
 
-Think of color as the brand's tone of voice before it speaks. Cool blues and greens tend to read as calm, stable, and competent, which is why so much of fintech and healthcare leans that way. Warm reds and oranges read as energetic and urgent, great for food and entertainment, risky for anything that needs to feel safe. Black and deep neutrals read as premium and serious. None of this is a law; it's a starting bias that your audience brings with them.
+Think of colour as the brand's tone of voice before it speaks. Cool blues and greens tend to read as calm, stable, and competent, which is why so much of fintech and healthcare leans that way. Warm reds and oranges read as energetic and urgent, great for food and entertainment, risky for anything that needs to feel safe. Black and deep neutrals read as premium and serious. None of this is a law; it's a starting bias that your audience brings with them.
 
-The trust part comes from **consistency**, not from the single "right" color. A brand that uses one disciplined palette everywhere (site, packaging, social, signage) feels reliable because the repetition itself signals control. A brand that uses a slightly different green in every place feels careless, and carelessness is the opposite of trust. When I audit a struggling brand, the problem is rarely the color choice. It's that there are eleven slightly different versions of it.
+The trust part comes from **consistency**, not from the single "right" colour. A brand that uses one disciplined palette everywhere (site, packaging, social, signage) feels reliable because the repetition itself signals control. A brand that uses a slightly different green in every place feels careless, and carelessness is the opposite of trust. When I audit a struggling brand, the problem is rarely the colour choice. It's that there are eleven slightly different versions of it.
 
 ## The 5 mistakes I see most often
 
-**1. Choosing by personal taste, not by audience.** The founder loves purple, so the brand is purple, regardless of who's buying. Your favorite color is irrelevant; your customer's expectations are everything.
+**1. Choosing by personal taste, not by audience.** The founder loves purple, so the brand is purple, regardless of who's buying. Your favourite colour is irrelevant; your customer's expectations are everything.
 
-**2. No system, just colors.** A brand needs roles, not a rainbow: one primary, one or two supporting neutrals, and a single accent for calls-to-action. When everything is a "brand color," nothing guides the eye and the important button gets lost.
+**2. No system, just colours.** A brand needs roles, not a rainbow: one primary, one or two supporting neutrals, and a single accent for calls-to-action. When everything is a "brand colour," nothing guides the eye and the important button gets lost.
 
 **3. Ignoring contrast and accessibility.** Beautiful palettes that fail contrast are unreadable for a large slice of your audience and quietly erode trust (and your SEO/UX scores). I check every text/background pair against WCAG using a tool like [Adobe Color's contrast checker](https://color.adobe.com/) before anything ships.
 
-**4. Copying the category.** If every competitor is teal, being teal makes you invisible. Distinctiveness is part of trust. People trust brands they can recognize and remember.
+**4. Copying the category.** If every competitor is teal, being teal makes you invisible. Distinctiveness is part of trust. People trust brands they can recognise and remember.
 
-**5. Ignoring cultural meaning.** I work across Arabic, French, and English audiences, and color does not mean the same thing to everyone. Green carries different weight in a Tunisian context than in a Silicon Valley deck. If your brand crosses cultures, your palette has to be chosen with that in mind, not assumed.
+**5. Ignoring cultural meaning.** I work across Arabic, French, and English audiences, and colour does not mean the same thing to everyone. Green carries different weight in a Tunisian context than in a Silicon Valley deck. If your brand crosses cultures, your palette has to be chosen with that in mind, not assumed.
 
 ## A simple framework you can use today
 
-1. **Start from positioning, not Pinterest.** Write one sentence: "We want people to feel ___ and trust us with ___." Choose color to serve that feeling.
+1. **Start from positioning, not Pinterest.** Write one sentence: "We want people to feel ___ and trust us with ___." Choose colour to serve that feeling.
 2. **Pick one primary + neutrals + one accent.** That's it. Generate and lock real values in a tool like [Coolors](https://coolors.co/) so everyone uses the exact same hex.
 3. **Assign roles.** Primary = identity. Neutrals = 90% of surfaces and text. Accent = only the actions you want clicked.
 4. **Test contrast** on every text pairing before you fall in love with it.
 5. **Document it** so the fifth designer who touches the brand uses the same greens you did. Consistency is the whole game.
 
-Color won't save a bad product or a confusing message. But the right palette, applied with discipline, makes a good brand *feel* as good as it is. That feeling is where trust starts.
+Colour won't save a bad product or a confusing message. But the right palette, applied with discipline, makes a good brand *feel* as good as it is. That feeling is where trust starts.
 
-> **Want the shortcut?** I put the exact palettes and the emotion-to-color mapping I use with clients into a free [Color Psychology Guide](/freebies?category=design): 12 ready-made palettes with hex codes. Grab it, or [book a free call](https://cal.com/dhiaarfa/30min) if you want help choosing yours.`,
+> **Want the shortcut?** I put the exact palettes and the emotion-to-colour mapping I use with clients into a free [Colour Psychology Guide](/freebies?category=design): 12 ready-made palettes with hex codes. Grab it, or [book a free call](https://cal.com/dhiaarfa/30min) if you want help choosing yours.`,
     fr: `Les gens décident s'ils font confiance à une marque en moins de temps qu'il n'en faut pour lire son nom. Avant même de lire votre accroche ou de juger votre produit, ils ont déjà réagi à vos couleurs. Après des années à construire des identités de marque pour des cafés, des ONG et des startups à travers la Tunisie, j'ai arrêté de traiter la couleur comme une décoration pour la traiter comme la première promesse que fait une marque.
 
 Voici la version honnête : **la psychologie des couleurs n'est pas magique.** Un logo bleu ne *rendra* pas une banque digne de confiance, et le rouge ne *forcera* personne à acheter. Ce que fait la couleur, c'est créer une attente. La confiance se construit quand l'expérience correspond à l'attente créée par la couleur. Réussissez cet accord et tout le reste semble cohérent. Ratez-le et les gens ressentent une friction qu'ils ne savent généralement pas nommer.
@@ -133,7 +133,7 @@ The most common failure is running the plan you wrote last week instead of facil
 
 ## The close that makes it stick
 
-End on application, not summary. My favorite closing question is some version of "What's one thing you'll do differently tomorrow because of today?" It pulls the session out of the room and into their lives, and it sends them out with energy instead of relief that it's over.
+End on application, not summary. My favourite closing question is some version of "What's one thing you'll do differently tomorrow because of today?" It pulls the session out of the room and into their lives, and it sends them out with energy instead of relief that it's over.
 
 None of this requires a bigger budget or a perfect slide deck. It requires designing for energy, using activities as structure, talking less, making the room safe, and being willing to abandon your own plan. Do that and a youth group will give you three hours of genuine attention, which, if you've ever tried, you'll know is the real measure of a facilitator.
 
@@ -211,7 +211,7 @@ No-code tools are genuinely good, and for many people they're the right answer. 
 
 **Control.** My site has to flex around an unusual setup: three audiences (design, training, development) that each need their own page, their own proof, and their own call-to-action, plus a freebies funnel and a contact pipeline. Bending a template to do all that is often harder than building exactly what you want.
 
-**Performance.** A portfolio is my technical résumé. If I'm telling clients I care about fast, accessible interfaces, the site has to demonstrate it with real [Core Web Vitals](https://web.dev/articles/vitals), not a heavy template loaded with scripts I don't control. Next.js gives me static generation, image optimization, and fine control over what ships to the browser.
+**Performance.** A portfolio is my technical résumé. If I'm telling clients I care about fast, accessible interfaces, the site has to demonstrate it with real [Core Web Vitals](https://web.dev/articles/vitals), not a heavy template loaded with scripts I don't control. Next.js gives me static generation, image optimisation, and fine control over what ships to the browser.
 
 **Owning the backend bits.** This was the deciding factor. My freebies and contact forms run through Next.js API routes wired to an email service. The lead-capture flow (someone enters their email, gets the resource, and I get notified) is something I own end to end, not a third-party form with limits. Being able to *ship the API route alongside the UI* is the thing no-code couldn't give me cleanly.
 
@@ -319,13 +319,13 @@ Ce à quoi je reviens toujours : l'outil que vous choisissez doit correspondre �
   "social-media-visual-consistency": {
     en: `Most brands don't have a social media problem. They have a **consistency** problem. The feed looks fine post by post, but scroll through twenty of them and the brand disappears. Different fonts, random filters, cropped logos, captions that sound like three different people wrote them. Audiences notice, even if they can't name what's off.
 
-After designing social content for cafés, NGOs, and startups across Tunisia, I've learned that visual consistency on social is less about being trendy and more about being **recognizable in half a second**.
+After designing social content for cafés, NGOs, and startups across Tunisia, I've learned that visual consistency on social is less about being trendy and more about being **recognisable in half a second**.
 
 ## Why consistency beats creativity (most days)
 
 A single viral post feels great. A feed that looks like one brand, every day, builds trust. When someone sees your post in a crowded timeline, they should know it's you before they read the handle. That recognition is what makes people follow, save, and eventually buy.
 
-Consistency doesn't mean boring. It means you repeat the same **visual rules** while changing the **content**. Same type hierarchy, same color roles, same spacing rhythm, same photo treatment. The topic changes; the system stays.
+Consistency doesn't mean boring. It means you repeat the same **visual rules** while changing the **content**. Same type hierarchy, same colour roles, same spacing rhythm, same photo treatment. The topic changes; the system stays.
 
 ## The 4-part system I use with clients
 
@@ -333,7 +333,7 @@ Consistency doesn't mean boring. It means you repeat the same **visual rules** w
 
 **2. Lock your type roles.** Define exactly one font for headlines, one for body, one accent weight. Write it down with sizes in pixels. "Bold sans for titles, regular sans for body" is not enough. Specify 28px/16px or whatever fits your platform.
 
-**3. Assign color jobs.** Primary brand color for backgrounds or accents only. Neutrals for 80% of posts. One high-contrast color reserved for CTAs. When everything is a brand color, nothing stands out.
+**3. Assign colour jobs.** Primary brand colour for backgrounds or accents only. Neutrals for 80% of posts. One high-contrast colour reserved for CTAs. When everything is a brand colour, nothing stands out.
 
 **4. Photo rules.** Same aspect ratio per post type. Same filter or none at all. Same margin around logos. If you use overlays, same opacity every time. Random photo crops are the fastest way to break a feed.
 
@@ -438,18 +438,18 @@ If you can't answer all four, you're not ready to build slides yet.
 
 **Step 2: Sample the audience (3–5 people).** Not the manager's version of the audience. Talk to people who will actually sit in the room. Ask what they've tried, what's confusing, what they'd use tomorrow if they learned it.
 
-**Step 3: Map current vs desired behavior.** Write two columns. Be specific. "Better communication" is not a behavior. "Give feedback in one-on-ones without triggering defensiveness" is.
+**Step 3: Map current vs desired behaviour.** Write two columns. Be specific. "Better communication" is not a behaviour. "Give feedback in one-on-ones without triggering defensiveness" is.
 
-**Step 4: Prioritize one outcome.** Every training can support multiple goals, but one must be primary. Design the whole session around that outcome. Everything else is secondary.
+**Step 4: Prioritise one outcome.** Every training can support multiple goals, but one must be primary. Design the whole session around that outcome. Everything else is secondary.
 
-**Step 5: Design backwards.** Start from the application activity at the end. What must participants practice in the room so they're ready to do the behavior on Monday?
+**Step 5: Design backwards.** Start from the application activity at the end. What must participants practice in the room so they're ready to do the behaviour on Monday?
 
 ## Red flags that mean you skipped TNA
 
 - The agenda was copied from last year's session.
 - Learning objectives use words like "understand" and "awareness" but never "demonstrate" or "apply."
 - No one from the target group was consulted.
-- The client asked for three hours but the real gap needs a behavior change campaign, not a workshop.
+- The client asked for three hours but the real gap needs a behaviour change campaign, not a workshop.
 
 ## Why this matters for youth work specifically
 
@@ -682,7 +682,7 @@ After building identity systems for cafés, NGOs, and startups in Tunisia, I've 
 
 **1. Logo rules on one page.** Clear space, minimum size, wrong vs right examples. Show the broken versions, not just the rules in text. People learn faster from "don't do this" than from abstract measurements.
 
-**2. Color roles, not just hex codes.** Primary, secondary, neutral, accent. Assign each a job: "accent is only for buttons and links." Without roles, every color becomes decoration.
+**2. Colour roles, not just hex codes.** Primary, secondary, neutral, accent. Assign each a job: "accent is only for buttons and links." Without roles, every colour becomes decoration.
 
 **3. Type hierarchy with real examples.** Show H1, H2, body, caption at actual sizes used on web and print. Include Arabic and French if the brand is multilingual. Don't assume everyone knows which weight to use.
 
@@ -766,7 +766,7 @@ Here's the distinction I use in every session design.
 
 **Purpose:** Help strangers become comfortable with each other. Lower social risk. Learn names and something human about each person.
 
-**When:** Start of a multi-day program, first session with a new group, or when participants don't know each other.
+**When:** Start of a multi-day programme, first session with a new group, or when participants don't know each other.
 
 **Characteristics:**
 - Low physical demand
@@ -896,7 +896,7 @@ Faire un **brise-glace** au milieu quand le groupe est plat. Un jeu de noms ne r
   },
 
   "client-chatbot-with-openrouter": {
-    en: `Clients increasingly ask for "a little AI chatbot on the site." The requirements sound simple: answer FAQs, capture leads, maybe help visitors find the right service. The trap is putting your API key in the browser or paying for a SaaS widget you can't customize.
+    en: `Clients increasingly ask for "a little AI chatbot on the site." The requirements sound simple: answer FAQs, capture leads, maybe help visitors find the right service. The trap is putting your API key in the browser or paying for a SaaS widget you can't customise.
 
 Here's how I ship client chatbots using **Next.js API routes + OpenRouter**, the same stack running on this portfolio.
 
@@ -1056,7 +1056,7 @@ Arabic script is connected, has no capital letters, and carries meaning in the *
 
 ## What I actually do
 
-**1. Design the identity twice, not once.** Same concept, same color system, same emotional target, but the Arabic wordmark gets its own typeface, its own weight, and its own spacing pass, tested on its own, not derived from the French version.
+**1. Design the identity twice, not once.** Same concept, same colour system, same emotional target, but the Arabic wordmark gets its own typeface, its own weight, and its own spacing pass, tested on its own, not derived from the French version.
 
 **2. Pick typefaces that were built as pairs.** Fonts like Cairo, Almarai, or IBM Plex Sans Arabic were designed alongside a Latin counterpart specifically to sit next to each other without one looking like an afterthought. Starting there saves weeks.
 
@@ -1132,13 +1132,13 @@ A common mistake I see from Tunisian producers is designing packaging like a pri
 
 ## What actually earns the pickup
 
-**1. Category cues first, differentiation second.** A shopper needs to instantly recognize "this is olive oil" before they notice it's Tunisian olive oil. Fighting the category's visual grammar too hard makes a product look unfamiliar rather than premium.
+**1. Category cues first, differentiation second.** A shopper needs to instantly recognise "this is olive oil" before they notice it's Tunisian olive oil. Fighting the category's visual grammar too hard makes a product look unfamiliar rather than premium.
 
 **2. One clear point of difference, said once.** Single-estate, organic, a specific varietal, a founder's story, pick the one true differentiator and make it the loudest thing on the label. Trying to say everything (heritage *and* organic *and* award-winning *and* family-run) usually says nothing.
 
 **3. Typography that reads at arm's length, in two languages.** EU labeling regulation and multilingual markets (French, English, sometimes Arabic) mean your hierarchy has to survive three languages of text without turning into a wall of small type. Design the info hierarchy before you write the copy, not after.
 
-**4. Material and finish signal price point honestly.** A soft-touch matte finish and restrained color palette read as premium; glossy, saturated, pattern-heavy design reads as mass-market regardless of what's inside the bottle. Match the finish to the price point you're actually asking for.
+**4. Material and finish signal price point honestly.** A soft-touch matte finish and restrained colour palette read as premium; glossy, saturated, pattern-heavy design reads as mass-market regardless of what's inside the bottle. Match the finish to the price point you're actually asking for.
 
 **5. Compliance is part of the design brief, not an afterthought.** EU import labeling requirements (allergens, origin, nutritional info) have to be planned into the layout from the first sketch. I've seen beautiful labels get reprinted at real cost because compliance text was squeezed in at the end.
 
@@ -1196,13 +1196,13 @@ Les producteurs tunisiens ont une histoire authentique : terroir méditerranéen
   },
 
   "corporate-training-tunisian-smes": {
-    en: `Most corporate training frameworks are written for organizations with a training budget line, a dedicated L&D function, and a full day to dedicate to a workshop. Walk into a 15-person Tunisian SME and none of those three things exist. The owner is also the trainer's point of contact, HR, and sometimes the delivery driver. If your training design assumes otherwise, it dies on contact with reality.
+    en: `Most corporate training frameworks are written for organisations with a training budget line, a dedicated L&D function, and a full day to dedicate to a workshop. Walk into a 15-person Tunisian SME and none of those three things exist. The owner is also the trainer's point of contact, HR, and sometimes the delivery driver. If your training design assumes otherwise, it dies on contact with reality.
 
 ## Design for the constraints that actually exist
 
-**Time is the scarcest resource, not budget.** I've had SME clients who could pay for a full-day program but genuinely could not spare staff for more than two hours without production stopping. The honest fix isn't cutting content randomly; it's redesigning around a tighter, higher-density session and following up with short reinforcement touchpoints instead of one long day.
+**Time is the scarcest resource, not budget.** I've had SME clients who could pay for a full-day programme but genuinely could not spare staff for more than two hours without production stopping. The honest fix isn't cutting content randomly; it's redesigning around a tighter, higher-density session and following up with short reinforcement touchpoints instead of one long day.
 
-**There's no HR buffer between you and the room.** In a larger organization, HR filters expectations, handles logistics, and absorbs friction. In an SME, you're often dealing directly with the owner, who has skin in every outcome and very little patience for theory that doesn't map to next week's operations. Case studies and exercises need to use their actual products, their actual customers, their actual numbers, not generic examples.
+**There's no HR buffer between you and the room.** In a larger organisation, HR filters expectations, handles logistics, and absorbs friction. In an SME, you're often dealing directly with the owner, who has skin in every outcome and very little patience for theory that doesn't map to next week's operations. Case studies and exercises need to use their actual products, their actual customers, their actual numbers, not generic examples.
 
 ## What I actually change
 
@@ -1268,17 +1268,17 @@ Les PME sont en réalité une audience gratifiante une fois qu'on arrête d'impo
   },
 
   "green-digital-skills-youth-tunisia": {
-    en: `A lot of youth training in Tunisia still treats "digital skills" and "green skills" as two separate tracks, taught by two separate programs, to two separate cohorts. In practice, the jobs actually opening up (in energy efficiency, sustainable agriculture, circular-economy startups, remote and freelance digital work) increasingly need both at once. Facilitating programs that sit at that intersection changed how I design sessions.
+    en: `A lot of youth training in Tunisia still treats "digital skills" and "green skills" as two separate tracks, taught by two separate programmes, to two separate cohorts. In practice, the jobs actually opening up (in energy efficiency, sustainable agriculture, circular-economy startups, remote and freelance digital work) increasingly need both at once. Facilitating programmes that sit at that intersection changed how I design sessions.
 
 ## The gap isn't motivation, it's translation
 
-Young participants in these programs are rarely short on ambition. What's usually missing is a clear, credible bridge between "I learned this in a workshop" and "I can point to this as proof to an employer or a client." A certificate alone doesn't close that gap; a portfolio of applied work does.
+Young participants in these programmes are rarely short on ambition. What's usually missing is a clear, credible bridge between "I learned this in a workshop" and "I can point to this as proof to an employer or a client." A certificate alone doesn't close that gap; a portfolio of applied work does.
 
 ## What actually moves the needle
 
 **1. Every session ends with an artifact, not just notes.** A basic website, a one-page energy-audit report, a social content calendar for a real local business, something a participant can screenshot and put in front of an employer, not a worksheet that goes in a folder.
 
-**2. Bring in real local employers as evaluators, not just trainers.** When a participant's final project gets feedback from an actual small business owner or an NGO program lead instead of only the facilitator, the stakes and the credibility both go up.
+**2. Bring in real local employers as evaluators, not just trainers.** When a participant's final project gets feedback from an actual small business owner or an NGO programme lead instead of only the facilitator, the stakes and the credibility both go up.
 
 **3. Teach the freelance and remote-work path explicitly.** For a meaningful share of Tunisian youth, the fastest route to income isn't a local job opening; it's freelance or remote digital work for international clients. Skipping platforms, invoicing, and cross-border payment basics leaves a real skill gap unaddressed.
 
@@ -1288,9 +1288,9 @@ Young participants in these programs are rarely short on ambition. What's usuall
 
 ## Why this matters beyond the workshop
 
-Programs at this intersection (I've had the chance to facilitate several, including cohorts explicitly framed around green and digital skills) are one of the more promising levers for youth employability here: they don't require participants to relocate, they build toward real freelance or green-economy income, and they give young people something concrete to show, not just something to say they attended.
+Programmes at this intersection (I've had the chance to facilitate several, including cohorts explicitly framed around green and digital skills) are one of the more promising levers for youth employability here: they don't require participants to relocate, they build toward real freelance or green-economy income, and they give young people something concrete to show, not just something to say they attended.
 
-> **Designing a youth program?** I facilitate green and digital skills training built around real, portfolio-ready outcomes. [See training work](/trainer) or [book a free call](https://cal.com/dhiaarfa/30min).`,
+> **Designing a youth programme?** I facilitate green and digital skills training built around real, portfolio-ready outcomes. [See training work](/trainer) or [book a free call](https://cal.com/dhiaarfa/30min).`,
     fr: `Beaucoup de formations jeunesse en Tunisie traitent encore les "compétences numériques" et les "compétences vertes" comme deux filières séparées, enseignées par deux programmes séparés, à deux cohortes séparées. En pratique, les emplois qui s'ouvrent réellement (efficacité énergétique, agriculture durable, startups d'économie circulaire, travail numérique à distance et freelance) ont de plus en plus besoin des deux à la fois. Animer des programmes à cette intersection a changé ma façon de concevoir des sessions.
 
 ## L'écart n'est pas la motivation, c'est la traduction
@@ -1418,7 +1418,7 @@ Rien de tout cela n'est unique à la Tunisie, mais la combinaison spécifique (c
 
 Most performance advice online is written and tested on strong, cheap, unlimited connections. It's easy to ship a site that scores fine in a lab test on office wifi and still feels sluggish for a real visitor on a Tunisian mobile network with real latency and a real data budget they're conscious of.
 
-## What I actually prioritize
+## What I actually prioritise
 
 **1. Image weight over image count.** Every unoptimized hero image is data a visitor pays for, literally, on a capped plan. I compress aggressively, serve modern formats (WebP/AVIF), and size images for the actual device rather than shipping one oversized asset to everyone.
 

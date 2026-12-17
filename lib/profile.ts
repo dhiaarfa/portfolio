@@ -131,7 +131,7 @@ export const education: EducationEntry[] = [
   {
     id: "iset-sousse",
     year: "2023 – 2026",
-    degree: "Bachelor of Science in Web Development & Multimedia, with Honors",
+    degree: "Bachelor of Science in Web Development & Multimedia, with Honours",
     degreeFr: "Licence en Développement Web et Multimédia, avec Mention",
     degreeAr: "إجازة في تطوير الويب والوسائط المتعددة، بامتياز",
     school: "Higher Institute of Technological Studies (ISET)",
@@ -270,7 +270,7 @@ export const aboutExperience: ExperienceEntry[] = [
     roleAr: "مطوّر ويب (تدريب ختم الدروس)",
     company: "Digimytch",
     description:
-      "Solo-built Digimytch Talent Hub, an AI-powered job platform, across 5 Scrum sprints, AI CV editor, job-matching engine, training catalog, and a voice AI interview simulator.",
+      "Solo-built Digimytch Talent Hub, an AI-powered job platform, across 5 Scrum sprints, AI CV editor, job-matching engine, training catalogue, and a voice AI interview simulator.",
     tags: ["Next.js 15", "Supabase", "AI/LLM", "109 tests"],
   },
   {
@@ -281,7 +281,7 @@ export const aboutExperience: ExperienceEntry[] = [
     roleAr: "مطوّر ويب ومدير تسويق",
     company: "CRIT Tunisie",
     description:
-      "Developed responsive web interfaces using React/Next.js, optimized UI/UX, and improved digital strategy.",
+      "Developed responsive web interfaces using React/Next.js, optimised UI/UX, and improved digital strategy.",
     tags: ["React", "Next.js", "UI/UX", "Strategy"],
   },
   {
@@ -344,7 +344,7 @@ export const developerExperience: ExperienceEntry[] = [
     role: "Web Developer, End of Studies Internship",
     company: "Digimytch",
     description:
-      "Solo-built Digimytch Talent Hub, an AI-powered job platform: AI CV editor, job-matching engine, training catalog, Kanban tracker, and a voice AI interview simulator. Integrated 4 LLMs via OpenRouter with real-time streaming. Built on Next.js 15, React 19, TypeScript, Supabase, and Vercel AI SDK v4. 109 automated tests across 24 files.",
+      "Solo-built Digimytch Talent Hub, an AI-powered job platform: AI CV editor, job-matching engine, training catalogue, Kanban tracker, and a voice AI interview simulator. Integrated 4 LLMs via OpenRouter with real-time streaming. Built on Next.js 15, React 19, TypeScript, Supabase, and Vercel AI SDK v4. 109 automated tests across 24 files.",
     tags: ["Next.js 15", "React 19", "Supabase", "Vercel AI SDK", "109 tests"],
     isCurrent: false,
   },
@@ -353,7 +353,7 @@ export const developerExperience: ExperienceEntry[] = [
     period: "Sep 2025 – Dec 2025",
     role: "Web Developer",
     company: "CRIT Tunisie",
-    description: "Developing responsive web interfaces, optimizing user experience, shipping features to production",
+    description: "Developing responsive web interfaces, optimising user experience, shipping features to production",
     tags: ["React / Next.js"],
     isCurrent: false,
   },

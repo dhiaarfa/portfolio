@@ -66,7 +66,7 @@ export default function WorkCaseStudyClient({ slug, project, content, nextProjec
               <div className="grid grid-cols-2 gap-3 sm:gap-6">
                 {[cover, cover.pair].map((img) => (
                   <div key={img.src} className="shot aspect-[4/5]">
-                    <Image src={img.src} alt={img.alt[language]} fill priority quality={85} sizes="(min-width: 1440px) 650px, 50vw" className="object-cover" />
+                    <Image src={img.src} alt={img.alt[language]} fill priority quality={85} sizes="(min-width: 1440px) 650px, 50vw" className="object-cover object-top" />
                   </div>
                 ))}
               </div>

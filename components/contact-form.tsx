@@ -262,7 +262,7 @@ export function ContactSection({ heading, text, service }: { heading: string; te
   return (
     <section id="contact-form" className="rule section">
       <div id="contact" className="wrap grid12">
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 lg:pe-12">
           <h2>{heading}</h2>
           <p className="mt-4 max-w-[40ch] text-muted-foreground">{text}</p>
           <p className="mt-10 hidden max-w-[34ch] lg:block">

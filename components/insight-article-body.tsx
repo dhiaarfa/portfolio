@@ -1,13 +1,13 @@
 "use client"
 
-import { Link } from "next-view-transitions"
+import { LLink } from "@/components/l-link"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { headingId, nodeText } from "@/lib/heading-id"
 
 export default function InsightArticleBody({ content }: { content: string }) {
   return (
-    <div className="article-prose max-w-[68ch]">
+    <div className="max-w-[66ch] text-[1.125rem] leading-[1.7] rtl:leading-[2]">
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       components={{
@@ -19,30 +19,30 @@ export default function InsightArticleBody({ content }: { content: string }) {
         // ids (Oct 2026): anchor targets for the table of contents and for
         // sharing/deep links (#heading); scroll-mt clears the fixed navbar.
         h2: ({ children }) => (
-          <h2 id={headingId(nodeText(children))} className="scroll-mt-24 text-xl lg:text-2xl font-bold text-foreground mt-10 mb-4 leading-snug">{children}</h2>
+          <h2 id={headingId(nodeText(children))} className="mb-4 mt-14 !text-[clamp(1.5rem,2.2vw,1.875rem)]">{children}</h2>
         ),
         h3: ({ children }) => (
-          <h3 id={headingId(nodeText(children))} className="scroll-mt-24 text-lg lg:text-xl font-semibold text-foreground mt-8 mb-3 leading-snug">{children}</h3>
+          <h3 id={headingId(nodeText(children))} className="mb-3 mt-10">{children}</h3>
         ),
         // Bulleted lists had no styling at all: Tailwind's reset strips
         // list markers, so the 120+ "- " items across the articles rendered
         // as unmarked, unindented lines.
         ul: ({ children }) => (
-          <ul className="list-disc ps-6 space-y-2 mb-6 text-muted-foreground text-base lg:text-lg leading-relaxed marker:text-accent">
+          <ul className="mb-6 list-disc space-y-2 ps-6 marker:text-muted-foreground">
             {children}
           </ul>
         ),
         p: ({ children }) => (
-          <p className="text-muted-foreground text-base lg:text-lg leading-relaxed mb-5">{children}</p>
+          <p className="mb-5">{children}</p>
         ),
         ol: ({ children }) => (
-          <ol className="list-decimal ps-6 space-y-2 mb-6 text-muted-foreground text-base lg:text-lg leading-relaxed marker:text-accent marker:font-semibold">
+          <ol className="mb-6 list-decimal space-y-2 ps-6 marker:text-muted-foreground">
             {children}
           </ol>
         ),
-        li: ({ children }) => <li className="mb-2">{children}</li>,
+        li: ({ children }) => <li>{children}</li>,
         blockquote: ({ children }) => (
-          <blockquote className="border-l-4 border-accent pl-5 py-2 my-8 bg-accent-subtle rounded-r-xl text-foreground text-base lg:text-lg leading-relaxed">
+          <blockquote className="my-10 border-y border-border py-6 font-medium [&>p]:mb-0">
             {children}
           </blockquote>
         ),
@@ -51,13 +51,13 @@ export default function InsightArticleBody({ content }: { content: string }) {
           const url = href ?? "#"
           if (url.startsWith("/")) {
             return (
-              <Link href={url} className="text-accent font-medium hover:underline">
+              <LLink href={url} className="link">
                 {children}
-              </Link>
+              </LLink>
             )
           }
           return (
-            <a href={url} target="_blank" rel="noopener noreferrer" className="text-accent font-medium hover:underline">
+            <a href={url} target="_blank" rel="noopener noreferrer" className="link">
               {children}
             </a>
           )

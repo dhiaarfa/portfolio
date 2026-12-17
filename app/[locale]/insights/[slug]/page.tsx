@@ -38,7 +38,7 @@ export default async function LocaleInsightArticlePage({ params }: Props) {
     <div className="min-h-screen bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(insightJsonLd(article, locale)) }} />
       <Navbar />
-      <main id="main-content" className="pt-[5.5rem] pb-14 px-6">
+      <main id="main-content">
         <InsightArticleClient article={article} content={content} related={related} />
       </main>
       <Footer />

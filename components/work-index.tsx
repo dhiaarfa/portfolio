@@ -8,7 +8,8 @@ import { categoryKey, localizedWork, type WorkProject } from "@/lib/work"
 import { NATURE_LABEL, natureOf, workCovers } from "@/lib/work-covers"
 
 /**
- * Projects as rows: client, discipline, kind of work, year or duration. On
+ * Projects as rows: client, discipline, kind of work. The year
+ * comes back as a column once every project has one on record. On
  * desktop the cover of the row under the pointer (or keyboard focus) shows in
  * the panel beside the list; on phones each row carries its own cover.
  */
@@ -26,7 +27,7 @@ export default function WorkIndex({ projects }: { projects: WorkProject[] }) {
             <li key={project.slug} onPointerEnter={() => setActive(i)} onFocus={() => setActive(i)}>
               <LLink
                 href={`/work/${project.slug}`}
-                className="group grid grid-cols-[88px_minmax(0,1fr)] items-center gap-x-5 py-4 sm:grid-cols-[120px_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_11rem_10rem_7rem] lg:py-5"
+                className="group grid grid-cols-[88px_minmax(0,1fr)] items-center gap-x-5 py-4 sm:grid-cols-[120px_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_12rem_11rem] lg:py-5"
               >
                 <span className="shot block aspect-square sm:aspect-[4/3] lg:hidden">
                   <Image src={cover.src} alt="" fill sizes="120px" className={cover.contain ? "bg-white object-contain p-2" : "object-cover"} style={{ objectPosition: cover.focus }} />
@@ -36,8 +37,7 @@ export default function WorkIndex({ projects }: { projects: WorkProject[] }) {
                     {lw.title}
                   </span>
                   <span className="meta block">{t(categoryKey(project.category))}</span>
-                  <span className="meta hidden lg:block">{NATURE_LABEL[natureOf(project)][language]}</span>
-                  <span className="meta tnum hidden lg:block lg:text-end">{cover.year ?? lw.timeline}</span>
+                  <span className="meta hidden lg:block lg:text-end">{NATURE_LABEL[natureOf(project)][language]}</span>
                 </span>
               </LLink>
             </li>

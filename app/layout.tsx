@@ -8,7 +8,6 @@ import { LanguageProvider } from "@/components/language-provider"
 import { Alexandria, IBM_Plex_Sans } from "next/font/google"
 import { formatStat } from "@/lib/profile"
 import { DEFAULT_OG_IMAGE } from "@/lib/page-metadata"
-import MotionProvider from "@/components/motion-provider"
 import GlobalComponents from "@/components/global-components"
 import { Toaster } from "@/components/ui/sonner"
 import { Analytics } from "@vercel/analytics/next"
@@ -206,12 +205,6 @@ export default function RootLayout({
             }),
           }}
         />
-        {/* Without JavaScript the scroll-in animations never run, so sections
-            server-rendered at opacity 0 (framer-motion's initial state) would
-            stay invisible. Show them as-is instead. */}
-        <noscript>
-          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
       </head>
       <body className="min-w-0 overflow-x-clip antialiased">
         <ThemeProvider
@@ -228,12 +221,10 @@ export default function RootLayout({
         >
           <Toaster richColors position="bottom-center" />
           <LanguageProvider>
-            <MotionProvider>
-              {children}
-              <GlobalComponents />
-              <Analytics />
-              <SpeedInsights />
-            </MotionProvider>
+            {children}
+            <GlobalComponents />
+            <Analytics />
+            <SpeedInsights />
           </LanguageProvider>
         </ThemeProvider>
       </body>

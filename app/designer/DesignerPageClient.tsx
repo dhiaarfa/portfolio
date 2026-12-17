@@ -99,7 +99,8 @@ export default function DesignerPageClient() {
           </div>
         </header>
 
-        <section id="case-studies" aria-label={t("designerCaseStudiesHeading")} className="wrap">
+        <section id="case-studies" aria-labelledby="cases-heading" className="wrap">
+          <h2 id="cases-heading" className="sr-only">{t("designerCaseStudiesHeading")}</h2>
           <div className="grid12 !gap-y-14 lg:!gap-y-20">
             {DESIGN.map((d, i) => <Case key={d.slug} {...d} priority={i < 2} />)}
           </div>

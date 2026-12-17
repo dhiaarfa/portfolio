@@ -15,7 +15,7 @@ export const faqs: Faq[] = [
   {
     question: "What services do you offer?",
     answer:
-      "Graphic design (brand identity, visual systems, UI/UX), Training & coaching (workshops, leadership, youth programs), and Web development (sites, apps). I also facilitate events and consult on creative strategy.",
+      "Graphic design (brand identity, visual systems, UI/UX), Training & coaching (workshops, leadership, youth programmes), and Web development (sites, apps). I also facilitate events and consult on creative strategy.",
   },
   {
     question: "How long does a typical project take?",
