@@ -1132,4 +1132,17 @@ homeWhoIHelp3: "Entreprises et organisations, en Tunisie ou à l'étranger, qui 
   mapOnlineDesc:
     "Aucune épingle ne convient à un appel vidéo -- ces sessions ont touché des participants où qu'ils soient : TIMUN TBS, Epsylone Training Center, Creatos TBS, Zouari Training Center, et d'autres.",
   mapTapHint: "Touchez ou survolez une région pour voir des exemples",
+
+  // Dec 2026 audit fixes
+  chatLauncher: "Questions sur mon travail",
+  chatClose: "Fermer la discussion",
+  chatSend: "Envoyer",
+  chatDismiss: "Fermer",
+  navAskAssistant: "Demander à l'assistant IA",
+  navMenu: "Menu",
+  navSearchShortcut: "Rechercher (Ctrl/Cmd+K)",
+  navHomeLabel: "Dhia, page d'accueil",
+  navBehanceLabel: "Portfolio Behance",
+  navLinkedinLabel: "Profil LinkedIn",
+  navWhatsappLabel: "Discuter sur WhatsApp",
 }

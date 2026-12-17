@@ -187,9 +187,9 @@ export default function Navbar() {
                 name and tagline on one line each, without it, the flex row's
                 default shrink behavior could squeeze this block narrower than
                 its text and force an awkward mid-word wrap. */}
-            <Link href="/" className="flex items-center gap-2 shrink-0 group">
+            <Link href="/" aria-label={t("navHomeLabel")} className="flex items-center gap-2 shrink-0 group">
               <div className="relative w-9 h-9 rounded-xl overflow-hidden shrink-0 ring-2 ring-[color-mix(in_oklab,var(--site-accent)_35%,transparent)]">
-                <Image src="/images/photos/dhia-main.png" alt={language === "ar" ? "محمد ضياء" : "Mohamed Dhia"} width={36} height={36} className="object-cover w-full h-full" priority />
+                <Image src="/images/photos/dhia-main.png" alt="" width={36} height={36} className="object-cover w-full h-full" priority />
               </div>
               {/* Name + tagline from lg: below that the bar needs the room
                   for the compact page links. French nav labels are longer,
@@ -300,7 +300,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className="hidden min-[1900px]:flex w-9 h-9 rounded-full items-center justify-center transition-all hover:scale-105 shrink-0 bg-slate-100/90 dark:bg-muted/70 text-slate-600 dark:text-slate-300 ring-1 ring-black/10 dark:ring-white/10 hover:text-slate-900 dark:hover:text-white"
-              aria-label="Behance portfolio"
+              aria-label={t("navBehanceLabel")}
               title="Behance"
             >
               <BehanceMonoIcon size={16} />
@@ -310,7 +310,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className="hidden min-[1900px]:flex w-9 h-9 rounded-full items-center justify-center transition-all hover:scale-105 shrink-0 bg-slate-100/90 dark:bg-muted/70 text-slate-600 dark:text-slate-300 ring-1 ring-black/10 dark:ring-white/10 hover:text-slate-900 dark:hover:text-white"
-              aria-label="LinkedIn profile"
+              aria-label={t("navLinkedinLabel")}
               title="LinkedIn"
             >
               <Linkedin className="w-4 h-4" />
@@ -320,8 +320,8 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className="hidden min-[1900px]:flex w-9 h-9 rounded-full items-center justify-center transition-all hover:scale-105 shrink-0 bg-slate-100/90 dark:bg-muted/70 text-slate-600 dark:text-slate-300 ring-1 ring-black/10 dark:ring-white/10 hover:text-slate-900 dark:hover:text-white"
-              aria-label="Chat on WhatsApp"
-              title="Chat on WhatsApp"
+              aria-label={t("navWhatsappLabel")}
+              title={t("navWhatsappLabel")}
             >
               <WhatsAppIcon size={17} />
             </a>
@@ -333,8 +333,8 @@ export default function Navbar() {
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("dhia:open-search"))}
               className="hidden md:flex w-9 h-9 rounded-full items-center justify-center transition-all duration-200 hover:scale-105 active:scale-90 shrink-0 bg-slate-100/90 dark:bg-muted/70 text-slate-600 dark:text-slate-300 ring-1 ring-black/10 dark:ring-white/10 hover:text-slate-900 dark:hover:text-white"
-              aria-label="Search (Ctrl/Cmd+K)"
-              title="Search (Ctrl/Cmd+K)"
+              aria-label={t("navSearchShortcut")}
+              title={t("navSearchShortcut")}
             >
               <Search className="w-4 h-4" />
             </button>
@@ -386,7 +386,8 @@ export default function Navbar() {
               type="button"
               onClick={() => setOpen(o => !o)}
               className="xl:hidden w-9 h-9 flex items-center justify-center rounded-full bg-slate-100/90 dark:bg-muted/70 text-slate-600 dark:text-slate-300 ring-1 ring-black/10 dark:ring-white/10 hover:text-slate-900 dark:hover:text-white transition-colors shrink-0"
-              aria-label="Menu"
+              aria-label={t("navMenu")}
+              aria-expanded={open}
             >
               {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -481,7 +482,7 @@ export default function Navbar() {
                 <span className="w-8 h-8 rounded-full bg-slate-100 dark:bg-muted flex items-center justify-center shrink-0 text-slate-600 dark:text-slate-300">
                   <Sparkles className="w-4 h-4" />
                 </span>
-                Ask the AI assistant
+                {t("navAskAssistant")}
               </button>
             </nav>
             {/* Theme + language, moved out of the phone header bar. */}

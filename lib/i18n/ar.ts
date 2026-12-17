@@ -1132,4 +1132,17 @@ homeWhoIHelp3: "الشركات والمؤسسات، في تونس أو خارج�
   mapOnlineDesc:
     "لا توجد نقطة على الخريطة تناسب مكالمة فيديو -- هذه الجلسات وصلت إلى المشاركين أينما كانوا: TIMUN TBS، Epsylone Training Center، Creatos TBS، Zouari Training Center، وغيرها.",
   mapTapHint: "المس أو مرّر فوق منطقة لرؤية أمثلة",
+
+  // Dec 2026 audit fixes
+  chatLauncher: "اسأل عن عملي",
+  chatClose: "إغلاق المحادثة",
+  chatSend: "إرسال",
+  chatDismiss: "إخفاء",
+  navAskAssistant: "اسأل المساعد الذكي",
+  navMenu: "القائمة",
+  navSearchShortcut: "بحث (Ctrl/Cmd+K)",
+  navHomeLabel: "ضياء، الصفحة الرئيسية",
+  navBehanceLabel: "معرض الأعمال على Behance",
+  navLinkedinLabel: "الملف الشخصي على LinkedIn",
+  navWhatsappLabel: "تواصل عبر واتساب",
 }
