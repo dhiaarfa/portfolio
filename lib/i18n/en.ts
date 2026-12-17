@@ -540,6 +540,9 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   searchGroupPages: "Pages",
   searchGroupCases: "Case studies",
   languageMenuLabel: "Language: {{lang}}, open language menu",
+
+  // Dec 2026 audit fixes
+  mapLocGreaterTunis: "Greater Tunis",
 }
 
 export type TranslationKey = keyof typeof en

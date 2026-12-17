@@ -508,4 +508,7 @@ homeWhoIHelp3: "الشركات والمؤسسات، في تونس أو خارج�
   searchGroupPages: "الصفحات",
   searchGroupCases: "دراسات الحالة",
   languageMenuLabel: "اللغة: {{lang}}، فتح قائمة اللغات",
+
+  // Dec 2026 audit fixes
+  mapLocGreaterTunis: "تونس الكبرى",
 }

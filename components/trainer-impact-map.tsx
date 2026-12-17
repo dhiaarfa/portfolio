@@ -36,6 +36,8 @@ function smoothClosedPath(points: { x: number; y: number }[]): string {
 
 /** Where the sessions took place: Tunisia's governorates on a map (dots sized
  *  by how often), other countries and online sessions as a list beside it. */
+const MERGE_VB = 30
+
 export default function TrainerImpactMap() {
   const { t } = useLanguage()
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -65,7 +67,48 @@ export default function TrainerImpactMap() {
     []
   )
 
-  const activeDot = dots.find((d) => d.id === activeId) ?? null
+  // Dots closer than MERGE_VB (in map units) share one tap target, so every
+  // target stays at least 24 px wide and none overlaps another, even on a
+  // 320 px phone. Tunis, Ariana and Ben Arous become "Greater Tunis"; any
+  // other pair reads as both names. The dots themselves all stay on the map.
+  const targets = useMemo(() => {
+    const groups: (typeof dots)[] = []
+    for (const d of dots) {
+      const near = groups.find((g) => g.some((m) => Math.hypot(m.x - d.x, m.y - d.y) < MERGE_VB))
+      if (near) near.push(d)
+      else groups.push([d])
+    }
+    const placed = groups.map((members) => {
+      const x = members.reduce((a, m) => a + m.x, 0) / members.length
+      const y = members.reduce((a, m) => a + m.y, 0) / members.length
+      const id = members.some((m) => m.id === "tunis") && members.length > 1 ? "greaterTunis" : members.map((m) => m.id).join("+")
+      const desiredPx = members.length > 1 ? 44 : (members[0].r + 10) * 2
+      return { id, x, y, desiredPx, members }
+    })
+    return placed.map((g) => {
+      const nearest = Math.min(
+        ...placed.filter((o) => o !== g).map((o) => Math.hypot(o.x - g.x, o.y - g.y))
+      )
+      // Width as a share of the map, so the target shrinks with the map and
+      // never reaches its neighbour; capped at the size it would have anyway.
+      const maxPct = (nearest / MAP_VIEWBOX.width) * 100
+      return {
+        ...g,
+        xPct: (g.x / MAP_VIEWBOX.width) * 100,
+        yPct: (g.y / MAP_VIEWBOX.height) * 100,
+        width: `min(${g.desiredPx}px, ${maxPct.toFixed(2)}%)`,
+      }
+    })
+  }, [dots])
+
+  const activeTarget = targets.find((g) => g.id === activeId) ?? null
+  const isLit = (id: string) => !!activeTarget?.members.some((m) => m.id === id)
+  const targetName = (g: (typeof targets)[number]) =>
+    g.id === "greaterTunis" ? t("mapLocGreaterTunis") : g.members.map((m) => t(m.nameKey)).join(", ")
+  const targetLabel = (g: (typeof targets)[number]) =>
+    g.members.length > 1
+      ? `${targetName(g)}: ${g.members.map((m) => `${t(m.nameKey)} (${t(m.exampleKey)})`).join("; ")}`
+      : `${t(g.members[0].nameKey)}: ${t(g.members[0].exampleKey)}`
 
   return (
     <section className="wrap section" aria-labelledby="impact-map-heading">
@@ -115,7 +158,7 @@ export default function TrainerImpactMap() {
                       <circle
                         r={d.r + 5}
                         className="fill-[var(--site-accent)]"
-                        opacity={activeId === d.id ? 0.22 : 0}
+                        opacity={isLit(d.id) ? 0.22 : 0}
                         style={{ transition: "opacity 150ms ease" }}
                       />
                       <circle r={d.r} className="fill-[var(--site-accent)] stroke-background" strokeWidth={2} />
@@ -123,40 +166,49 @@ export default function TrainerImpactMap() {
                   ))}
                 </svg>
 
-                {dots.map((d) => (
+                {targets.map((g) => (
                   <button
-                    key={d.id}
+                    key={g.id}
                     type="button"
-                    onMouseEnter={() => setActiveId(d.id)}
-                    onMouseLeave={() => setActiveId((cur) => (cur === d.id ? null : cur))}
-                    onFocus={() => setActiveId(d.id)}
-                    onBlur={() => setActiveId((cur) => (cur === d.id ? null : cur))}
-                    onClick={() => setActiveId((cur) => (cur === d.id ? null : d.id))}
-                    aria-expanded={activeId === d.id}
-                    aria-label={`${t(d.nameKey)}: ${t(d.exampleKey)}`}
+                    onMouseEnter={() => setActiveId(g.id)}
+                    onMouseLeave={() => setActiveId((cur) => (cur === g.id ? null : cur))}
+                    onFocus={() => setActiveId(g.id)}
+                    onBlur={() => setActiveId((cur) => (cur === g.id ? null : cur))}
+                    onClick={() => setActiveId(g.id)}
+                    aria-expanded={activeId === g.id}
+                    aria-label={targetLabel(g)}
                     className="absolute rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-accent)]"
                     style={{
-                      left: `${d.xPct}%`,
-                      top: `${d.yPct}%`,
-                      width: `${(d.r + 10) * 2}px`,
-                      height: `${(d.r + 10) * 2}px`,
+                      left: `${g.xPct}%`,
+                      top: `${g.yPct}%`,
+                      width: g.width,
+                      aspectRatio: "1 / 1",
                       transform: "translate(-50%, -50%)",
                     }}
                   />
                 ))}
 
-                {activeDot && (
+                {activeTarget && (
                   <div
                     role="tooltip"
-                    className="pointer-events-none absolute z-10 w-max max-w-[200px] border border-foreground bg-background px-3 py-2"
+                    className="pointer-events-none absolute z-10 w-max max-w-[240px] border border-foreground bg-background px-3 py-2"
                     style={{
-                      left: `${Math.min(78, Math.max(22, activeDot.xPct))}%`,
-                      top: `${activeDot.yPct}%`,
-                      transform: "translate(-50%, calc(-100% - 14px))",
+                      left: `${Math.min(74, Math.max(26, activeTarget.xPct))}%`,
+                      top: `${activeTarget.yPct}%`,
+                      transform: "translate(-50%, calc(-100% - 18px))",
                     }}
                   >
-                    <p className="text-sm font-semibold">{t(activeDot.nameKey)}</p>
-                    <p className="text-xs text-muted-foreground leading-snug mt-0.5">{t(activeDot.exampleKey)}</p>
+                    {activeTarget.id === "greaterTunis" && (
+                      <p className="text-sm font-semibold">{targetName(activeTarget)}</p>
+                    )}
+                    {activeTarget.members.map((m, i) => (
+                      <div key={m.id} className={i > 0 || activeTarget.id === "greaterTunis" ? "mt-1.5" : undefined}>
+                        <p className={activeTarget.members.length > 1 ? "text-xs font-semibold" : "text-sm font-semibold"}>
+                          {t(m.nameKey)}
+                        </p>
+                        <p className="text-xs text-muted-foreground leading-snug mt-0.5">{t(m.exampleKey)}</p>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>

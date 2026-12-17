@@ -508,4 +508,7 @@ homeWhoIHelp3: "Entreprises et organisations, en Tunisie ou à l'étranger, qui 
   searchGroupPages: "Pages",
   searchGroupCases: "Études de cas",
   languageMenuLabel: "Langue : {{lang}}, ouvrir le menu des langues",
+
+  // Dec 2026 audit fixes
+  mapLocGreaterTunis: "Grand Tunis",
 }
