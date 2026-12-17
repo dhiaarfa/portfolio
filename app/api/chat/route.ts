@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import Anthropic from "@anthropic-ai/sdk"
 import { CHAT_MODEL, CHAT_SYSTEM_PROMPT } from "@/lib/chat-config"
-import { checkRateLimit, clientIp, isAllowedOrigin } from "@/lib/rate-limit"
+import { checkRateLimit, clientIp, isBrowserSameSite } from "@/lib/rate-limit"
 
 type ChatMessage = { role: "user" | "assistant"; content: string }
 
@@ -17,14 +17,24 @@ function getClient() {
 
 export async function POST(req: NextRequest) {
   try {
-    if (!isAllowedOrigin(req)) {
+    // Dec 2026 audit: only the site's own pages may use the chat. Requests
+    // with no Origin header used to pass, so a script could spend the budget.
+    if (!isBrowserSameSite(req)) {
       return NextResponse.json({ error: "Forbidden." }, { status: 403 })
     }
     const ip = clientIp(req)
 
     // 6 a minute and 20 an hour per visitor: enough for a real conversation,
-    // too few to run up the model bill from one address.
-    if (!checkRateLimit(`chat-burst:${ip}`, 6, 60 * 1000) || !checkRateLimit(`chat:${ip}`, 20)) {
+    // too few to run up the model bill from one address. The last bucket is
+    // a ceiling for the whole server instance (all visitors together), so
+    // someone rotating addresses still hits a wall. These counters live in
+    // memory per instance; a Vercel Firewall rate-limit rule on /api/* is
+    // the hard guarantee.
+    if (
+      !checkRateLimit(`chat-burst:${ip}`, 6, 60 * 1000) ||
+      !checkRateLimit(`chat:${ip}`, 20) ||
+      !checkRateLimit("chat:instance", 300)
+    ) {
       return NextResponse.json({ error: "Too many messages. Please wait a moment." }, { status: 429 })
     }
 
@@ -72,9 +82,10 @@ export async function POST(req: NextRequest) {
     const useFallback = FALLBACK_MODELS.has(CHAT_MODEL)
     const response = await getClient().beta.messages.create({
       model: CHAT_MODEL,
-      // Thinking can't be turned off on current models and counts toward
-      // max_tokens; low effort keeps it short, the prompt keeps replies short.
-      max_tokens: 2000,
+      // Thinking counts toward max_tokens; low effort keeps it short and the
+      // prompt asks for 2-4 sentences, so 1,200 leaves room without letting
+      // one reply run long.
+      max_tokens: 1200,
       output_config: { effort: "low" },
       system: [{ type: "text", text: CHAT_SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
       messages: trimmed,

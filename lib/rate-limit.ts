@@ -59,3 +59,17 @@ export function isAllowedOrigin(req: HeaderReader): boolean {
     return false
   }
 }
+
+/** Stricter check for routes that spend money per request (the AI chat).
+ *  isAllowedOrigin lets requests without an Origin header through, so a
+ *  plain script could call the chat directly. Browsers send Origin on every
+ *  fetch POST and Sec-Fetch-Site on every request, so in production a chat
+ *  request must carry one of them and it must say "this site". */
+export function isBrowserSameSite(req: HeaderReader): boolean {
+  if (process.env.NODE_ENV !== "production") return true
+  const site = req.headers.get("sec-fetch-site")
+  if (site && site !== "same-origin" && site !== "same-site") return false
+  const origin = req.headers.get("origin")
+  if (!origin && !site) return false
+  return isAllowedOrigin(req)
+}
