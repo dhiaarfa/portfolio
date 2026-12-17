@@ -516,7 +516,7 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   footerClosingSub: "A free 30-minute call, in Arabic, French or English. You get a written quote afterwards.",
   footerPages: "Pages",
   footerElsewhere: "Elsewhere",
-  footerSettings: "Reading",
+  footerSettings: "Display",
   footerCopyEmail: "Copy",
   footerTunisia: "Based in Tunisia, working anywhere",
   openForProjects: "Open for new projects",

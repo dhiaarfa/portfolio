@@ -7,7 +7,7 @@ import { getLocalizedPath } from "@/lib/locale-routes"
 const LANGUAGES = [
   { code: "en", short: "EN", label: "English" },
   { code: "fr", short: "FR", label: "Français" },
-  { code: "ar", short: "ع", label: "العربية" },
+  { code: "ar", short: "عربي", label: "العربية" },
 ] as const
 
 /** Three words instead of an icon and a menu: one click, and the visitor sees
