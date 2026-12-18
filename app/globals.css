@@ -1387,3 +1387,5 @@ a.tactile:hover, .tactile-hover:hover, a.tactile:active { transform: none !impor
 .taped::before { display: none !important; }
 .tilt-l, .tilt-r, .tilt-l:hover, .tilt-r:hover { transform: none !important; }
 .flat-card { box-shadow: none !important; }
+html:not(.dark) .text-slate-500 { color: #55534a; }
+html:not(.dark) .text-slate-400 { color: #5f5d54; }
