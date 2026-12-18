@@ -1388,7 +1388,6 @@ a.tactile:hover, .tactile-hover:hover, a.tactile:active { transform: none !impor
 .tilt-l, .tilt-r, .tilt-l:hover, .tilt-r:hover { transform: none !important; }
 .flat-card { box-shadow: none !important; }
 html:not(.dark) .text-slate-500 { color: #55534a; }
-html:not(.dark) .text-slate-400 { color: #5f5d54; }
 
 /* Role pages: the hero is a dark scene in both themes, like the home opening */
 .rh { background: var(--nl-ink) !important; color: var(--nl-chalk); }
@@ -1418,3 +1417,5 @@ section img[src*="/img/organizations/"]:hover { filter: none; opacity: 1; }
 img[src*="/img/organizations/"] { filter: grayscale(1); opacity: .8; transition: filter .3s var(--nl-ease), opacity .3s var(--nl-ease); }
 img[src*="/img/organizations/"]:hover { filter: none; opacity: 1; }
 .dark .dark\:bg-white\/95:has(> img[src*="/img/organizations/"]) { background: #e9e7df; }
+body:has(.rh) .nl-header:not(.is-solid), body:has(.hd) .nl-header:not(.is-solid) { background: var(--nl-ink); }
+html:not(.dark) .text-amber-600 { color: #8f4500; }

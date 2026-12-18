@@ -120,15 +120,7 @@ export default function WorkCaseStudyClient({ slug, project, content, nextProjec
             </Link>
           )}
 
-          <div className="mt-12 rounded-2xl bg-slate-900 p-8 text-center text-white">
-            <h2 className="mb-2 text-2xl font-bold">{isDev ? t("workBuildingSimilarHeading") : t("workLikeThisHeading")}</h2>
-            <p className="mb-6 text-slate-400">
-              {isDev ? t("workBuildingSimilarSubtext") : t("workLikeThisSubtext")}
-            </p>
-            <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="btn-green inline-flex">
-              {isDev ? t("devBtnLetsTalk") : t("designerStartProjectArrow")}
-            </a>
-          </div>
+          {/* Dec 2026 new look: the closing call lives in the footer right below, so the navy box that repeated it went. */}
         </article>
       </main>
       <Footer />
