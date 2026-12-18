@@ -5,7 +5,7 @@ import type { Viewport } from "next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/components/language-provider"
-import { IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google"
+import { IBM_Plex_Sans, IBM_Plex_Serif, Readex_Pro, IBM_Plex_Mono } from "next/font/google"
 import { cn } from "@/lib/utils"
 import { formatStat } from "@/lib/profile"
 import { DEFAULT_OG_IMAGE } from "@/lib/page-metadata"
@@ -42,6 +42,23 @@ const plexSerif = IBM_Plex_Serif({
   subsets: ["latin", "latin-ext"],
   weight: ["500", "600"],
   variable: "--font-plex-serif",
+  display: "swap",
+})
+
+// Dec 2026 new look: Readex Pro draws Latin and Arabic as one family, so
+// "Dhia Arfa" and "ضياء عرفة" share one texture; Plex Mono carries small
+// details (clock, years, credits). Plex Sans/Serif stay loaded for pages
+// that still use them.
+const readex = Readex_Pro({
+  subsets: ["latin", "latin-ext", "arabic"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-readex",
+  display: "swap",
+})
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 })
 
@@ -149,7 +166,7 @@ export default function RootLayout({
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`scroll-smooth theme-transition ${plexSans.variable} ${plexSerif.variable}`}
+      className={`scroll-smooth theme-transition ${plexSans.variable} ${plexSerif.variable} ${readex.variable} ${plexMono.variable}`}
     >
       <head>
         <link rel="icon" href="/favicon-192.png" sizes="any" />
