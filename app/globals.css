@@ -1354,3 +1354,36 @@ html main .hd-n { font-size: clamp(54px, 9.4vw, 168px) !important; line-height: 
 html main .hd-n.ara { line-height: 1.08 !important; letter-spacing: 0 !important; font-weight: 500 !important; }
 html main .hd-num { font-size: clamp(84px, 15vw, 260px) !important; line-height: .8 !important; }
 @media (max-width: 760px) { html main .hd-n { font-size: 15vw !important; } }
+
+/* Dec 2026 new look, every other page: the same calm. The outlined
+   hard-shadow look leaves the cards (it stays on the menu bar's Book a call
+   button), stickers become quiet labels, tape and tilts go, the scrolling
+   band goes, and the accent becomes the lime family. */
+:root { --site-accent: #3f5f00; --site-accent-text: #3f5f00; }
+.dark { --site-accent: #c8ff3d; --site-accent-text: #c8ff3d; }
+html:not(.dark) body { background-color: var(--nl-paper) !important; }
+.dark body { background-color: #121410 !important; }
+.tactile, [dir="rtl"] .tactile {
+  border: 1px solid var(--nl-line) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  transition: background-color .2s var(--nl-ease), border-color .2s var(--nl-ease) !important;
+}
+a.tactile:hover, .tactile-hover:hover, a.tactile:active { transform: none !important; box-shadow: none !important; border-color: color-mix(in oklab, var(--nl-text) 30%, transparent) !important; }
+.tactile:not([class*="block-"]) { background: var(--nl-paper-2) !important; }
+.dark .tactile:not([class*="block-"]) { background: #1b1d18 !important; }
+.block-lime { background: var(--nl-sand); color: #161612; }
+.block-ink { background: #1b1d18; color: var(--nl-chalk); }
+.dark .block-ink { border-color: #2c2f28 !important; }
+.btn-green, .btn-outline, .btn-ghost { border-radius: 10px !important; }
+.btn-green { background: var(--nl-lime) !important; color: #121410 !important; border: 0 !important; box-shadow: none !important; font-weight: 500 !important; }
+.btn-green:hover { transform: none; box-shadow: none !important; background: #d6ff6b !important; }
+.btn-outline { border: 1px solid var(--nl-line) !important; font-weight: 500 !important; }
+.sticker { transform: none !important; background: transparent !important; border: 0 !important; padding: 0 !important; font-weight: 500 !important; color: inherit !important; opacity: .8; }
+.sticker::before { content: ""; display: inline-block; inline-size: 7px; block-size: 7px; border-radius: 50%; background: currentColor; margin-inline-end: 8px; vertical-align: 1px; opacity: .7; }
+.marquee, .desk-chip { display: none !important; }
+.gallery-tile { border: 0 !important; box-shadow: none !important; rotate: 0deg !important; border-radius: 10px; overflow: hidden; }
+.gallery-tile:hover { transform: none !important; }
+.taped::before { display: none !important; }
+.tilt-l, .tilt-r, .tilt-l:hover, .tilt-r:hover { transform: none !important; }
+.flat-card { box-shadow: none !important; }
