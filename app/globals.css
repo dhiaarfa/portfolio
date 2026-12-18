@@ -1181,7 +1181,7 @@ html:not(.dark) body { background-color: #faf6e3 !important; }
   --nl-paper: #efede6;
   --nl-paper-2: #e4e1d7;
   --nl-text: #161612;
-  --nl-dim: #6b695f;
+  --nl-dim: #5a584f;
   --nl-line: #d4d1c6;
   --nl-lime: #c8ff3d;
   --nl-sand: #f3e3c3;
@@ -1349,7 +1349,7 @@ html main .hd-work h2, html main .hd-sec h2 { font-size: clamp(28px, 2.6vw, 40px
 }
 /* Home keeps its light pages in both themes: the dark opening, the training
    photo and the footer carry the dark side, the paper carries the work. */
-.hd-paper { --nl-paper: #efede6; --nl-paper-2: #e4e1d7; --nl-text: #161612; --nl-dim: #6b695f; --nl-line: #d4d1c6; }
+.hd-paper { --nl-paper: #efede6; --nl-paper-2: #e4e1d7; --nl-text: #161612; --nl-dim: #5a584f; --nl-line: #d4d1c6; }
 html main .hd-n { font-size: clamp(54px, 9.4vw, 168px) !important; line-height: .88 !important; font-weight: 600 !important; letter-spacing: -.045em !important; }
 html main .hd-n.ara { line-height: 1.08 !important; letter-spacing: 0 !important; font-weight: 500 !important; }
 html main .hd-num { font-size: clamp(84px, 15vw, 260px) !important; line-height: .8 !important; }
