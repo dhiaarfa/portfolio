@@ -2,9 +2,8 @@
 
 import { Link } from "next-view-transitions"
 import Image from "next/image"
-import DeviceFrame from "@/components/ui/device-frame"
 import { ArrowRight, Search, PenTool, Package, RefreshCw, Gift } from "lucide-react"
-import { formatStat, designExperience, certifications as profileCertifications, localizedExperience, localizedCertification } from "@/lib/profile"
+import { designExperience, certifications as profileCertifications, localizedExperience, localizedCertification } from "@/lib/profile"
 import { siteConfig } from "@/lib/site-config"
 import { featuredWorkProjects, curatedGallery, categoryKey, localizedWork, type GalleryItem } from "@/lib/work"
 import { motion } from "framer-motion"
@@ -114,55 +113,21 @@ export default function DesignerPageClient() {
         {/* 1. Hero, positioning + work visual */}
         <RoleHero
           variant="split-edge"
-          decoration={
-            <div className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.12] bg-dot-grid" />
-          }
           mediaClassName="relative bg-[#1C1C1C]"
           media={
-            <>
-              {/* Was a flat 2x2 grid of 4 project logos. Dhia asked for more
-                  detail: every curated project now tiles as small squares,
-                  repeating the list to fill the whole panel, with a frosted
-                  blur layer over the mosaic instead of the images sitting
-                  fully sharp -- reads as a rich "wall of work" texture
-                  behind the hero rather than 4 isolated logos. */}
-              <div className="absolute inset-0 grid grid-cols-5 sm:grid-cols-6 auto-rows-fr gap-[2px]">
-                {Array.from({ length: 30 }).map((_, i) => {
-                  const item = curatedGallery[i % curatedGallery.length]
-                  return (
-                    <div key={i} className="relative overflow-hidden">
-                      <Image
-                        src={item.image}
-                        alt=""
-                        fill
-                        className="object-cover"
-                        priority={i < 6}
-                        sizes="(min-width: 1024px) 17vw, 20vw"
-                      />
-                    </div>
-                  )
-                })}
-              </div>
-              {/* Oct 2026: the mosaic used to sit under backdrop-blur-md --
-                  the page's most persuasive asset (the work itself) was
-                  deliberately out of focus. Now sharp, with only a seam
-                  gradient toward the text column. */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/50 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#0A0A0A]/60 lg:via-transparent" />
-            </>
-          }
-          footer={
-            <div className="flex gap-8 border-t border-border pt-6">
-              {[
-                [formatStat("designProjects"), t("designerStatProjects")],
-                [formatStat("yearsExperience"), t("designerStatYears")],
-                [formatStat("brands"), t("designerStatBrands")],
-              ].map(([v, l]) => (
-                <div key={l}>
-                  <p className="font-display text-2xl font-black leading-none text-foreground">{v}</p>
-                  <p className="mt-1 text-[12px] text-muted-foreground">{l}</p>
-                </div>
-              ))}
-            </div>
+            /* Dec 2026 new look: one strong piece of real work bleeding the
+               edge (taste: one subject, one strong edge) instead of a wall
+               of 30 tiles. The hero stats left with it: their figures are
+               still waiting on Dhia's confirmation. */
+            <Image
+              src="/images/speranza-pasta.jpg"
+              alt="Speranza Café Ramadan campaign"
+              fill
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+              style={{ objectPosition: "50% 20%" }}
+            />
           }
         >
           <p className="label mb-4 text-accent">{t("designerHeroLabel")}</p>
@@ -246,13 +211,16 @@ export default function DesignerPageClient() {
                   }`}
                 >
                   <Link href={`/work/${project.slug}`} className="block">
-                    <div className="px-3 pb-3 pt-5"><DeviceFrame variant={(["poster", "polaroid", "sticker"] as const)[i % 3]} src={project.cardImage} alt={lw.title} label={project.concept ? t("galleryConceptBadge") : t("caseClientBadge")} sizes="(max-width:768px) 100vw, 33vw" /></div>
+                    {/* Dec 2026 new look: every case on the same mat, like
+                        the home page, instead of poster, polaroid and
+                        sticker frames. */}
+                    <div className="cs-mat"><span className="hd-mat-img"><Image src={project.cardImage} alt={lw.title} fill sizes="(max-width:768px) 100vw, 40vw" className="object-cover" /></span></div>
                     <div className="space-y-2 px-3 pb-5 pt-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs font-semibold text-accent">{t(categoryKey(project.category))}</span>
                         {/* Status tag (inspiration brief, step 11, after
                             sushantvohra.com): real client work vs concept. */}
-                        <span className="rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {project.concept ? t("galleryConceptBadge") : t("caseClientBadge")}
                         </span>
                       </div>

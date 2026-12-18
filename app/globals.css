@@ -1389,3 +1389,32 @@ a.tactile:hover, .tactile-hover:hover, a.tactile:active { transform: none !impor
 .flat-card { box-shadow: none !important; }
 html:not(.dark) .text-slate-500 { color: #55534a; }
 html:not(.dark) .text-slate-400 { color: #5f5d54; }
+
+/* Role pages: the hero is a dark scene in both themes, like the home opening */
+.rh { background: var(--nl-ink) !important; color: var(--nl-chalk); }
+.rh .rh-text { background: var(--nl-ink); }
+.rh h1 { color: var(--nl-chalk) !important; }
+.rh .label { color: var(--nl-lime) !important; }
+.cs-mat { background: var(--nl-paper-2); border-radius: 10px; padding: clamp(12px, 2vw, 24px); }
+.dark .cs-mat { background: #1b1d18; }
+.cs-mat .hd-mat-img { aspect-ratio: 4 / 3; }
+.cs-stage { background: var(--nl-paper-2); }
+.dark .cs-stage { background: #1b1d18; }
+body:has(.rh) .nl-header:not(.is-solid) { color: var(--nl-chalk); }
+body:has(.rh) .nl-header:not(.is-solid) .nl-link { color: #b5b3a8; }
+body:has(.rh) .nl-header:not(.is-solid) .nl-link:hover, body:has(.rh) .nl-header:not(.is-solid) .nl-link[data-active] { color: var(--nl-chalk); }
+body:has(.rh) .nl-header:not(.is-solid) .nl-icon { color: #b5b3a8; }
+body:has(.rh) .nl-header:not(.is-solid) .nl-cta { box-shadow: 3px 3px 0 var(--nl-chalk); }
+.rh-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 20, 16, .55), rgba(18, 20, 16, .2) 40%, rgba(18, 20, 16, .85)); pointer-events: none; }
+.rh-bg > .relative { z-index: 2; }
+/* Organisation logos: one calm row of equal marks, colour on hover */
+section:has(> div > p + div) img[src*="/img/organizations/"] { filter: grayscale(1); opacity: .75; transition: filter .3s var(--nl-ease), opacity .3s var(--nl-ease); }
+section img[src*="/img/organizations/"]:hover { filter: none; opacity: 1; }
+.fold { border-block: 1px solid var(--nl-line); }
+.fold-sum { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding-block: 28px; font-size: clamp(20px, 2vw, 28px); font-weight: 500; }
+.fold-sum::-webkit-details-marker { display: none; }
+.fold-sum::after { content: "+"; font-weight: 300; font-size: 1.4em; line-height: 1; }
+.fold[open] > .fold-sum::after { content: "\2212"; }
+img[src*="/img/organizations/"] { filter: grayscale(1); opacity: .8; transition: filter .3s var(--nl-ease), opacity .3s var(--nl-ease); }
+img[src*="/img/organizations/"]:hover { filter: none; opacity: 1; }
+.dark .dark\:bg-white\/95:has(> img[src*="/img/organizations/"]) { background: #e9e7df; }

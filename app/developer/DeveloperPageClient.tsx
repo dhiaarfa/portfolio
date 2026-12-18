@@ -126,14 +126,14 @@ export default function DeveloperPageClient() {
               href={siteConfig.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[14px] border border-border px-6 py-3 font-medium text-muted-foreground transition-all hover:border-accent/40 hover:text-foreground"
+              className="btn-outline inline-flex items-center gap-2"
             >
               <Github className="h-4 w-4" />
               {t("devBtnViewGithub")}
             </a>
             <Link
               href="/freebies?category=development"
-              className="inline-flex items-center gap-2 rounded-[14px] border border-border px-6 py-3 font-medium text-muted-foreground transition-all hover:border-accent/60 hover:text-foreground"
+              className="inline-flex items-center gap-1.5 px-1 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <Gift className="h-4 w-4" />
               {t("devBtnGetFreeChecklist")}
@@ -184,8 +184,7 @@ export default function DeveloperPageClient() {
                     {/* Colour-blocked header: real screenshot "sheet(s)" peek out of
                         the top, over a project-specific dark gradient, a category
                         tag, bold title and compact meta line sit below the peek. */}
-                    <div className={`relative overflow-visible bg-gradient-to-br ${theme?.gradient ?? "from-slate-900 to-slate-950"} pt-14 pb-5 px-6`}>
-                      <div className="pointer-events-none absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "16px 16px" }} />
+                    <div className="cs-stage relative overflow-visible pt-14 pb-5 px-6">
                       <span className="absolute top-4 right-5 z-10 font-mono text-[12px] font-semibold text-white/40 tracking-wider">
                         {String(i + 1).padStart(2, "0")}
                       </span>

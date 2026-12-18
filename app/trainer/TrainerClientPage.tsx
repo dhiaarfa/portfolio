@@ -10,11 +10,9 @@ import Footer from "@/components/footer"
 import ContactForm from "@/components/contact-form"
 import TrainingMethodologySection from "@/components/training-methodology-section"
 import CertificationsSection from "@/components/certifications-section"
-import ToolsStackSection from "@/components/tools-stack-section"
 import ClientLogosStrip from "@/components/client-logos-strip"
 import TrainerOffersSection from "@/components/trainer-offers-section"
 import TrainerHowWeWorkSection from "@/components/trainer-how-we-work-section"
-import TrainerRoleClarifier from "@/components/trainer-role-clarifier"
 import ResourcesInsightsStrip from "@/components/resources-insights-strip"
 import TrainerImpactMap from "@/components/trainer-impact-map"
 import { useLanguage } from "@/components/language-provider"
@@ -49,7 +47,7 @@ const milestonePhotos: Record<string, string> = {
 }
 
 export default function TrainerClientPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
   return (
     <div className="w-full min-h-screen bg-background">
@@ -130,11 +128,16 @@ export default function TrainerClientPage() {
         {/* 6. How we work */}
         <TrainerHowWeWorkSection />
 
-        {/* 7. Trainer vs facilitator vs coach */}
-        <TrainerRoleClarifier />
-
-        {/* 8. Methodology depth */}
-        <TrainingMethodologySection />
+        {/* Dec 2026 new look: the page ran to about 20,000 px. The
+            trainer/facilitator/coach cards repeated the offers above, so
+            they went; the full method stays one tap away instead of open
+            by default. */}
+        <details className="fold w-full px-4 md:px-8">
+          <summary className="fold-sum max-w-7xl mx-auto">
+            {language === "fr" ? "La méthode derrière chaque session" : language === "ar" ? "المنهجية وراء كل جلسة" : "The method behind every session"}
+          </summary>
+          <TrainingMethodologySection />
+        </details>
 
         {/* 9. Journey + In Action (credibility narrative) */}
         <section id="journey" className="w-full section-compact px-4 md:px-8">
@@ -237,7 +240,6 @@ export default function TrainerClientPage() {
         {/* Facilitation-relevant slice of the full tools table -- the
             complete list lives on the homepage now (see HomePageClient.tsx),
             per Dhia's ask to avoid repeating the whole table on every page. */}
-        <ToolsStackSection compact groups={["productivity"]} />
 
         {/* 10. Credentials + case studies */}
         <CertificationsSection />

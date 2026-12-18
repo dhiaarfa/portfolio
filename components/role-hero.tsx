@@ -40,7 +40,7 @@ export default function RoleHero({
 }: RoleHeroProps) {
   if (variant === "background") {
     return (
-      <section className={cn("relative min-h-[68vh] flex items-end overflow-hidden bg-[#0A0A0A]", className)}>
+      <section className={cn("dark rh rh-bg relative min-h-[68vh] flex items-end overflow-hidden", className)}>
         <div className="absolute inset-0 min-h-[400px]">{media}</div>
         {decoration}
         <div className="relative z-10 max-w-5xl mx-auto px-6 pb-16 pt-32 w-full">{children}</div>
@@ -50,13 +50,13 @@ export default function RoleHero({
 
   if (variant === "split-edge") {
     return (
-      <section className={cn("min-h-[68vh] grid grid-cols-1 lg:grid-cols-2 overflow-hidden", className)}>
+      <section className={cn("dark rh rh-split min-h-[68vh] grid grid-cols-1 lg:grid-cols-2 overflow-hidden", className)}>
         {/* Was hardcoded bg-[#0A0A0A] regardless of site theme -- rendered
             permanently dark even in light mode (same bug class already
             fixed on the Developer hero). The media panel on the other side
             is a photo collage and can stay visually rich either way; only
             this text panel needed to become theme-aware. */}
-        <div className="relative order-2 flex flex-col justify-between bg-background p-8 lg:order-1 lg:p-14">
+        <div className="rh-text relative order-2 flex flex-col justify-between p-8 pt-28 lg:order-1 lg:p-14 lg:pt-32">
           {decoration}
           <div className="relative z-10 my-auto py-6">{children}</div>
           {footer && <div className="relative z-10">{footer}</div>}
@@ -70,8 +70,6 @@ export default function RoleHero({
               fade sits at the media's inner (left) edge. Both fade to
               bg-background so they blend into whatever the text panel's
               background actually is (theme-aware, not a hardcoded hex). */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background to-transparent lg:hidden" />
-          <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-28 bg-gradient-to-r from-background via-background/70 to-transparent lg:block xl:w-36" />
         </div>
       </section>
     )
@@ -87,7 +85,7 @@ export default function RoleHero({
         // variant is paired with stays intentionally dark on its own (a
         // code-editor look is expected to stay dark, like a syntax-
         // highlighted code block), so only this outer shell changes.
-        "bg-background text-foreground min-h-[68vh] flex items-center px-6 py-16 relative overflow-hidden",
+        "dark rh rh-contained text-foreground min-h-[68vh] flex items-center px-6 pt-28 pb-16 relative overflow-hidden",
         className
       )}
     >
