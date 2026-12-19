@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { Link } from "next-view-transitions"
+import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Calendar, ChevronDown, Gift, Linkedin, Mail, Menu, Search, Sparkles, X } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -168,7 +169,16 @@ export default function Navbar() {
           controls column could shrink below its content, so in French (longer
           labels) the search/CV/email buttons slid over "Articles" at
           1280-1600px. */}
-      <div className="max-w-[100rem] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 flex items-center justify-between gap-2 xl:grid xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-3">
+      {basePath === '/' && (
+        <div className="nl-marq" aria-hidden="true">
+          <div>{[0, 1].map((k) =>
+            ["Brand identity", "Youth training", "Next.js sites", "UI/UX", "Workshops", "Motion", "Arabic · French · English", "Print", "Web apps", "Facilitation"].map((w) => (
+              <span key={`${k}-${w}`}>{w}</span>
+            ))
+          )}</div>
+        </div>
+      )}
+      <div className="nl-bar max-w-[100rem] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 flex items-center justify-between gap-2 xl:grid xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-3">
 
           <motion.div
             className="shrink-0 min-w-0 justify-self-start"
@@ -183,6 +193,7 @@ export default function Navbar() {
                 default shrink behavior could squeeze this block narrower than
                 its text and force an awkward mid-word wrap. */}
             <Link href="/" aria-label={t("navHomeLabel")} className="nl-name">
+              <Image src="/images/photos/dhia-main.png" alt="" width={52} height={52} className="nl-face" priority />
               {language === "ar" ? "ضياء عرفة" : "Dhia Arfa"}
             </Link>
           </motion.div>

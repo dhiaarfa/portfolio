@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Link } from "next-view-transitions"
 import Image from "next/image"
-import { Mail, Linkedin, Instagram, Github, Check, ArrowRight } from "lucide-react"
+import { Mail, Linkedin, Instagram, Calendar, Github, Check, ArrowRight } from "lucide-react"
 import { BasedInTunisia } from "@/components/based-in-tunisia"
 import { siteConfig } from "@/lib/site-config"
 import { useLanguage } from "@/components/language-provider"
@@ -55,37 +55,55 @@ export default function Footer({ variant }: FooterProps = {}) {
   }
 
   return (
-    <footer id="contact" className="ft relative w-full text-foreground">
-      {/* Dec 2026 new look: the closing call is the page's last big moment.
-          Both scripts again, as in the home opening, and a hand that waves
-          back on hover. The variant line keeps each role page's own ask. */}
-      <div className="ft-band">
-        <div className="ft-wrap">
-          <p className="ft-kick">{heading}</p>
-          <div className="ft-big">
-            <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="ft-talk">
-              {language === "fr" ? "Parlons-en" : language === "ar" ? "لنتحدث" : "Let’s talk"}
-              <Image src="/img/emoji/waving_hand_3d_default.png" alt="" width={120} height={120} className="ft-wave" aria-hidden />
-            </a>
-            <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="ft-talk ft-other" lang={language === "ar" ? "en" : "ar"} aria-hidden tabIndex={-1}>
-              {language === "ar" ? "Let’s talk" : "لنتحدث"}
-            </a>
+    <footer id="contact" className="relative w-full bg-card text-foreground">
+      {/* Seam fade: softens the hard edge between whatever section precedes
+          the footer and its background (Master to-do, Tier 2). */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-20 sm:h-28 -translate-y-full bg-gradient-to-b from-transparent to-background"
+        aria-hidden
+      />
+      <div className="relative overflow-hidden border-b border-border">
+        {/* Dot-grid texture only -- the faint background photo that used
+            to sit under this (Charte-graphique pass, Oct 2026) read as
+            visual clutter, not texture, and has been removed. */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.14] bg-dot-grid"
+          style={{
+            maskImage: "radial-gradient(ellipse 60% 100% at 100% 50%, black, transparent)",
+            WebkitMaskImage: "radial-gradient(ellipse 60% 100% at 100% 50%, black, transparent)",
+          }}
+          aria-hidden
+        />
+        <div className="relative max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <p className="label text-accent mb-1">{t("footerLetsWork")}</p>
+            <h3 className="font-display font-bold text-2xl sm:text-3xl text-foreground leading-snug">
+              {heading}
+            </h3>
+            <p className="text-muted-foreground text-sm mt-1">{subtext}</p>
           </div>
-          <div className="ft-under">
-            <span>{subtext}</span>
+          <div className="flex-shrink-0 flex flex-col items-start sm:items-end gap-2.5">
+            <a
+              href={siteConfig.calendlyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-green py-4 px-7 !rounded-2xl"
+            >
+              <Calendar className="w-5 h-5" /> {t("bookFreeConsultation")}
+            </a>
             <a
               href={`mailto:${siteConfig.email}`}
               onClick={handleAltEmailClick}
-              className="ft-mail"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-accent transition-colors"
             >
               {emailCopied ? (
                 <>
-                  <Check className="w-3.5 h-3.5" aria-hidden />
-                  <span>{t("copiedLabel")} · {siteConfig.email}</span>
+                  <Check className="w-3.5 h-3.5 text-green-700 dark:text-green-400" />
+                  <span className="text-green-700 dark:text-green-400">{t("copiedLabel")} · {siteConfig.email}</span>
                 </>
               ) : (
                 <>
-                  <Mail className="w-3.5 h-3.5" aria-hidden /> {siteConfig.email}
+                  <Mail className="w-3.5 h-3.5" /> {t("footerAltCta")}
                 </>
               )}
             </a>
@@ -95,7 +113,12 @@ export default function Footer({ variant }: FooterProps = {}) {
 
       <div className="max-w-5xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
         <div>
-          <p className="ft-name mb-4">{language === "ar" ? "ضياء عرفة" : "Dhia Arfa"}</p>
+          <div className="flex items-center gap-2.5 mb-4">
+            <div className="relative w-8 h-8 rounded-xl overflow-hidden shrink-0 ring-1 ring-border">
+              <Image src="/images/photos/dhia-main.png" alt="" fill className="object-cover" aria-hidden />
+            </div>
+            <span className="font-display font-bold text-foreground text-sm">{language === "ar" ? "ضياء" : "Dhia"}</span>
+          </div>
           <p className="text-muted-foreground text-xs leading-relaxed mb-5">
             {t("footerDesc")}
           </p>
@@ -104,7 +127,7 @@ export default function Footer({ variant }: FooterProps = {}) {
               href={siteConfig.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors duration-200"
+              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-white transition-all duration-200"
               aria-label="LinkedIn"
             >
               <Linkedin className="w-4 h-4" />
@@ -113,7 +136,7 @@ export default function Footer({ variant }: FooterProps = {}) {
               href={siteConfig.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors duration-200"
+              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-white transition-all duration-200"
               aria-label="Instagram"
             >
               <Instagram className="w-4 h-4" />
@@ -122,14 +145,14 @@ export default function Footer({ variant }: FooterProps = {}) {
               href={siteConfig.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors duration-200"
+              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-white transition-all duration-200"
               aria-label="GitHub"
             >
               <Github className="w-4 h-4" />
             </a>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors duration-200"
+              className="w-9 h-9 bg-muted rounded-xl flex items-center justify-center text-muted-foreground hover:bg-accent hover:text-white transition-all duration-200"
               aria-label="Email"
             >
               <Mail className="w-4 h-4" />
@@ -192,8 +215,11 @@ export default function Footer({ variant }: FooterProps = {}) {
               <BasedInTunisia />
             </div>
             <div className="flex items-center gap-2 mt-3">
-              <span className="hd-dot" aria-hidden />
-              <span className="text-xs font-medium">{t("availableForProjects")}</span>
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inset-0 rounded-full bg-green-400 animate-ping opacity-75" />
+                <span className="relative h-2 w-2 rounded-full bg-green-500" />
+              </span>
+              <span className="text-green-700 dark:text-green-400 text-xs font-medium">{t("availableForProjects")}</span>
             </div>
           </div>
         </div>

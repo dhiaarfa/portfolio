@@ -2,7 +2,7 @@
 
 import Navbar from "@/components/navbar-new"
 import Footer from "@/components/footer"
-import HomeD from "@/components/home/home-d"
+import HomeE from "@/components/home/home-e"
 
 /** Dec 2026 new look ("two scripts, one person"): the old hero, marquee,
  *  numbered expertise cards, stats band, work stack, logo strip and quote
@@ -13,7 +13,7 @@ export default function HomePageClient() {
     <div className="w-full min-h-screen bg-background">
       <Navbar />
       <main id="main-content">
-        <HomeD />
+        <HomeE />
       </main>
       <Footer />
     </div>

@@ -5,7 +5,7 @@ import type { Viewport } from "next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/components/language-provider"
-import { IBM_Plex_Sans, IBM_Plex_Serif, Readex_Pro, IBM_Plex_Mono } from "next/font/google"
+import { IBM_Plex_Sans, IBM_Plex_Serif, Readex_Pro, IBM_Plex_Mono, Inter, Geist_Mono, Instrument_Serif, IBM_Plex_Sans_Arabic } from "next/font/google"
 import { cn } from "@/lib/utils"
 import { formatStat } from "@/lib/profile"
 import { DEFAULT_OG_IMAGE } from "@/lib/page-metadata"
@@ -61,6 +61,20 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   display: "swap",
 })
+
+// Dec 2026 look E (Dhia's pick from four reference sites): Inter for text and
+// headings, Geist Mono for [bracket] labels, Instrument Serif italic for the
+// project folders, IBM Plex Sans Arabic for Arabic.
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  variable: "--font-inter",
+  display: "swap",
+})
+const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-geist-mono", display: "swap" })
+const instrumentSerif = Instrument_Serif({ subsets: ["latin", "latin-ext"], weight: ["400"], style: ["normal", "italic"], variable: "--font-instrument", display: "swap" })
+const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["300", "400", "500", "600", "700"], variable: "--font-plex-ar", display: "swap" })
 
 // Result-first fallback description (was a stats-only line). Pages with
 // their own metadata override it.
@@ -166,7 +180,7 @@ export default function RootLayout({
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`scroll-smooth theme-transition ${plexSans.variable} ${plexSerif.variable} ${readex.variable} ${plexMono.variable}`}
+      className={`scroll-smooth theme-transition ${plexSans.variable} ${plexSerif.variable} ${readex.variable} ${plexMono.variable} ${inter.variable} ${geistMono.variable} ${instrumentSerif.variable} ${plexArabic.variable}`}
     >
       <head>
         <link rel="icon" href="/favicon-192.png" sizes="any" />
@@ -272,7 +286,7 @@ export default function RootLayout({
       <body className={cn("antialiased overflow-x-hidden min-w-0 font-body")} style={{ backgroundColor: "hsl(var(--background))", color: "hsl(var(--foreground))" }}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
           // Bumped Oct 1 per Dhia's "make dark mode default, it's better"
           // ask: defaultTheme flipped back to dark (it was briefly light,
@@ -283,7 +297,7 @@ export default function RootLayout({
           // explicitly chose a theme -- so everyone falls back to the new
           // real default (dark) once; the toggle itself still works and
           // persists normally from here on under the new key.
-          storageKey="theme-preference-v3"
+          storageKey="theme-preference-v4"
           enableColorScheme={true}
           themes={["light", "dark"]}
           disableTransitionOnChange={false}
