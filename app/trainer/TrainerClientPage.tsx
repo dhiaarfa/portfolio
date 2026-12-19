@@ -8,7 +8,7 @@
  */
 
 import Image from "next/image"
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import { ArrowRight, Calendar, Gift } from "lucide-react"
 import Navbar from "@/components/navbar-new"
 import Footer from "@/components/footer"

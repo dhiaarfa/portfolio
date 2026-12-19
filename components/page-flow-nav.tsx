@@ -1,7 +1,7 @@
 "use client"
 
 import { useSyncExternalStore } from "react"
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import { usePathname } from "next/navigation"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { navNeighbors } from "@/lib/site-nav-flow"

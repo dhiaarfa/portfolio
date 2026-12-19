@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Calendar, ChevronDown, Gift, Linkedin, Mail, Menu, Search, Sparkles, X } from 'lucide-react'

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import { ArrowUpRight } from "lucide-react"
 import DeviceFrame, { type FrameVariant } from "@/components/ui/device-frame"
 import type { Project } from "@/components/sections/ProjectStack"

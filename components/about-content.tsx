@@ -2,7 +2,7 @@
 
 import type React from "react"
 import Image from "next/image"
-import Link from "next/link"
+import { Link } from "@/components/locale-link"
 import { Calendar, Plus, ArrowUpRight } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { PERSON_NAME, PERSON_LONG_BIO, PERSON_FAQ } from "@/lib/identity"

@@ -1,5 +1,6 @@
 "use client"
 
+import { localizeHref } from "@/components/locale-link"
 import { useState, useRef, useEffect, useCallback, type ReactNode } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { X, Send, Loader2, MessageCircle } from "lucide-react"
@@ -226,7 +227,7 @@ export default function FloatingActions() {
       return
     }
 
-    router.push(nudge.href)
+    router.push(localizeHref(nudge.href, window.location.pathname))
   }
 
   const sendMessage = async (text: string) => {
@@ -291,23 +292,23 @@ export default function FloatingActions() {
 
       {chatOpen && (
         <div
-          className="fixed bottom-20 left-4 md:left-6 z-[70] w-[min(100vw-2rem,380px)] h-[min(62vh,480px)] flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_80px_rgba(0,0,0,0.35)] ring-1 ring-black/10 dark:border-border dark:bg-card dark:ring-white/10"
+          className="fixed bottom-20 left-4 md:left-6 z-[70] w-[min(100vw-2rem,380px)] h-[min(62vh,480px)] flex flex-col overflow-hidden rounded-[18px] border border-[var(--e-line)] bg-[var(--e-card)] shadow-[0_18px_50px_rgba(0,0,0,0.14)] ring-1 ring-black/10 dark:border-border dark:bg-card dark:ring-white/10"
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-label={t("chatTitle")}
         >
-          <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-slate-900 px-4 py-3 text-white dark:border-border">
+          <div className="flex shrink-0 items-center justify-between border-b border-[var(--e-line)] bg-[var(--e-card)] px-4 py-3 text-[var(--e-ink)]">
             <div>
               <p className="text-sm font-semibold">{t("chatTitle")}</p>
               <p className="text-xs opacity-90">{t("chatSubtitle")}</p>
             </div>
-            <button type="button" onClick={() => setChatOpen(false)} className="rounded-lg p-1.5 hover:bg-white/20" aria-label={t("chatClose")}>
+            <button type="button" onClick={() => setChatOpen(false)} className="rounded-lg p-1.5 hover:bg-black/5 dark:hover:bg-white/10" aria-label={t("chatClose")}>
               <X className="h-5 w-5" />
             </button>
           </div>
           <div
             ref={listRef}
-            className="flex-1 space-y-3 overflow-y-auto bg-slate-100 p-4 text-[15px] dark:bg-background"
+            className="flex-1 space-y-3 overflow-y-auto bg-[var(--e-bg)] p-4 text-[15px]"
           >
             {messages.map((m, i) => (
               <div
@@ -361,7 +362,7 @@ export default function FloatingActions() {
               className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[15px] text-slate-900 focus:outline-none focus:ring-2 focus:ring-accent/40 dark:border-border dark:bg-muted dark:text-white"
               disabled={loading}
             />
-            <button type="submit" disabled={loading || !input.trim()} className="rounded-xl bg-accent p-2.5 text-white disabled:opacity-50" aria-label={t("chatSend")}>
+            <button type="submit" disabled={loading || !input.trim()} className="rounded-full bg-accent p-2.5 text-white disabled:opacity-50" aria-label={t("chatSend")}>
               <Send className="h-5 w-5" />
             </button>
           </form>

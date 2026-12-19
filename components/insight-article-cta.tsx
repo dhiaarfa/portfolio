@@ -1,6 +1,6 @@
 "use client"
 
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import type { InsightArticleMeta } from "@/lib/insights"
 import { siteConfig } from "@/lib/site-config"
 import { useLanguage } from "@/components/language-provider"

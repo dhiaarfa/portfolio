@@ -1605,3 +1605,16 @@ html main .he-hi, html main .he-legend, html main .he-small, html main .he-greet
 /* Dark mode: text on the tinted quote cards stays readable */
 .dark :is(.block-sand, .block-sky, .block-lime) :is(.muted, figcaption, figcaption span) { color: #d6d4cc !important; }
 html:not(.dark) .text-green-700 { color: #00702e; }
+/* Look E for the leftover old-green UI (search highlight, menu active line, chat, skip link): ink fills, lime only as a hint */
+html .bg-accent { background-color: #111110 !important; color: #fff; }
+html.dark .bg-accent { background-color: #c8ff3d !important; color: #111110 !important; }
+html.dark .bg-accent * { color: #111110; }
+.bg-accent-subtle { background-color: color-mix(in oklab, var(--e-ink) 6%, transparent) !important; }
+:root { --ring: 80 100% 24%; }
+.dark { --ring: 77 100% 62%; }
+/* Laptop widths with long French or Arabic labels: tighter links so the pill never covers the name or the search button */
+.nl-name { flex-shrink: 0; }
+@media (min-width: 1280px) and (max-width: 1599px) {
+  html .nl-nav .nl-link { padding-inline: 9px !important; font-size: 13.5px !important; }
+  html[lang="fr"] .nl-cta, html[lang="ar"] .nl-cta { padding-inline: 14px !important; font-size: 13.5px !important; }
+}

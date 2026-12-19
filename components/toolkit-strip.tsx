@@ -1,6 +1,6 @@
 "use client"
 
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import { ArrowRight } from "lucide-react"
 import BrandIcon from "@/lib/brand-icon"
 import { useLanguage } from "@/components/language-provider"

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import { PenTool, GraduationCap, Code2, ArrowRight, Calendar } from "lucide-react"
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import { siteConfig } from "@/lib/site-config"
 import { useLanguage } from "@/components/language-provider"
 import { FadeUp } from "@/components/ui/motion"

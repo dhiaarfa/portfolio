@@ -8,7 +8,7 @@
  * and the journey. Styles: app/styles/e-designer.css (.ed-).
  */
 
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import Image from "next/image"
 import { ArrowRight, Gift } from "lucide-react"
 import { designExperience, certifications as profileCertifications, localizedExperience, localizedCertification } from "@/lib/profile"

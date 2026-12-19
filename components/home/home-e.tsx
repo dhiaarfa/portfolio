@@ -10,7 +10,7 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import { ArrowRight, Calendar } from "lucide-react"
 import { siteConfig } from "@/lib/site-config"
 import { AnimatedNumber } from "@/components/ui/animated-number"

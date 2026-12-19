@@ -9,7 +9,7 @@
  */
 
 import { useState, type CSSProperties } from "react"
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import Navbar from "@/components/navbar-new"
 import Footer from "@/components/footer"
 import Image from "next/image"

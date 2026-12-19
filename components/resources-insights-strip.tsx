@@ -1,6 +1,6 @@
 "use client"
 
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { publishedInsightArticles, type InsightCategory } from "@/lib/insights"

@@ -27,7 +27,9 @@ export function LanguageToggle() {
     const target = pathname ? getLocalizedPath(pathname, next) : null
     setLanguage(next)
     if (target && target !== pathname) {
-      router.push(target)
+      // keep the section the visitor was reading (#offers, #contact...)
+      const hash = typeof window !== "undefined" ? window.location.hash : ""
+      router.push(target + hash)
     }
   }
 

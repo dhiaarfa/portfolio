@@ -1,8 +1,10 @@
 "use client"
 
+import { useEffect } from "react"
+
 import type React from "react"
 import Image from "next/image"
-import { Link } from "next-view-transitions"
+import { Link, localizeHref } from "@/components/locale-link"
 import { ArrowRight } from "lucide-react"
 import Navbar from "@/components/navbar-new"
 import Footer from "@/components/footer"
@@ -19,7 +21,14 @@ const STRAYS = [
 ] as const
 
 export default function NotFound() {
-  const { t } = useLanguage()
+  const { t, language, setLanguage } = useLanguage()
+  // A missing /fr/... or /ar/... page answers in that language (the root 404 has no locale of its own).
+  useEffect(() => {
+    const m = window.location.pathname.match(/^\/(fr|ar)(\/|$)/)
+    if (m && m[1] !== language) setLanguage(m[1] as "fr" | "ar")
+  }, [language, setLanguage])
+  // the 404 has no language twin, so its links get the shown language explicitly
+  const lp = (h: string) => (language === "en" ? h : localizeHref(h, `/${language}`))
   const places = [
     ["/designer", t("notFoundDesignLabel")],
     ["/trainer", t("notFoundTrainingLabel")],
@@ -46,7 +55,7 @@ export default function NotFound() {
             <ul className="ep-404-places">
               {places.map(([href, label], k) => (
                 <li key={href}>
-                  <Link href={href}>
+                  <Link href={lp(href)}>
                     <span className="ep-mono">({String(k + 1).padStart(2, "0")})</span>
                     {label}
                     <ArrowRight className="ep-404-arr" aria-hidden />
@@ -56,13 +65,13 @@ export default function NotFound() {
             </ul>
 
             <div className="he-btns ep-404-btns">
-              <Link href="/" className="he-pill">
+              <Link href={lp("/")} className="he-pill">
                 {t("notFoundGoHome")}
               </Link>
-              <Link href="/freebies" className="he-pill he-ghost">
+              <Link href={lp("/freebies")} className="he-pill he-ghost">
                 {t("notFoundFreeResources")}
               </Link>
-              <Link href="/#contact" className="he-pill he-ghost">
+              <Link href={lp("/#contact")} className="he-pill he-ghost">
                 {t("contact")}
               </Link>
             </div>

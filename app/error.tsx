@@ -1,6 +1,6 @@
 'use client'
 
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import { useEffect } from 'react'
 
 export default function Error({

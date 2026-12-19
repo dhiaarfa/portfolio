@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import Image from "next/image"
 import { Mail, Linkedin, Instagram, Calendar, Github, Check, ArrowRight } from "lucide-react"
 import { BasedInTunisia } from "@/components/based-in-tunisia"

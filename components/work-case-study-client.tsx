@@ -1,6 +1,6 @@
 "use client"
 
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import Image from "next/image"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import Navbar from "@/components/navbar-new"

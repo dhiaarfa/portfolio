@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import { useEffect, useRef, useState } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { homeCopy } from "@/lib/i18n/home-d"

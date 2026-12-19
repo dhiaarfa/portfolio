@@ -1,6 +1,6 @@
 "use client"
 
-import { Link } from "next-view-transitions"
+import { Link } from "@/components/locale-link"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { headingId, nodeText } from "@/lib/heading-id"
