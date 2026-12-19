@@ -501,7 +501,7 @@ html.custom-cursor-active * {
      (not at the very end) so Arabic glyphs -- which Inter doesn't have --
      still resolve to IBM Plex Sans Arabic's design instead of falling through to a
      generic system font; Latin text is unaffected since Inter covers it. */
-  --font-sans: var(--font-plex-sans), var(--font-arabic), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   /* These wrap the raw "H S% L%" triplets below in hsl(...) so the Tailwind
      utilities generated from them (bg-popover, bg-card, bg-background,
      text-foreground, border-border, and every shadcn primitive built on
@@ -611,7 +611,7 @@ html.custom-cursor-active * {
      Arabic face follows it in the stack, so /ar headings are unaffected. */
   h1,
   h2 {
-    font-family: var(--font-plex-serif), var(--font-arabic), Georgia, "Times New Roman", serif;
+    font-family: var(--font-sans);
   }
 
   /* Coherent default weight per heading level — a plain <h1>/<h2>/<h3> with
@@ -655,7 +655,7 @@ html.custom-cursor-active * {
    block above), so these three just point at the shared token now --
    General Sans is gone from the codebase entirely as of Sep 30. */
 .font-display {
-  font-family: var(--font-plex-serif), var(--font-arabic), Georgia, "Times New Roman", serif;
+  font-family: var(--font-sans);
   letter-spacing: 0;
 }
 
@@ -813,7 +813,7 @@ html.custom-cursor-active * {
    different family, and no explicit weight) is very likely what read as
    "fonts not coherent" between sections. */
 .font-serif {
-  font-family: var(--font-plex-serif), var(--font-arabic), Georgia, "Times New Roman", serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   letter-spacing: 0.005em;
 }
@@ -841,7 +841,7 @@ html.custom-cursor-active * {
    and visibly inflated the whole hero section. Same family/weight, smaller
    scale and slightly looser leading so a full sentence reads comfortably. */
 .h1-hero-tagline {
-  font-family: var(--font-plex-serif), var(--font-arabic), Georgia, serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: -0.005em;
   line-height: 1.12;
@@ -1053,14 +1053,14 @@ select {
    Unlayered so it wins over per-component size utilities. Headings used as
    small labels (text-xs / text-sm / text-base) are left alone. */
 main h1 {
-  font-family: var(--font-plex-serif), var(--font-arabic), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-weight: 600 !important;
   font-size: clamp(2rem, 3.6vw, 2.875rem) !important;
   line-height: 1.12 !important;
   letter-spacing: -0.01em !important;
 }
 main h2:not([class*="text-xs"]):not([class*="text-sm"]):not([class*="text-base"]) {
-  font-family: var(--font-plex-serif), var(--font-arabic), Georgia, serif !important;
+  font-family: var(--font-sans) !important;
   font-weight: 600 !important;
   font-size: clamp(1.5rem, 2.6vw, 2.125rem) !important;
   line-height: 1.2 !important;
@@ -1173,8 +1173,8 @@ html:not(.dark) body { background-color: #faf6e3 !important; }
    emoji used as icons. Unlayered and late so it wins over older rules.
    ========================================================================== */
 :root {
-  --font-sans: var(--font-readex), "Readex Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-arabic: var(--font-readex), "Readex Pro";
+  --font-sans: var(--font-plex-ar), "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: var(--font-plex-ar), "IBM Plex Sans Arabic";
   --nl-ink: #121410;
   --nl-ink-2: #1b1d18;
   --nl-chalk: #eeeadf;
@@ -1203,7 +1203,7 @@ html main h1, html main h2:not([class*="text-xs"]):not([class*="text-sm"]):not([
 }
 html[dir="rtl"] main h1, html[dir="rtl"] main h2 { letter-spacing: 0 !important; line-height: 1.35 !important; }
 .font-display, .font-accent-italic { font-family: var(--font-sans) !important; font-style: normal !important; }
-.hd-meta, .nl-mono { font: 400 13px/1.45 var(--font-plex-mono), ui-monospace, monospace; }
+.hd-meta, .nl-mono { font: 400 13px/1.45 var(--e-mono); }
 [dir="rtl"] .hd-meta { font-family: var(--font-sans); font-size: 14px; }
 .hd-dot { display: inline-block; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--nl-lime); margin-inline-end: 10px; vertical-align: 1px; box-shadow: 0 0 0 4px rgba(200, 255, 61, .16); }
 
@@ -1428,9 +1428,10 @@ html:not(.dark) .text-amber-600 { color: #8f4500; }
    Arabic for Arabic. Unlayered and last so it wins over older rules.
    ========================================================================== */
 :root {
+  --font-plex-ar: "IBM Plex Sans Arabic";
   --font-sans: var(--font-inter), Inter, var(--font-plex-ar), "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-arabic: var(--font-plex-ar), "IBM Plex Sans Arabic";
-  --e-bg: #f5f4f1; --e-card: #fbfaf8; --e-ink: #111110; --e-grey: #6d6c67; --e-grey-2: #8a8984;
+  --e-bg: #f5f4f1; --e-card: #fbfaf8; --e-ink: #111110; --e-grey: #6d6c67; --e-grey-2: #6f6e69;
   --e-line: #e4e2dc; --e-lime: #c8ff3d; --e-lime-d: #557a00;
   --e-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
   --e-serif: var(--font-instrument), "Instrument Serif", Georgia, serif;
@@ -1596,3 +1597,11 @@ html main .he-hi, html main .he-legend, html main .he-small, html main .he-greet
 .he-obj { animation: he-float calc(6.5s + var(--i, 0) * .9s) ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.3s); }
 @media (prefers-reduced-motion: reduce) { .he-obj { animation: none; } }
 .he-app { border-radius: 22%; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .2)); }
+/* Phones: the name chip, theme, language and menu buttons only; every page link lives in the menu */
+@media (max-width: 640px) {
+  .nl-short { display: none !important; }
+  .nl-name { font-size: 13px !important; padding-inline-end: 12px; }
+}
+/* Dark mode: text on the tinted quote cards stays readable */
+.dark :is(.block-sand, .block-sky, .block-lime) :is(.muted, figcaption, figcaption span) { color: #d6d4cc !important; }
+html:not(.dark) .text-green-700 { color: #00702e; }

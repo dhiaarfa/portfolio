@@ -50,7 +50,7 @@ html main .et-sub:not(#_) { margin-top: 20px; max-width: 54ch; font-size: 16px !
 [dir="rtl"] .et-p1 { left: auto; right: 20%; } [dir="rtl"] .et-p2 { left: auto; right: 47%; }
 .et-obj { position: absolute; z-index: 3; left: var(--x); top: var(--y); width: min(calc(var(--w) * 1px), calc(var(--w) * .0694vw)); height: auto; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .18)); animation: he-float calc(6.5s + var(--i, 0) * .9s) ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.3s); }
 .et-tag { position: absolute; z-index: 4; left: var(--x, 0); font: 400 12px/1 var(--e-mono); color: var(--e-grey-2); }
-.et-p1 > .et-tag { top: auto; bottom: 12px; left: 12px; color: #8a8984; }
+.et-p1 > .et-tag { top: auto; bottom: 12px; left: 12px; color: #5f5e59; }
 [dir="rtl"] .et-p1 > .et-tag { left: auto; right: 12px; }
 html main .et-legend:not(#_) { position: absolute; inset-inline: 0; bottom: 0; text-align: center; font: 400 11px/1.8 var(--e-mono) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--e-grey); }
 html[dir="rtl"] main .et-legend:not(#_) { font-family: var(--font-plex-ar) !important; font-size: 13px !important; letter-spacing: 0; text-transform: none; }
@@ -169,7 +169,7 @@ html main .et-phases p:not(#_) { margin-top: 6px; font-size: 13.5px !important; 
 html main .et-phases p.et-ex:not(#_) { font: italic 400 16px/1.35 var(--e-serif) !important; color: #e4e3dd; }
 html[dir="rtl"] main .et-phases p.et-ex:not(#_) { font-family: var(--font-plex-ar) !important; font-style: normal; font-size: 14px !important; }
 .et-phases .et-mono { display: block; margin-top: 14px; }
-html main .et-kolb .et-note:not(#_) { margin-top: 24px; font-size: 13px !important; color: #8a8984; }
+html main .et-kolb .et-note:not(#_) { margin-top: 24px; font-size: 13px !important; color: #a9a8a2; }
 .et-fw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 28px; }
 .et-fw > div { border-top: 1px solid var(--e-line); padding-top: 16px; }
 html main .et-fw h4:not(#_) { margin-top: 8px; font-size: 15px !important; font-weight: 600; white-space: pre-line; line-height: 1.35 !important; }
@@ -271,3 +271,5 @@ html[dir="rtl"] main .et-case blockquote:not(#_) { font-family: var(--font-plex-
   .et-case dl > div { grid-template-columns: 1fr; }
   .et-sec { padding-top: 64px; }
 }
+/* small labels on the dark bands stay readable */
+html main .et-nums .et-mono:not(#_), html main .et-kolb .et-mono:not(#_) { color: #a9a8a2; }

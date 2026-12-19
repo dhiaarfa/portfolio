@@ -117,7 +117,7 @@ export default function Footer({ variant }: FooterProps = {}) {
             <div className="relative w-8 h-8 rounded-xl overflow-hidden shrink-0 ring-1 ring-border">
               <Image src="/images/photos/dhia-main.png" alt="" fill className="object-cover" aria-hidden />
             </div>
-            <span className="font-display font-bold text-foreground text-sm">{language === "ar" ? "ضياء" : "Dhia"}</span>
+            <span className="font-display font-bold text-foreground text-sm">{language === "ar" ? "محمد ضياء عرفة" : "Mohamed Dhia Arfa"}</span>
           </div>
           <p className="text-muted-foreground text-xs leading-relaxed mb-5">
             {t("footerDesc")}

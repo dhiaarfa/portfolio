@@ -10,7 +10,7 @@ import "./styles/e-trainer.css"
 import "./styles/e-pages.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/components/language-provider"
-import { IBM_Plex_Sans, IBM_Plex_Serif, Readex_Pro, IBM_Plex_Mono, Inter, Geist_Mono, Instrument_Serif, IBM_Plex_Sans_Arabic } from "next/font/google"
+import { Inter, Geist_Mono, Instrument_Serif } from "next/font/google"
 import { cn } from "@/lib/utils"
 import { formatStat } from "@/lib/profile"
 import { DEFAULT_OG_IMAGE } from "@/lib/page-metadata"
@@ -26,60 +26,26 @@ import { ViewTransitions } from "next-view-transitions"
 // see globals.css for the --font-sans token this feeds). An Arabic face stays for
 // Arabic, since Inter has no Arabic glyphs; Quicksand/Fraunces stay as
 // deliberate decorative accents on specific hero elements, untouched.
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plex-sans",
-  display: "swap",
-})
+
 
 // Arabic (IBM Plex Sans Arabic, chosen Oct 2026 as the closest
 // open-licensed match to Thmanyah) is self-hosted via @font-face in
 // globals.css, not next/font, so it can be preloaded on /ar pages only.
 
-// Oct 2026: moved from a render-blocking Google Fonts <link> in <head> to
-// next/font (self-hosted, no runtime request, no layout shift), matching
-// Inter and the Arabic font above. Used only by .font-accent-italic in globals.css.
-// Nov 2026 audit: Inter + an italic Fraunces accent is the stock pairing of
-// generated sites. IBM Plex Sans/Serif share one design with the IBM Plex
-// Sans Arabic already used on /ar, so all three languages read as one voice.
-const plexSerif = IBM_Plex_Serif({
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600"],
-  variable: "--font-plex-serif",
-  display: "swap",
-})
-
-// Dec 2026 new look: Readex Pro draws Latin and Arabic as one family, so
-// "Dhia Arfa" and "ضياء عرفة" share one texture; Plex Mono carries small
-// details (clock, years, credits). Plex Sans/Serif stay loaded for pages
-// that still use them.
-const readex = Readex_Pro({
-  subsets: ["latin", "latin-ext", "arabic"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-readex",
-  display: "swap",
-})
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap",
-})
-
 // Dec 2026 look E (Dhia's pick from four reference sites): Inter for text and
 // headings, Geist Mono for [bracket] labels, Instrument Serif italic for the
 // project folders, IBM Plex Sans Arabic for Arabic.
+// Speed (19 Dec): latin only and no optical-size axis, so Inter is two small
+// files instead of eight; the old Plex/Readex families are gone, and Arabic
+// comes from the self-hosted IBM Plex Sans Arabic files in globals.css.
 const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  axes: ["opsz"],
+  subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--font-inter",
   display: "swap",
 })
-const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-geist-mono", display: "swap" })
-const instrumentSerif = Instrument_Serif({ subsets: ["latin", "latin-ext"], weight: ["400"], style: ["normal", "italic"], variable: "--font-instrument", display: "swap" })
-const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["300", "400", "500", "600", "700"], variable: "--font-plex-ar", display: "swap" })
+const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-geist-mono", display: "swap", preload: false })
+const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: ["400"], style: ["normal", "italic"], variable: "--font-instrument", display: "swap", preload: false })
 
 // Result-first fallback description (was a stats-only line). Pages with
 // their own metadata override it.
@@ -185,7 +151,7 @@ export default function RootLayout({
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`scroll-smooth theme-transition ${plexSans.variable} ${plexSerif.variable} ${readex.variable} ${plexMono.variable} ${inter.variable} ${geistMono.variable} ${instrumentSerif.variable} ${plexArabic.variable}`}
+      className={`scroll-smooth theme-transition ${inter.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
     >
       <head>
         <link rel="icon" href="/favicon-192.png" sizes="any" />

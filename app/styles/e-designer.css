@@ -193,3 +193,4 @@ html main .ed-li-s { font-size: 13.5px !important; color: var(--e-grey); margin-
   .ed-price { grid-column: auto; }
   .ed-steps li { grid-template-columns: 40px 1fr; gap: 12px; }
 }
+.ed-chip[aria-pressed="true"] span { color: inherit; opacity: .75; }

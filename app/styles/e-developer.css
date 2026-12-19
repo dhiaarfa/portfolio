@@ -82,7 +82,7 @@ html main .ev-sub:not(#_) { margin: 22px 0 28px; max-width: 46ch; font-size: 17p
 .ev-phone-lg .ev-phone-in { border-radius: 20px; }
 .ev-shot:hover .ev-phone-lg { transform: translateY(-6px); }
 .ev-toggle { position: absolute; z-index: 2; top: 14px; inset-inline-start: 14px; display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .72); }
-.ev-toggle button { padding: 5px 12px; border-radius: 999px; font: 400 11px/1.2 var(--e-mono); letter-spacing: .04em; text-transform: uppercase; color: #6d6c67; transition: background .2s, color .2s; }
+.ev-toggle button { padding: 5px 12px; border-radius: 999px; font: 400 11px/1.2 var(--e-mono); letter-spacing: .04em; text-transform: uppercase; color: #44433f; transition: background .2s, color .2s; }
 [dir="rtl"] .ev-toggle button { font-family: var(--font-plex-ar); font-size: 12px; text-transform: none; letter-spacing: 0; }
 .ev-toggle button[aria-pressed="true"] { background: #111110; color: #fff; }
 .ev-view { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: #111110; color: #fff; font: 400 11px/1.2 var(--e-mono); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity .25s; pointer-events: none; }
