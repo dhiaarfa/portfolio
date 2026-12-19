@@ -169,15 +169,6 @@ export default function Navbar() {
           controls column could shrink below its content, so in French (longer
           labels) the search/CV/email buttons slid over "Articles" at
           1280-1600px. */}
-      {basePath === '/' && (
-        <div className="nl-marq" aria-hidden="true">
-          <div>{[0, 1].map((k) =>
-            ["Brand identity", "Youth training", "Next.js sites", "UI/UX", "Workshops", "Motion", "Arabic · French · English", "Print", "Web apps", "Facilitation"].map((w) => (
-              <span key={`${k}-${w}`}>{w}</span>
-            ))
-          )}</div>
-        </div>
-      )}
       <div className="nl-bar max-w-[100rem] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 flex items-center justify-between gap-2 xl:grid xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-3">
 
           <motion.div

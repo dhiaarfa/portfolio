@@ -36,14 +36,22 @@ function useTunisTime(language: string) {
 }
 
 /* name, left, top, rotation, width (px) on desktop; left, top on phones */
+// [file, x, y, rotation, width at 1440px, phone x, phone y]
 const OBJECTS = [
-  ["camera-polaroid", "5%", "13%", "-6deg", 210, "3%", "5%"],
-  ["football", "12%", "68%", "0deg", 150, "30%", "73%"],
-  ["clapper", "71%", "5%", "6deg", 180, "40%", "1%"],
-  ["filmstrip", "86%", "30%", "-4deg", 120, "57%", "70%"],
-  ["pantone", "3%", "44%", "-8deg", 190, "2%", "72%"],
-  ["mic", "73%", "71%", "-10deg", 200, "74%", "3%"],
-  ["headphones", "23%", "1%", "8deg", 170, "76%", "75%"],
+  ["camera-polaroid", "4%", "12%", "-6deg", 236, "2%", "4%"],
+  ["football", "14%", "70%", "0deg", 124, "30%", "74%"],
+  ["clapper", "71%", "4%", "6deg", 196, "39%", "0%"],
+  ["filmstrip", "87%", "31%", "-4deg", 104, "58%", "71%"],
+  ["pantone", "4%", "45%", "-8deg", 166, "1%", "72%"],
+  ["mic", "73%", "70%", "-10deg", 214, "75%", "2%"],
+  ["headphones", "24%", "2%", "8deg", 150, "77%", "76%"],
+] as const
+
+// Tools Mohamed works with: small app tiles among the objects, no numbered tag
+const APPS = [
+  ["app-ps", "60%", "6%", "7deg", 66, "10%", "19%"],
+  ["app-ai", "39%", "9%", "-9deg", 50, "47%", "22%"],
+  ["app-claude", "91%", "56%", "10deg", 58, "82%", "18%"],
 ] as const
 
 const LEGEND: Record<string, string[]> = {
@@ -139,10 +147,23 @@ export default function HomeE() {
                 width={640}
                 height={640}
                 sizes="200px"
-                style={{ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my, ["--w" as string]: `${w}px`, ["--i" as string]: i, rotate: r }}
+                style={{ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my, ["--w" as string]: w, ["--i" as string]: i, rotate: r }}
               />
               <span className="he-tag" style={{ left: x, top: `calc(${y} - 20px)` }}>(0{i + 2})</span>
             </span>
+          ))}
+          {APPS.map(([src, x, y, r, w, mx, my], i) => (
+            <Image
+              key={src}
+              aria-hidden
+              className="he-obj he-app"
+              src={`/img/e/${src}.webp`}
+              alt=""
+              width={256}
+              height={256}
+              sizes="70px"
+              style={{ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my, ["--w" as string]: w, ["--i" as string]: i + 7, rotate: r }}
+            />
           ))}
           <p className="he-legend" aria-hidden>{legend.map((l, i) => `(0${i + 1}) ${l}`).join(" / ")}</p>
         </div>

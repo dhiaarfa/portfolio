@@ -1444,15 +1444,8 @@ html[dir="rtl"] main h1, html[dir="rtl"] main h2 { letter-spacing: 0 !important;
 
 /* Floating pill menu bar */
 .nl-header, .nl-header.is-solid { background: transparent !important; border: 0 !important; backdrop-filter: none !important; padding-block: 0 !important; color: var(--e-ink) !important; }
-.nl-marq { overflow: hidden; white-space: nowrap; background: #fbf3c9; border-bottom: 1px solid #efe6b4; transition: margin .3s var(--nl-ease); }
-.nl-marq > div { display: inline-block; padding: 7px 0; font: 400 12px/1 var(--e-mono); letter-spacing: .12em; text-transform: uppercase; color: #6b6440; animation: e-mq 50s linear infinite; }
-.nl-marq span { margin-inline: 22px; }
-.nl-marq span::after { content: "✿"; margin-inline-start: 44px; color: #b3a75f; }
-.nl-header.is-solid .nl-marq { margin-top: -30px; }
 @keyframes e-mq { to { transform: translateX(-50%); } }
-[dir="rtl"] .nl-marq > div { animation-name: e-mqr; }
 @keyframes e-mqr { to { transform: translateX(50%); } }
-@media (prefers-reduced-motion: reduce) { .nl-marq > div { animation: none; } }
 .nl-bar { max-width: 1120px !important; width: calc(100% - 24px) !important; margin: 12px auto 0 !important; padding: 5px !important; border-radius: 999px; background: color-mix(in oklab, #ecebe7 84%, transparent); backdrop-filter: blur(14px); border: 1px solid #e1dfd9; box-shadow: 0 1px 0 #fff inset, 0 6px 20px rgba(0, 0, 0, .05); }
 .dark .nl-bar { background: color-mix(in oklab, #1d1d1b 86%, transparent); border-color: #2c2c29; box-shadow: none; }
 .nl-name { display: inline-flex; align-items: center; gap: 9px; background: #fff; border-radius: 999px; padding: 5px 14px 5px 5px; font-size: 14px !important; font-weight: 500 !important; color: #111110 !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
@@ -1492,7 +1485,7 @@ body:has(.hd) .nl-header:not(.is-solid), body:has(.rh) .nl-header:not(.is-solid)
 .he-sel i { position: absolute; width: 8px; height: 8px; background: #111; border: 1.5px solid var(--e-lime); }
 .he-sel i:nth-child(1) { top: -5px; left: -5px; } .he-sel i:nth-child(2) { top: -5px; right: -5px; } .he-sel i:nth-child(3) { bottom: -5px; left: -5px; } .he-sel i:nth-child(4) { bottom: -5px; right: -5px; }
 .he-cursor { position: absolute; right: -26px; bottom: -24px; width: 26px; }
-.he-obj { position: absolute; left: var(--x); top: var(--y); width: min(var(--w), 13vw); height: auto; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .18)); transition: transform .5s var(--nl-ease); }
+.he-obj { position: absolute; left: var(--x); top: var(--y); width: min(calc(var(--w) * 1px), calc(var(--w) * .0694vw)); height: auto; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .18)); transition: transform .5s var(--nl-ease); }
 .he-obj:hover { transform: translateY(-6px) rotate(-4deg); }
 [dir="rtl"] .he-obj, [dir="rtl"] .he-tag { left: auto; right: var(--x); }
 .he-tag { position: absolute; font: 400 12px/1 var(--e-mono); color: var(--e-grey-2); }
@@ -1560,9 +1553,8 @@ html main .he-h2 { font-weight: 300 !important; font-size: clamp(28px, 3vw, 42px
   .he-top { padding-top: 104px; }
   .he-desk { height: 740px; min-height: 0; }
   .he-lap { width: 90vw; top: 46%; }
-  .he-obj { width: 74px; left: var(--mx); top: calc(var(--my) - 2%); }
+  .he-obj { width: calc(var(--w) * .52px); left: var(--mx); top: calc(var(--my) - 2%); }
   [dir="rtl"] .he-obj { left: auto; right: var(--mx); }
-  .he-obj[src*="filmstrip"] { width: 46px; }
   .he-tag { display: none; }
   .he-state { grid-template-columns: 1fr; gap: 20px; padding-top: 40px; }
   .he-nums { grid-template-columns: 1fr 1fr; padding: 40px 24px 28px; row-gap: 28px; }
@@ -1603,3 +1595,4 @@ html main .he-hi, html main .he-legend, html main .he-small, html main .he-greet
 @keyframes he-float { 0%, 100% { translate: 0 0; } 33% { translate: 3px -9px; } 66% { translate: -3px -4px; } }
 .he-obj { animation: he-float calc(6.5s + var(--i, 0) * .9s) ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.3s); }
 @media (prefers-reduced-motion: reduce) { .he-obj { animation: none; } }
+.he-app { border-radius: 22%; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .2)); }
