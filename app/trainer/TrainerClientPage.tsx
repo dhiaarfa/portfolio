@@ -1,11 +1,16 @@
 "use client"
 
+/**
+ * /trainer in look E (Dec 2026): light hero with Mohamed's facilitation
+ * photo as a printed polaroid and his things floating around it, then the
+ * page's own sections restyled as editorial rows (see app/styles/e-trainer.css).
+ * Every sentence is the live page's copy; only the layout changed.
+ */
+
 import Image from "next/image"
 import { Link } from "next-view-transitions"
-import { motion } from "framer-motion"
-import { Calendar, Gift } from "lucide-react"
+import { ArrowRight, Calendar, Gift } from "lucide-react"
 import Navbar from "@/components/navbar-new"
-import RoleHero from "@/components/role-hero"
 import Footer from "@/components/footer"
 import ContactForm from "@/components/contact-form"
 import TrainingMethodologySection from "@/components/training-methodology-section"
@@ -31,95 +36,111 @@ const SECTION_INDEX = [
   { id: "contact-form", labelKey: "secContact" },
 ]
 
-// One real photo per timeline era (Dhia's own event/training photos,
-// already used elsewhere on the site), for the compact photo-led timeline
-// below -- purely illustrative of that period, not a claim about the exact
-// event named in the milestone's title.
-// One consistent portrait (the site's own icon photo) for every node instead
-// of a different, unrelated photo per year -- per Dhia's "irrelevant photos,
-// just use my website icon photo portrait for all instead" request.
-const milestonePhotos: Record<string, string> = {
-  "2019": "/images/photos/dhia-main.png",
-  "2022": "/images/photos/dhia-main.png",
-  "2024": "/images/photos/dhia-main.png",
-  "2025": "/images/photos/dhia-main.png",
-  "2026": "/images/photos/dhia-main.png",
+// Objects around the photo: [file, x, y, rotation, width at 1440, phone x, phone y]
+const OBJECTS = [
+  ["headphones", "2%", "3%", "8deg", 150, "0%", "0%"],
+  ["mic", "79%", "40%", "-10deg", 190, "72%", "36%"],
+  ["clapper", "0%", "60%", "-6deg", 178, "0%", "62%"],
+  ["football", "63%", "73%", "0deg", 116, "66%", "74%"],
+] as const
+
+const LEGEND: Record<string, string[]> = {
+  en: ["Photo", "Headphones", "Microphone", "Clapper board", "Football"],
+  fr: ["Photo", "Casque", "Micro", "Clap", "Ballon"],
+  ar: ["صورة", "سمّاعات", "ميكروفون", "لوح التصوير", "كرة القدم"],
 }
+
+// One consistent portrait (the site's own icon photo) for every year, per
+// Dhia's "just use my website icon photo portrait for all instead" request.
+const PORTRAIT = "/images/photos/dhia-main.png"
 
 export default function TrainerClientPage() {
   const { t, language } = useLanguage()
+  const legend = LEGEND[language] ?? LEGEND.en
+
+  // First part of the headline in ink, the rest after the last comma in grey.
+  const headline = t("trainerHeroHeadline")
+  const cut = Math.max(headline.lastIndexOf(","), headline.lastIndexOf("،"))
+  const lead = cut > 0 ? headline.slice(0, cut + 1) : headline
+  const rest = cut > 0 ? headline.slice(cut + 1) : ""
 
   return (
-    <div className="w-full min-h-screen bg-background">
+    <div className="w-full min-h-screen">
       <Navbar />
       <SectionIndex items={SECTION_INDEX} />
 
-      <main id="main-content" className="w-full pt-0">
-        {/* 1. Hero, who + outcome + dual CTAs */}
-        <RoleHero
-          variant="background"
-          media={
-            <>
-              <Image
-                src="/images/photos/dhia-trainer-hero.png"
-                alt="Dhia facilitating a youth training workshop"
-                fill
-                className="object-cover object-top"
-                priority
-                sizes="100vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#1C1C1C]/70 to-[#1C1C1C]/20" />
-            </>
-          }
-        >
-            <p className="label text-green-400 mb-4">{t("trainerHeroTitle")}</p>
-            <h1 className="h1-hero-tagline text-white mb-4 max-w-3xl">
-              {t("trainerHeroHeadline")}
+      <main id="main-content" className="et w-full pt-0">
+        {/* 1. Hero: who + outcome + CTAs, beside a printed photo on the desk */}
+        <section className="et-wrap et-top" aria-labelledby="et-h1">
+          <div>
+            <p className="et-hi"><span className="et-dot" aria-hidden />{t("trainerHeroTitle")}</p>
+            <h1 id="et-h1" className="et-h1">
+              <b>{lead}</b>{rest && <span>{rest}</span>}
             </h1>
-            <p className="text-slate-300 text-[17px] max-w-2xl leading-relaxed mb-8">
-              {formatStat("participantsTrained")} {t("trainerHeroSubtitleRest")}
-            </p>
-            {/* Oct 2026: a 4-number stats row used to sit here, repeating
-                the exact figures the "Measurable results" rings show (with
-                more detail) one section below. The subtitle above already
-                leads with the participant count, so the hero now goes
-                straight from claim to booking. */}
-            <div className="flex flex-wrap gap-3">
-              <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="btn-green inline-flex items-center gap-2">
-                <Calendar className="h-4 w-4" />
+            <p className="et-sub"><b>{formatStat("participantsTrained")}</b> {t("trainerHeroSubtitleRest")}</p>
+            <div className="et-btns">
+              <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="et-pill">
+                <Calendar className="h-4 w-4" aria-hidden />
                 {t("trainerBtnBookWorkshop")}
               </a>
-              <Link
-                href="/freebies?category=training"
-                className="inline-flex items-center gap-2 rounded-[14px] border border-white/25 px-6 py-3 font-medium text-white transition-all hover:border-white/50 hover:bg-white/5"
-              >
-                <Gift className="h-4 w-4" />
+              <Link href="/freebies?category=training" className="et-pill et-ghost">
+                <Gift className="h-4 w-4" aria-hidden />
                 {t("trainerBtnFreeResources")}
               </Link>
-              <a
-                href="#training-portfolio"
-                className="inline-flex items-center rounded-[14px] border border-white/15 px-6 py-3 text-sm font-medium text-slate-300 transition-all hover:border-white/40 hover:text-white"
-              >
+              <a href="#training-portfolio" className="et-pill et-ghost et-quiet">
                 {t("trainerBtnViewPortfolio")}
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
               </a>
             </div>
-        </RoleHero>
+          </div>
+
+          <div className="et-desk">
+            <span className="et-print et-p2" aria-hidden>
+              <span className="et-ph">
+                <Image src="/images/trainer/moment-workshop.jpg" alt="" fill sizes="(max-width: 760px) 38vw, 200px" className="object-[50%_20%]" />
+              </span>
+            </span>
+            <figure className="et-print et-p1">
+              <span className="et-tag" aria-hidden>(01)</span>
+              <span className="et-ph">
+                <Image
+                  src="/images/photos/dhia-facilitating-board.jpg"
+                  alt="Mohamed Dhia facilitating a training session in front of flip-chart notes"
+                  fill
+                  priority
+                  sizes="(max-width: 760px) 64vw, (max-width: 1000px) 400px, 340px"
+                  className="object-[50%_25%]"
+                />
+              </span>
+            </figure>
+            {OBJECTS.map(([src, x, y, r, w, mx, my], i) => (
+              <span key={src} aria-hidden>
+                <Image
+                  className="et-obj"
+                  src={`/img/e/${src}.webp`}
+                  alt=""
+                  width={640}
+                  height={640}
+                  sizes="190px"
+                  style={{ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my, ["--w" as string]: w, ["--i" as string]: i, rotate: r }}
+                />
+                <span className="et-tag" style={{ ["--x" as string]: x, top: `calc(${y} - 18px)` }}>(0{i + 2})</span>
+              </span>
+            ))}
+            <p className="et-legend" aria-hidden>{legend.map((l, i) => `(0${i + 1}) ${l}`).join(" / ")}</p>
+          </div>
+        </section>
 
         {/* 2. Trusted by */}
         <ClientLogosStrip />
 
-        {/* 3. Profile at a glance: languages, topics, formats, references */}
+        {/* 3. Profile at a glance */}
         <TrainerProfileCard />
 
-        {/* 4. Measurable results -- photo-backed impact wall (Oct 2026),
-            replaces the six progress rings; see trainer-impact-wall.tsx. */}
+        {/* 4. Measurable results: dark numbers band + prints from the work */}
         <TrainerImpactWall />
 
-        {/* 4.5. Where it happened -- real geographic footprint (Tunisia
-            governorates + Morocco/Qatar + online), sourced from the
-            "Delivered Trainings"/"Delivered Facilitations" sheets. Sits
-            right after the numbers so "here's the impact" is immediately
-            followed by "here's where it happened". */}
+        {/* 4.5. Where it happened */}
         <TrainerImpactMap />
 
         {/* 5. Bookable offers */}
@@ -128,150 +149,81 @@ export default function TrainerClientPage() {
         {/* 6. How we work */}
         <TrainerHowWeWorkSection />
 
-        {/* Dec 2026 new look: the page ran to about 20,000 px. The
-            trainer/facilitator/coach cards repeated the offers above, so
-            they went; the full method stays one tap away instead of open
-            by default. */}
-        <details className="fold w-full px-4 md:px-8">
-          <summary className="fold-sum max-w-7xl mx-auto">
+        {/* The full method stays one tap away instead of open by default. */}
+        <details className="fold et-fold w-full">
+          <summary className="fold-sum">
             {language === "fr" ? "La méthode derrière chaque session" : language === "ar" ? "المنهجية وراء كل جلسة" : "The method behind every session"}
           </summary>
           <TrainingMethodologySection />
         </details>
 
-        {/* 9. Journey + In Action (credibility narrative) */}
-        <section id="journey" className="w-full section-compact px-4 md:px-8">
-          <div className="max-w-7xl mx-auto">
-            <motion.div
-              className="space-y-16"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <div className="space-y-4">
-                <p className="text-xs font-medium text-muted-foreground">{t("myTrainingJourney")}</p>
-                <h2 className="text-4xl md:text-5xl font-bold">{t("evolutionAsEducator")}</h2>
-                <p className="text-muted-foreground text-lg max-w-3xl">{t("trainerJourneyIntro")}</p>
-              </div>
-
-              {/* Was a 50/50 grid with the image forced to aspect-square --
-                  on a wide desktop viewport that made the row extremely
-                  tall (the image's own width dictated its height), so the
-                  short text column ended up centered inside a huge box with
-                  a lot of empty space below it ("beaucoup de gaspillage").
-                  Fixed by capping the row's overall height and letting the
-                  image use a normal landscape aspect ratio instead of a
-                  square, so both columns stay compact and proportional. */}
-              <div className="tactile tactile-hover bg-card">
-                <div className="grid md:grid-cols-2 gap-0 md:max-h-[320px]">
-                  <div className="relative aspect-[16/10] md:aspect-auto md:h-full">
-                    <Image
-                      src="/images/photos/dhia-facilitating-board.jpg"
-                      alt="Mohamed Dhia facilitating a training session in front of flip-chart notes"
-                      fill
-                      className="object-cover object-[50%_25%]"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                  </div>
-                  <div className="p-6 md:p-8 flex flex-col justify-center bg-card/50">
-                    <h3 className="text-2xl md:text-3xl font-bold mb-3">{t("trainerInActionTitle")}</h3>
-                    <p className="text-muted-foreground leading-relaxed mb-4">
-                      {t("trainerInActionDesc")}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      <span className="px-3 py-1 bg-[var(--site-accent)]/10 text-[var(--site-accent)] rounded-full text-sm font-medium">{t("tagInteractiveSessions")}</span>
-                      <span className="px-3 py-1 bg-[var(--site-accent)]/10 text-[var(--site-accent)] rounded-full text-sm font-medium">{t("tagYouthDevelopment")}</span>
-                      <span className="px-3 py-1 bg-[var(--site-accent)]/10 text-[var(--site-accent)] rounded-full text-sm font-medium">{t("tagLeadershipTraining")}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Was 5 large bordered boxes, each with a giant standalone
-                  "YEAR" + 4xl digit taking a full grid column purely for
-                  decoration -- tall, repetitive, and static (no motion once
-                  the page had loaded). Replaced with a compact connected
-                  timeline: a real photo from that era sits in each node on
-                  the connecting line, and the year moves into a small pill
-                  next to the title instead of its own oversized block, so
-                  the whole thing takes roughly half the vertical space and
-                  reads as a photo-led story rather than a data table. */}
-              <div className="relative pl-16 sm:pl-20">
-                <div className="absolute left-[27px] sm:left-[31px] top-2 bottom-2 w-px bg-border" aria-hidden />
-                <div className="space-y-6">
-                  {trainingMilestones.map((milestone, i) => (
-                    <motion.div
-                      key={milestone.year}
-                      className="group relative"
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.45, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                      viewport={{ once: true, margin: "-60px" }}
-                    >
-                      <div className="absolute -left-16 sm:-left-20 top-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-background ring-1 ring-border shadow-sm">
-                        <Image
-                          src={milestonePhotos[milestone.year]}
-                          alt=""
-                          fill
-                          className="object-cover"
-                          sizes="64px"
-                          aria-hidden
-                        />
-                      </div>
-                      <div className="tactile tactile-hover rounded-2xl border border-border p-4 sm:p-5 transition-all group-hover:border-foreground/30 group-hover:bg-card">
-                        <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                          <span className="text-xs font-bold text-accent bg-accent/10 rounded-full px-2.5 py-0.5">{milestone.year}</span>
-                          <h4 className="text-lg sm:text-xl font-bold">{t(milestone.titleKey)}</h4>
-                        </div>
-                        <p className="text-muted-foreground text-sm leading-relaxed mb-3">{t(milestone.descKey, milestone.params)}</p>
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-background border border-border rounded-full text-xs font-medium">
-                          {t(milestone.statsKey, milestone.params)}
-                        </span>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+        {/* 9. Journey + In Action */}
+        <section id="journey" className="et-wrap et-sec">
+          <p className="et-mono">{t("myTrainingJourney")}</p>
+          <div className="et-head">
+            <h2 className="et-h2"><b>{t("evolutionAsEducator")}</b></h2>
+            <p className="et-lede">{t("trainerJourneyIntro")}</p>
           </div>
-        </section>
 
-        {/* Facilitation-relevant slice of the full tools table -- the
-            complete list lives on the homepage now (see HomePageClient.tsx),
-            per Dhia's ask to avoid repeating the whole table on every page. */}
+          <div className="et-action">
+            <figure className="et-print">
+              <span className="et-ph">
+                <Image
+                  src="/images/photos/dhia-trainer-hero.png"
+                  alt="Dhia facilitating a youth training workshop"
+                  fill
+                  sizes="(max-width: 1000px) 90vw, 460px"
+                  className="object-[50%_30%]"
+                />
+              </span>
+            </figure>
+            <div>
+              <h3>{t("trainerInActionTitle")}</h3>
+              <p>{t("trainerInActionDesc")}</p>
+              <div className="et-chips">
+                <span>{t("tagInteractiveSessions")}</span>
+                <span>{t("tagYouthDevelopment")}</span>
+                <span>{t("tagLeadershipTraining")}</span>
+              </div>
+            </div>
+          </div>
+
+          <ol className="et-years">
+            {trainingMilestones.map((m) => (
+              <li key={m.year}>
+                <span className="et-yr" dir="ltr">{m.year}</span>
+                <span className="et-face" aria-hidden>
+                  <Image src={PORTRAIT} alt="" fill sizes="40px" className="object-cover" />
+                </span>
+                <div>
+                  <h4>{t(m.titleKey)}</h4>
+                  <p>{t(m.descKey, m.params)}</p>
+                </div>
+                <span className="et-stat">{t(m.statsKey, m.params)}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         {/* 10. Credentials + case studies */}
         <CertificationsSection />
 
-        {/* 11. Final CTA + contact, the hero already offers both "book a
-            call" and "free resources" up front (see Book a Workshop / Get
-            free training resources above), so this used to repeat both
-            verbatim in an amber band right before this section. Removed:
-            the navbar's persistent CTA plus this one closing CTA is enough
-            reinforcement without restating the same two links a third time
-            on one scroll (Master to-do list, Tier 4, CTA redundancy). */}
         <ResourcesInsightsStrip focus="training" className="bg-section-tint" />
 
         <TrackFaq track="training" />
 
-        <section id="contact-form" className="w-full section-compact px-4 md:px-8 bg-card">
-          <div className="max-w-4xl mx-auto">
-            <div className="space-y-12">
-              <div className="text-center space-y-4">
-                <p className="text-xs font-medium text-muted-foreground">{t("requestTraining")}</p>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold px-2">{t("readyToTransformLearning")}</h2>
-                <p className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-2">{t("requestTrainingDesc")}</p>
-                <a
-                  href={siteConfig.calendlyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-green inline-flex items-center gap-2 mt-2"
-                >
-                  <Calendar className="h-4 w-4" />
-                  {t("trainerBookCalendly")}
-                </a>
-              </div>
+        <section id="contact-form" className="et-wrap">
+          <div className="et-contact">
+            <p className="et-mono">{t("requestTraining")}</p>
+            <h2 className="et-h2"><b>{t("readyToTransformLearning")}</b></h2>
+            <p className="et-lede">{t("requestTrainingDesc")}</p>
+            <div className="et-btns">
+              <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="et-pill">
+                <Calendar className="h-4 w-4" aria-hidden />
+                {t("trainerBookCalendly")}
+              </a>
+            </div>
+            <div className="et-contact-form">
               <ContactForm defaultService="training" />
             </div>
           </div>

@@ -1,6 +1,5 @@
 "use client"
 
-import { ChevronDown } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { priceAmount, type PriceId } from "@/lib/pricing"
 
@@ -142,22 +141,23 @@ export default function TrackFaq({ track }: { track: FaqTrack }) {
   }
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="section-compact w-full px-4 md:px-8">
+    <section id="faq" aria-labelledby="faq-heading" className="es-wrap es-sec es-faq">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto max-w-3xl">
-        <p className="label mb-2">{HEADING[lang].label}</p>
-        <h2 id="faq-heading" className="mb-6 text-2xl font-bold md:text-3xl">{HEADING[lang].title}</h2>
-        <div className="tactile tactile-hover divide-y divide-border rounded-2xl border border-border bg-card">
-          {items.map(({ q, a }) => (
-            <details key={q} className="group px-5 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                {q}
-                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
-              </summary>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{a}</p>
-            </details>
-          ))}
-        </div>
+      <div className="es-faq-head">
+        <p className="es-mono">{HEADING[lang].label}</p>
+        <h2 id="faq-heading" className="es-h2"><b>{HEADING[lang].title}</b></h2>
+      </div>
+      <div className="es-acc">
+        {items.map(({ q, a }, i) => (
+          <details key={q} className="es-qa">
+            <summary>
+              <span className="es-mono">({String(i + 1).padStart(2, "0")})</span>
+              <span className="es-q">{q}</span>
+              <span className="es-plus" aria-hidden />
+            </summary>
+            <p className="es-a">{a}</p>
+          </details>
+        ))}
       </div>
     </section>
   )

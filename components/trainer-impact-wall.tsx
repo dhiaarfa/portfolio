@@ -1,10 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { MapPin } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { AnimatedNumber } from "@/components/ui/animated-number"
-import { FadeUp } from "@/components/ui/motion"
 import { profileStats } from "@/lib/profile"
 
 type StatKey = keyof typeof profileStats
@@ -22,15 +20,11 @@ type Tile = {
 }
 
 /**
- * Trainer impact wall (Oct 2026, Dhia's ask: the six grey progress rings
- * read as a generic dashboard and ignored the site's look). Each figure is
- * pinned to a real photo from the training work behind it -- Voices 4 Peace,
- * TNHRT Hammamet, the IOM hackathon in Doha, a facilitation keynote -- in
- * an editorial bento: one large feature, mixed photo and text tiles.
- * Charte: near-black base, single green accent (number underline, place
- * chips, text-tile numbers), rounded-lg cards and dot-grid texture as
- * on Home's expertise cards. Numbers count up once on scroll (static under
- * reduced motion, via AnimatedNumber). Every figure reads lib/profile.ts.
+ * Trainer impact wall. Oct 2026: each figure pinned to a real photo from the
+ * training work behind it (Voices 4 Peace, TNHRT Hammamet, the IOM hackathon
+ * in Doha, a facilitation keynote). Dec 2026 look E: the six figures sit in
+ * one dark numbers band like the home's, and the four photos follow as loose
+ * printed photos. Every figure reads lib/profile.ts.
  */
 const TILES: Tile[] = [
   {
@@ -77,86 +71,51 @@ const TILES: Tile[] = [
   },
 ]
 
-function Figure({ stat, onPhoto, large }: { stat: StatKey; onPhoto: boolean; large?: boolean }) {
-  const s = profileStats[stat]
-  return (
-    <div className="flex flex-col items-start">
-      <AnimatedNumber
-        value={s.value}
-        suffix={s.suffix}
-        className={`font-display font-black leading-none tabular-nums tracking-tight ${
-          onPhoto ? "text-white" : "text-accent"
-        } ${large ? "text-[clamp(48px,6vw,80px)]" : "text-[clamp(36px,4vw,52px)]"}`}
-      />
-      <span className="mt-3 h-1 w-10 rounded-full bg-accent" aria-hidden />
-    </div>
-  )
-}
-
 export default function TrainerImpactWall() {
   const { t } = useLanguage()
+  const prints = TILES.filter((tile) => tile.photo)
 
   return (
-    <section id="trainer-impact" className="w-full section-compact px-4 md:px-8 bg-card">
-      <div className="max-w-6xl mx-auto">
-        <FadeUp>
-          <p className="text-xs font-semibold text-accent mb-2">{t("impactMetrics")}</p>
-          <h2 className="font-display text-[clamp(28px,4vw,44px)] font-bold leading-tight text-foreground mb-10 max-w-2xl">
-            {t("measurableResults")}
-          </h2>
-        </FadeUp>
+    <section id="trainer-impact" className="et-wrap et-sec">
+      <p className="et-mono">{t("impactMetrics")}</p>
+      <h2 className="et-h2"><b>{t("measurableResults")}</b></h2>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 lg:auto-rows-[290px] gap-4">
-          {TILES.map((tile, ti) => {
-            const isFeature = tile.span.includes("row-span-2")
-            if (!tile.photo) {
-              return (
-                <div
-                  key={tile.stat}
-                  className={`tactile tactile-hover relative overflow-hidden rounded-lg border border-border bg-background p-6 flex flex-col justify-between min-h-[200px] ${tile.span}`}
-                >
-                  <div className="absolute inset-0 bg-dot-grid opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" aria-hidden />
-                  <div className="relative">
-                    <Figure stat={tile.stat} onPhoto={false} />
-                  </div>
-                  <div className="relative mt-6">
-                    <p className="font-semibold text-foreground">{t(tile.labelKey)}</p>
-                    <p className="mt-1 text-sm text-muted-foreground leading-snug">{t(tile.detailKey)}</p>
-                  </div>
-                </div>
-              )
-            }
-            return (
-              <figure
-                key={tile.stat}
-                className={`taped tactile tactile-hover group relative col-span-2 ${ti % 2 ? "tilt-r" : "tilt-l"} ${
-                  isFeature ? "min-h-[440px]" : "min-h-[290px]"
-                } ${tile.span}`}
-              >
-                <Image
-                  src={tile.photo.src}
-                  alt={tile.photo.alt}
-                  fill
-                  sizes={isFeature ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 560px, 100vw"}
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  style={{ objectPosition: tile.photo.position ?? "center" }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/5" aria-hidden />
-                {tile.placeKey && (
-                  <span className="absolute top-4 start-4 inline-flex items-center gap-1.5 rounded-full bg-black/55 backdrop-blur-sm px-3 py-1 text-xs font-medium text-white ring-1 ring-white/15">
-                    <MapPin className="h-3 w-3 text-accent" aria-hidden />
-                    {t(tile.placeKey)}
-                  </span>
-                )}
-                <figcaption className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                  <Figure stat={tile.stat} onPhoto large={isFeature} />
-                  <p className={`mt-4 font-semibold text-white ${isFeature ? "text-xl" : "text-base"}`}>{t(tile.labelKey)}</p>
-                  <p className="mt-1 text-sm text-white/75 leading-snug max-w-sm">{t(tile.detailKey)}</p>
-                </figcaption>
-              </figure>
-            )
-          })}
-        </div>
+      {/* The six figures as one dark band, like the home's numbers band */}
+      <div className="et-nums">
+        {TILES.map((tile, i) => {
+          const s = profileStats[tile.stat]
+          return (
+            <div key={tile.stat}>
+              <span className="et-mono" aria-hidden>(0{i + 1})</span>
+              <div className="et-n" dir="ltr">
+                <AnimatedNumber value={s.value} suffix={s.suffix} />
+              </div>
+              <h3>{t(tile.labelKey)}</h3>
+              <p>{t(tile.detailKey)}</p>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* The real photos behind those numbers, as loose prints */}
+      <div className="et-prints">
+        {prints.map((tile) => (
+          <figure key={tile.stat} className="et-print">
+            <span className="et-ph">
+              <Image
+                src={tile.photo!.src}
+                alt={tile.photo!.alt}
+                fill
+                sizes="(max-width: 1000px) 45vw, 260px"
+                style={{ objectPosition: tile.photo!.position ?? "center" }}
+              />
+            </span>
+            <figcaption>
+              <span>{t(tile.labelKey)}</span>
+              {tile.placeKey && <span>{t(tile.placeKey)}</span>}
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   )

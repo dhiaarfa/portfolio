@@ -32,22 +32,21 @@ export function YouTubeFacade({ id, title }: { id: string; title: string }) {
     <button
       type="button"
       onClick={() => setActive(true)}
-      className="group absolute inset-0 h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="ep-yt group absolute inset-0 h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       aria-label={t("videoPlayLabel", { title })}
     >
       <Image
         src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
         alt=""
         fill
-        sizes="(max-width: 768px) 100vw, 33vw"
+        sizes="(max-width: 640px) 92vw, 240px"
         className="object-cover"
         unoptimized
       />
-      <span className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/35" aria-hidden />
-      <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-slate-900 shadow-lg transition-transform group-hover:scale-105" aria-hidden>
-        <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" />
+      <span className="ep-yt-play" aria-hidden>
+        <Play className="h-4 w-4" fill="currentColor" />
       </span>
-      <span className="absolute bottom-2 start-2 rounded-md bg-black/70 px-2 py-0.5 text-[11px] font-medium text-white" aria-hidden>
+      <span className="ep-yt-note" aria-hidden>
         {t("videoLoadsFromYoutube")}
       </span>
     </button>

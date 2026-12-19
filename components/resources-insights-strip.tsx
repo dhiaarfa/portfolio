@@ -44,74 +44,58 @@ export default function ResourcesInsightsStrip({ focus = "all", className = "" }
   if (articles.length === 0 && freebies.length === 0) return null
 
   return (
-    <section className={`py-10 px-4 md:px-8 ${className}`}>
-      <div className="max-w-5xl mx-auto">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-          <div>
-            <p className="label mb-1">{t("resourcesStripEyebrow")}</p>
-            <h2 className="text-foreground">{t("resourcesStripTitle")}</h2>
-          </div>
-          <div className="flex gap-3 text-sm">
-            <Link href="/insights" className="font-semibold text-accent hover:underline inline-flex items-center gap-1">
-              {t("resourcesStripAllArticles")} <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link href="/freebies" className="font-semibold text-accent hover:underline inline-flex items-center gap-1">
-              {t("resourcesStripAllFreebies")} <Download className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+    <section className={`es-wrap es-sec es-res ${className}`}>
+      <div className="es-res-head">
+        <div>
+          <p className="es-mono">{t("resourcesStripEyebrow")}</p>
+          <h2 className="es-h2"><b>{t("resourcesStripTitle")}</b></h2>
         </div>
+        <div className="es-res-all">
+          <Link href="/insights">
+            {t("resourcesStripAllArticles")} <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden />
+          </Link>
+          <Link href="/freebies">
+            {t("resourcesStripAllFreebies")} <Download className="w-3.5 h-3.5" aria-hidden />
+          </Link>
+        </div>
+      </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {/* Recolored off the off-brand pink/sky decorative gradients +
-              dark:via-slate-900 (charte graphique audit, Oct 2026): Articles
-              and Freebies are generic content types, not a Design or
-              Web-dev discipline, so tagging them with discipline colors
-              misapplied the color-role system (pink/blue are reserved for
-              the Design/Dev tags). Both cards now share the same neutral
-              card surface + green accent used everywhere else on the site. */}
-          <div className="tactile tactile-hover group/card relative overflow-hidden rounded-lg ring-1 ring-border bg-card p-5 md:p-6 hover:shadow-lg transition-all duration-300">
-            <p className="relative inline-flex items-center gap-1.5 text-xs font-bold text-accent mb-4">
-              {t("insights.title")}
-            </p>
-            <ul className="relative space-y-3.5">
-              {articles.map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/insights/${a.slug}`} className="group flex items-start justify-between gap-2">
-                    <span>
-                      <p className="text-sm font-semibold text-foreground group-hover:text-accent transition-colors leading-snug">
-                        {t(a.titleKey)}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{t(a.excerptKey)}</p>
+      {/* One white card, two hairline lists side by side: articles and
+          freebies are content types, not a discipline, so no colour. */}
+      <div className="es-res-card">
+        <div className="es-res-col">
+          <p className="es-mono">{t("insights.title")}</p>
+          <ul>
+            {articles.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/insights/${a.slug}`} className="es-res-item">
+                  <span>
+                    <span className="es-res-t">{t(a.titleKey)}</span>
+                    <span className="es-res-d">{t(a.excerptKey)}</span>
+                  </span>
+                  <ArrowUpRight className="es-res-ic w-4 h-4 rtl:-scale-x-100" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="es-res-col">
+          <p className="es-mono">{t("freebies.title")}</p>
+          <ul>
+            {freebies.map((f) => (
+              <li key={f.id}>
+                <Link href={`/freebies?category=${f.category}`} className="es-res-item">
+                  <span>
+                    <span className="es-res-t">{freebieText(f, "title", t)}</span>
+                    <span className="es-res-d">
+                      {freebieText(f, "format", t)} · {freebieText(f, "benefit", t)}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 shrink-0 mt-0.5 text-accent opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="tactile tactile-hover group/card relative overflow-hidden rounded-lg ring-1 ring-border bg-card p-5 md:p-6 hover:shadow-lg transition-all duration-300">
-            <p className="relative inline-flex items-center gap-1.5 text-xs font-bold text-accent mb-4">
-              {t("freebies.title")}
-            </p>
-            <ul className="relative space-y-3.5">
-              {freebies.map((f) => (
-                <li key={f.id}>
-                  <Link href={`/freebies?category=${f.category}`} className="group flex items-start justify-between gap-2">
-                    <span>
-                      <p className="text-sm font-semibold text-foreground group-hover:text-accent transition-colors">
-                        {freebieText(f, "title", t)}
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        {freebieText(f, "format", t)} · {freebieText(f, "benefit", t)}
-                      </p>
-                    </span>
-                    <Download className="w-4 h-4 shrink-0 mt-0.5 text-accent opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  </span>
+                  <Download className="es-res-ic w-4 h-4" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

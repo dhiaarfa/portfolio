@@ -90,22 +90,46 @@ export default function PrivacyContent() {
   const lang: Lang = language === "fr" ? "fr" : language === "ar" ? "ar" : "en"
   const sections = SECTIONS(siteConfig.email)[lang]
 
+  const amp = TITLE[lang].indexOf(" & ")
+  const titleA = amp > 0 ? TITLE[lang].slice(0, amp) : TITLE[lang]
+  const titleB = amp > 0 ? TITLE[lang].slice(amp) : ""
+
   return (
-    <article className="mx-auto max-w-3xl px-6 pb-20 pt-[6.5rem]">
-      <h1 className="mb-3 text-3xl font-bold md:text-4xl">{TITLE[lang]}</h1>
-      <p className="mb-2 text-muted-foreground">{INTRO[lang]}</p>
-      <p className="mb-10 text-sm text-muted-foreground">{UPDATED[lang]}</p>
-      <div className="space-y-8">
-        {sections.map((s) => (
-          <section key={s.h}>
-            <h2 className="mb-2 text-lg font-semibold">{s.h}</h2>
-            <div className="space-y-2 leading-relaxed text-muted-foreground">
-              {s.p.map((para) => (
-                <p key={para.slice(0, 40)}>{para}</p>
-              ))}
-            </div>
-          </section>
-        ))}
+    <article className="ep ep-priv">
+      <header className="ep-wrap ep-priv-head">
+        <h1 className="ep-h1 ep-h1-m">
+          {titleA}
+          {titleB && <span className="ep-g">{titleB}</span>}
+        </h1>
+        <p className="ep-lede">{INTRO[lang]}</p>
+        <p className="ep-mono ep-priv-date">{UPDATED[lang]}</p>
+      </header>
+      <div className="ep-wrap ep-priv-body">
+        <nav className="ep-priv-toc" aria-label={TITLE[lang]}>
+          <ol>
+            {sections.map((sec, k) => (
+              <li key={sec.h}>
+                <a href={`#priv-${k + 1}`}>
+                  <span className="ep-mono">{String(k + 1).padStart(2, "0")}</span>
+                  {sec.h}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div className="ep-priv-secs">
+          {sections.map((sec, k) => (
+            <section key={sec.h} id={`priv-${k + 1}`} className="ep-priv-sec">
+              <p className="ep-mono">({String(k + 1).padStart(2, "0")})</p>
+              <h2 className="ep-h3 ep-priv-h">{sec.h}</h2>
+              <div className="ep-priv-p">
+                {sec.p.map((para) => (
+                  <p key={para.slice(0, 40)}>{para}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </article>
   )

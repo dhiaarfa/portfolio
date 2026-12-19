@@ -39,23 +39,15 @@ export default function SectionIndex({ items }: { items: Item[] }) {
   return (
     <nav
       aria-label={t("secIdxLabel")}
-      className={`fixed start-5 top-28 z-30 hidden w-28 min-[1880px]:block transition-opacity duration-300 ${
+      className={`es-idx fixed start-5 top-28 z-30 hidden w-32 min-[1880px]:block transition-opacity duration-300 ${
         active ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
-      <p className="mb-2 text-[10px] font-semibold text-muted-foreground">{t("secIdxLabel")}</p>
-      <ul className="space-y-0.5">
+      <p className="es-mono">{t("secIdxLabel")}</p>
+      <ul>
         {items.map((i) => (
           <li key={i.id}>
-            <a
-              href={`#${i.id}`}
-              aria-current={active === i.id ? "true" : undefined}
-              className={`block border-s-2 py-1 ps-3 text-xs transition-colors ${
-                active === i.id
-                  ? "border-accent font-semibold text-foreground"
-                  : "border-border text-muted-foreground hover:text-foreground"
-              }`}
-            >
+            <a href={`#${i.id}`} aria-current={active === i.id ? "true" : undefined}>
               {t(i.labelKey)}
             </a>
           </li>

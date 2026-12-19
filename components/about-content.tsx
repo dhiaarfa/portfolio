@@ -1,8 +1,9 @@
 "use client"
 
+import type React from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Calendar, ChevronDown } from "lucide-react"
+import { Calendar, Plus, ArrowUpRight } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { PERSON_NAME, PERSON_LONG_BIO, PERSON_FAQ } from "@/lib/identity"
 import {
@@ -75,6 +76,13 @@ const UI: Record<Lang, Record<string, string>> = {
   },
 }
 
+// Same object names as the home desk legend (components/home/home-e.tsx)
+const OBJECT_NAMES: Record<Lang, string[]> = {
+  en: ["Camera", "Football", "Pantone cards"],
+  fr: ["Appareil photo", "Ballon", "Nuancier Pantone"],
+  ar: ["كاميرا", "كرة القدم", "بطاقات ألوان"],
+}
+
 const NAME: Record<Lang, string> = { en: PERSON_NAME, fr: PERSON_NAME, ar: "محمد ضياء عرفة" }
 
 export default function AboutContent() {
@@ -96,79 +104,128 @@ export default function AboutContent() {
     { name: "Instagram (Zia Studio)", href: siteConfig.instagram },
   ]
 
+  const lede = ui.roles
+  // Objects around the polaroid: varied sizes, numbered like the home desk.
+  // [file, x, y, rotation, width % of the desk, float index, tag]
+  const objects = [
+    ["camera-polaroid", "-3%", "4%", "-8deg", 34, 0, "01"],
+    ["football", "2%", "70%", "0deg", 19, 1, "02"],
+    ["pantone", "70%", "66%", "9deg", 30, 2, "03"],
+    ["app-ps", "78%", "10%", "8deg", 12, 3, ""],
+    ["app-ai", "86%", "34%", "-10deg", 8, 4, ""],
+    ["app-claude", "14%", "46%", "-6deg", 10, 5, ""],
+  ] as const
+  const legend = OBJECT_NAMES[lang]
+  const num = (v: string) => {
+    const m = v.match(/^([\d.,]+)(.*)$/)
+    return m ? (
+      <>
+        {m[1]}
+        {m[2] && <sup>{m[2]}</sup>}
+      </>
+    ) : (
+      v
+    )
+  }
+
   return (
-    <article className="mx-auto max-w-4xl px-4 pb-20 pt-[6.5rem] md:px-6">
-      <header className="mb-10 flex flex-col-reverse items-start gap-8 md:flex-row md:items-center">
-        <div className="flex-1">
-          <span className="sticker mb-3">{lang === "fr" ? "Ravi de vous rencontrer" : lang === "ar" ? "تشرفت بمعرفتك" : "Nice to meet you"}</span>
-          <p className="mb-2 text-sm font-semibold text-accent">{ui.kicker}</p>
-          <h1 className="mb-3 text-4xl font-bold md:text-5xl">{NAME[lang]}</h1>
-          <p className="text-muted-foreground">{ui.roles}</p>
-          <p className="mt-3 max-w-md text-base">
+    <article className="ep ep-about">
+      {/* Opening: a polaroid of Mohamed on the desk, his things around it */}
+      <header className="ep-wrap ep-hero">
+        <div className="ep-hero-txt">
+          <span className="sticker">{lang === "fr" ? "Ravi de vous rencontrer" : lang === "ar" ? "تشرفت بمعرفتك" : "Nice to meet you"}</span>
+          <p className="ep-mono ep-kicker">({ui.kicker})</p>
+          <h1 className="ep-h1">{NAME[lang]}</h1>
+          <p className="ep-sub">{lede}</p>
+          <p className="ep-lede">
             {lang === "fr"
               ? "Bienvenue dans mon petit coin. Je travaille depuis la Tunisie, en arabe, en français et en anglais. Voici la version courte de mon parcours."
               : lang === "ar"
                 ? "أهلاً بك في ركني الصغير. أعمل من تونس بالعربية والفرنسية والإنجليزية. هذه نسخة مختصرة من مسيرتي."
                 : "Welcome to my little corner. I work from Tunisia in Arabic, French and English. Here's the short version of my story."}
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={siteConfig.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-2.5 text-sm font-semibold text-white"
-            >
+          <div className="he-btns">
+            <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="he-pill">
               <Calendar className="h-4 w-4" aria-hidden="true" />
               {ui.book}
             </a>
-            <Link
-              href={`${prefix}/designer`}
-              className="inline-flex items-center rounded-full border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-            >
+            <Link href={`${prefix}/designer`} className="he-pill he-ghost">
               {ui.work}
             </Link>
           </div>
         </div>
-        <Image
-          src="/images/photos/dhia-main.png"
-          alt={`${PERSON_NAME}, graphic designer, certified trainer and web developer in Tunisia`}
-          width={220}
-          height={234}
-          priority
-          className="h-[180px] w-auto rounded-3xl object-cover shadow-md md:h-[234px]"
-        />
+
+        <div className="ep-desk-wrap">
+          <div className="ep-desk">
+            <figure className="ep-pola">
+              <Image
+                src="/images/photos/dhia-main.png"
+                alt={`${PERSON_NAME}, graphic designer, certified trainer and web developer in Tunisia`}
+                width={560}
+                height={596}
+                priority
+                sizes="(max-width: 760px) 56vw, 300px"
+              />
+              <figcaption>{NAME[lang]}</figcaption>
+            </figure>
+            {objects.map(([f, x, y, r, w, i, tag]) => (
+              <span key={f} className="ep-objw" style={{ "--x": x, "--y": y, "--w": `${w}%` } as React.CSSProperties}>
+                <Image
+                  src={`/img/e/${f}.webp`}
+                  alt=""
+                  width={320}
+                  height={320}
+                  sizes="(max-width: 760px) 34vw, 200px"
+                  className={f.startsWith("app-") ? "ep-obj ep-app" : "ep-obj"}
+                  style={{ "--r": r, "--i": i } as React.CSSProperties}
+                />
+                {tag && <span className="ep-tag" aria-hidden>({tag})</span>}
+              </span>
+            ))}
+          </div>
+          <p className="ep-legend" aria-hidden>
+            {legend.map((n, k) => (
+              <span key={n}>({String(k + 1).padStart(2, "0")}) {n}</span>
+            ))}
+          </p>
+        </div>
       </header>
 
-      <section className="space-y-4 text-lg leading-relaxed text-muted-foreground">
-        {PERSON_LONG_BIO[lang].map((p) => (
-          <p key={p}>{p}</p>
+      <section className="ep-wrap ep-bio">
+        {PERSON_LONG_BIO[lang].map((p, k) => (
+          <p key={p} className={k === 0 ? "ep-bio-first" : undefined}>{p}</p>
         ))}
       </section>
 
-      <section className="mt-12" aria-labelledby="about-numbers">
-        <h2 id="about-numbers" className="mb-4 text-xl font-semibold">{ui.numbers}</h2>
-        <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.l} className="tactile tactile-hover rounded-2xl border border-border p-4">
-              <dt className="sr-only">{s.l}</dt>
-              <dd className="text-2xl font-bold text-accent" dir="ltr">{s.v}</dd>
-              <dd className="text-sm text-muted-foreground">{s.l}</dd>
-            </div>
-          ))}
-        </dl>
+      <section className="ep-wrap" aria-labelledby="about-numbers">
+        <div className="he-nums ep-nums">
+          <h2 id="about-numbers" className="ep-nums-h">{ui.numbers}</h2>
+          <dl className="ep-nums-dl">
+            {stats.map((s) => (
+              <div key={s.l}>
+                <dt className="sr-only">{s.l}</dt>
+                <dd className="he-n" dir="ltr">{num(s.v)}</dd>
+                <dd className="ep-stat-l">{s.l}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
-      <section className="mt-12" aria-labelledby="about-exp">
-        <h2 id="about-exp" className="mb-4 text-xl font-semibold">{ui.experience}</h2>
-        <ul className="space-y-3">
+      <section className="ep-wrap ep-sec ep-split" aria-labelledby="about-exp">
+        <div className="ep-sh">
+          <p className="ep-mono">(01)</p>
+          <h2 id="about-exp" className="ep-h2">{ui.experience}</h2>
+        </div>
+        <ul className="ep-rows">
           {aboutExperience.map((e) => {
             const x = localizedExperience(e, lang)
             return (
-              <li key={e.id} className="flex flex-col gap-1 border-b border-border pb-3 md:flex-row md:gap-6">
-                <span className="w-44 shrink-0 text-sm text-muted-foreground">{x.period}</span>
-                <span>
-                  <span className="font-semibold">{x.role}</span>
-                  <span className="text-muted-foreground"> · {x.company}</span>
+              <li key={e.id} className="ep-row">
+                <span className="ep-mono ep-when">{x.period}</span>
+                <span className="ep-what">
+                  <b>{x.role}</b>
+                  <span> · {x.company}</span>
                 </span>
               </li>
             )
@@ -176,30 +233,36 @@ export default function AboutContent() {
         </ul>
       </section>
 
-      <div className="mt-12 grid gap-10 md:grid-cols-2">
+      <div className="ep-wrap ep-sec ep-two">
         <section aria-labelledby="about-edu">
-          <h2 id="about-edu" className="mb-4 text-xl font-semibold">{ui.education}</h2>
-          <ul className="space-y-3">
+          <div className="ep-sh">
+            <p className="ep-mono">(02)</p>
+            <h2 id="about-edu" className="ep-h2">{ui.education}</h2>
+          </div>
+          <ul className="ep-rows">
             {education.map((e) => {
               const x = localizedEducation(e, lang)
               return (
-                <li key={e.id}>
-                  <p className="font-semibold">{x.degree}</p>
-                  <p className="text-sm text-muted-foreground">{x.school}, {x.location} · {x.year}</p>
+                <li key={e.id} className="ep-row ep-row-stack">
+                  <b>{x.degree}</b>
+                  <span>{x.school}, {x.location} · <span className="ep-mono">{x.year}</span></span>
                 </li>
               )
             })}
           </ul>
         </section>
         <section aria-labelledby="about-certs">
-          <h2 id="about-certs" className="mb-4 text-xl font-semibold">{ui.certs}</h2>
-          <ul className="space-y-2">
+          <div className="ep-sh">
+            <p className="ep-mono">(03)</p>
+            <h2 id="about-certs" className="ep-h2">{ui.certs}</h2>
+          </div>
+          <ul className="ep-rows">
             {certifications.map((c) => {
               const x = localizedCertification(c, lang)
               return (
-                <li key={c.id} className="text-sm">
-                  <span className="font-semibold">{x.title}</span>
-                  <span className="text-muted-foreground"> · {x.issuer} · {x.year}</span>
+                <li key={c.id} className="ep-row ep-row-stack">
+                  <b>{x.title}</b>
+                  <span>{x.issuer} · <span className="ep-mono">{x.year}</span></span>
                 </li>
               )
             })}
@@ -207,33 +270,35 @@ export default function AboutContent() {
         </section>
       </div>
 
-      <section className="mt-12" aria-labelledby="about-faq">
-        <h2 id="about-faq" className="mb-4 text-xl font-semibold">{ui.faq}</h2>
-        <div className="divide-y divide-border rounded-2xl border border-border">
+      <section className="ep-wrap ep-sec ep-split" aria-labelledby="about-faq">
+        <div className="ep-sh">
+          <p className="ep-mono">(04)</p>
+          <h2 id="about-faq" className="ep-h2">{ui.faq}</h2>
+        </div>
+        <div className="ep-faq">
           {PERSON_FAQ[lang].map((f) => (
-            <details key={f.q} className="group px-5 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+            <details key={f.q}>
+              <summary>
                 {f.q}
-                <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+                <Plus className="ep-faq-i" aria-hidden="true" />
               </summary>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{f.a}</p>
+              <p>{f.a}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <section className="mt-12" aria-labelledby="about-profiles">
-        <h2 id="about-profiles" className="mb-4 text-xl font-semibold">{ui.profiles}</h2>
-        <ul className="flex flex-wrap gap-3">
+      <section className="ep-wrap ep-sec ep-split ep-last" aria-labelledby="about-profiles">
+        <div className="ep-sh">
+          <p className="ep-mono">(05)</p>
+          <h2 id="about-profiles" className="ep-h2">{ui.profiles}</h2>
+        </div>
+        <ul className="ep-pills">
           {profiles.map((p) => (
             <li key={p.name}>
-              <a
-                href={p.href}
-                target="_blank"
-                rel="me noopener noreferrer"
-                className="inline-flex rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-              >
+              <a href={p.href} target="_blank" rel="me noopener noreferrer" className="he-pill he-ghost">
                 {p.name}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </li>
           ))}

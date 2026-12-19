@@ -1,6 +1,5 @@
 "use client"
 
-import { Languages, BookOpen, LayoutGrid, MapPin, Award, Download } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { formatStat } from "@/lib/profile"
 
@@ -13,7 +12,6 @@ import { formatStat } from "@/lib/profile"
  */
 const ROWS = [
   {
-    Icon: Languages,
     label: { en: "Languages", fr: "Langues", ar: "اللغات" },
     value: {
       en: "Arabic, French, English",
@@ -22,7 +20,6 @@ const ROWS = [
     },
   },
   {
-    Icon: BookOpen,
     label: { en: "Topics", fr: "Thèmes", ar: "المواضيع" },
     value: {
       en: "Non-formal education, human rights, leadership, youth development, train-the-trainer",
@@ -31,7 +28,6 @@ const ROWS = [
     },
   },
   {
-    Icon: LayoutGrid,
     label: { en: "Formats", fr: "Formats", ar: "الصيغ" },
     value: {
       en: "Half-day workshops, multi-session programmes, TOT (2–5 days), keynotes and facilitation, in person or online",
@@ -40,7 +36,6 @@ const ROWS = [
     },
   },
   {
-    Icon: MapPin,
     label: { en: "Delivered in", fr: "Interventions", ar: "أماكن التنفيذ" },
     value: {
       en: "Tunisia, Morocco, online",
@@ -49,7 +44,6 @@ const ROWS = [
     },
   },
   {
-    Icon: Award,
     label: { en: "References", fr: "Références", ar: "المرجعيات" },
     value: {
       en: `CNFCPP-certified trainer · IFMSA, IOM and ${formatStat("trainingPartners")} partner organisations`,
@@ -68,36 +62,28 @@ export default function TrainerProfileCard() {
   const download = { en: "Download the one-page profile (PDF)", fr: "Télécharger la fiche d'une page (PDF)", ar: "تحميل الملف التعريفي في صفحة واحدة (PDF)" }[lang]
 
   return (
-    <section aria-labelledby="trainer-profile-heading" className="w-full px-4 pt-10 md:px-8">
-      <div className="tactile tactile-hover mx-auto max-w-5xl rounded-2xl border border-border bg-card p-6 md:p-8">
-        <h2 id="trainer-profile-heading" className="label mb-5">
+    <section aria-labelledby="trainer-profile-heading" className="et-wrap">
+      <div className="et-card et-profile">
+        <h2 id="trainer-profile-heading" className="et-mono">
           {heading}
         </h2>
-        <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-          {ROWS.map(({ Icon, label, value }) => (
+        <dl className="et-dl">
+          {ROWS.map(({ label, value }) => (
             <div key={label.en}>
-              <dt className="flex items-center gap-3 text-xs font-semibold text-muted-foreground">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-subtle text-accent" aria-hidden>
-                  <Icon className="h-4 w-4" />
-                </span>
-                {label[lang]}
-              </dt>
-              <dd className="ms-11 text-sm leading-relaxed text-foreground">{value[lang]}</dd>
+              <dt>{label[lang]}</dt>
+              <dd>{value[lang]}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-5 text-sm">
-          <span className="inline-flex items-center gap-2 font-semibold text-foreground">
-            <Download className="h-4 w-4 text-accent" aria-hidden />
-            {download}
-          </span>
-          <a href="/freebies/trainer-one-sheet.pdf" download className="font-semibold text-accent hover:underline" hrefLang="en">
+        <p className="et-dl-foot">
+          <span>{download}</span>
+          <a href="/freebies/trainer-one-sheet.pdf" download className="et-pill et-ghost" hrefLang="en">
             English
           </a>
-          <a href="/freebies/trainer-one-sheet-fr.pdf" download className="font-semibold text-accent hover:underline" hrefLang="fr">
+          <a href="/freebies/trainer-one-sheet-fr.pdf" download className="et-pill et-ghost" hrefLang="fr">
             Français
           </a>
-          <a href="/freebies/trainer-one-sheet-ar.pdf" download className="font-semibold text-accent hover:underline" hrefLang="ar" lang="ar">
+          <a href="/freebies/trainer-one-sheet-ar.pdf" download className="et-pill et-ghost" hrefLang="ar" lang="ar">
             العربية
           </a>
         </p>

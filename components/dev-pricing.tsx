@@ -1,14 +1,15 @@
 "use client"
 
+import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { fromPrice, type PriceId } from "@/lib/pricing"
 import { requestQuote } from "@/lib/contact-interest"
 
 /**
- * Starting prices on /developer (Oct 2026). /designer shows them on its
- * package cards and /trainer on its offer cards; this page had no package
- * list, so the same "from" prices sit in one row above the FAQ. Amounts come
- * from lib/pricing.ts.
+ * Starting prices on /developer (Oct 2026; look E rows Dec 2026). /designer
+ * shows them on its package cards and /trainer on its offer cards; this page
+ * had no package list, so the same "from" prices sit in editorial rows above
+ * the FAQ. Amounts come from lib/pricing.ts.
  */
 type Lang = "en" | "fr" | "ar"
 
@@ -47,24 +48,24 @@ export default function DevPricing() {
   const { language } = useLanguage()
   const lang: Lang = language === "fr" ? "fr" : language === "ar" ? "ar" : "en"
   return (
-    <section id="pricing" aria-labelledby="dev-pricing-heading" className="section-compact w-full px-4 md:px-8">
-      <div className="mx-auto max-w-5xl">
-        <p className="label mb-2">{HEADING[lang].label}</p>
-        <h2 id="dev-pricing-heading" className="mb-3 text-2xl font-bold md:text-3xl">{HEADING[lang].title}</h2>
-        <p className="mb-8 text-sm text-muted-foreground">{HEADING[lang].note}</p>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {ITEMS.map((item) => (
-            <div key={item.id} className="tactile tactile-hover flex flex-col rounded-2xl border border-border bg-card p-5">
-              <h3 className="mb-2 font-bold">{item.name[lang]}</h3>
-              <p className="mb-4 flex-1 text-sm text-muted-foreground">{item.desc[lang]}</p>
-              <p className="mb-3 text-xs font-semibold text-accent">{fromPrice(item.id, lang)}</p>
-              <a href="#contact-form" onClick={() => requestQuote(item.id)} className="text-sm font-semibold text-foreground hover:text-accent">
-                {CTA[lang]}
-              </a>
-            </div>
-          ))}
-        </div>
-      </div>
+    <section id="pricing" aria-labelledby="dev-pricing-heading" className="es-wrap es-sec">
+      <p className="es-mono">{HEADING[lang].label}</p>
+      <h2 id="dev-pricing-heading" className="es-h2"><b>{HEADING[lang].title}</b></h2>
+      <p className="es-lede">{HEADING[lang].note}</p>
+      <ul className="ev-prices">
+        {ITEMS.map((item, i) => (
+          <li key={item.id} className="ev-price">
+            <span className="es-mono">({String(i + 1).padStart(2, "0")})</span>
+            <h3 className="ev-price-name">{item.name[lang]}</h3>
+            <p className="ev-price-desc">{item.desc[lang]}</p>
+            <p className="ev-price-amt">{fromPrice(item.id, lang)}</p>
+            <a href="#contact-form" onClick={() => requestQuote(item.id)} className="ev-price-cta">
+              {CTA[lang].replace(/\s*[→←]$/, "")}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

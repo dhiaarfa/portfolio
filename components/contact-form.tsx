@@ -14,12 +14,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 type Service = "design" | "development" | "training" | "other"
 type Field = "name" | "email" | "message"
 
-const inputClass = (invalid: boolean) =>
-  `w-full px-4 py-3 border rounded-xl bg-background focus:outline-none focus:ring-2 transition-all touch-manipulation text-base disabled:opacity-60 ${
-    invalid
-      ? "border-red-500 focus:ring-red-500/40 focus:border-red-500"
-      : "border-border focus:ring-accent focus:border-accent"
-  }`
+const inputClass = (invalid: boolean) => `es-input${invalid ? " is-invalid" : ""}`
 
 /** `defaultService` preselects the dropdown for the page the form sits on
  *  (it used to say "Design" even on /trainer and /developer). */
@@ -93,7 +88,7 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
   })
   const fieldError = (field: Field) =>
     fieldErrors[field] ? (
-      <p id={`${field}-error`} className="flex items-center gap-1.5 text-sm text-red-600 dark:text-red-400">
+      <p id={`${field}-error`} className="es-err">
         <AlertCircle className="h-4 w-4 shrink-0" />
         {fieldErrors[field]}
       </p>
@@ -144,19 +139,14 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
   }
 
   return (
-    <motion.div
-      className="w-full max-w-2xl mx-auto"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true }}
-    >
-      <form onSubmit={handleSubmit} noValidate className="space-y-6">
+    <div className="es-form-card">
+      <form onSubmit={handleSubmit} noValidate className="es-form">
         <input type="text" name="website" value={formData.website} readOnly tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+        <div className="es-pair">
         {/* Name Field */}
-        <div className="space-y-2">
-          <label htmlFor="name" className="block text-sm font-semibold">
-            {t("contactFormNameLabel")} <span className="text-accent">*</span>
+        <div className="es-field">
+          <label htmlFor="name" className="es-label">
+            {t("contactFormNameLabel")} <span className="es-req">*</span>
           </label>
           <input
             type="text"
@@ -169,16 +159,16 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
             onChange={handleChange}
             required
             placeholder={t("contactFormNamePlaceholder")}
-            className={`${inputClass(!!fieldErrors.name)} min-h-[44px]`}
+            className={inputClass(!!fieldErrors.name)}
             disabled={status === "loading"}
           />
           {fieldError("name")}
         </div>
 
         {/* Email Field */}
-        <div className="space-y-2">
-          <label htmlFor="email" className="block text-sm font-semibold">
-            {t("contactFormEmailLabel")} <span className="text-accent">*</span>
+        <div className="es-field">
+          <label htmlFor="email" className="es-label">
+            {t("contactFormEmailLabel")} <span className="es-req">*</span>
           </label>
           <input
             type="email"
@@ -191,16 +181,17 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
             onChange={handleChange}
             required
             placeholder={t("contactFormEmailPlaceholder")}
-            className={`${inputClass(!!fieldErrors.email)} min-h-[44px]`}
+            className={inputClass(!!fieldErrors.email)}
             disabled={status === "loading"}
           />
           {fieldError("email")}
         </div>
+        </div>
 
         {/* Service Type Dropdown */}
-        <div className="space-y-2">
-          <label htmlFor="service" className="block text-sm font-semibold">
-            {t("contactFormServiceLabel")} <span className="text-accent">*</span>
+        <div className="es-field">
+          <label htmlFor="service" className="es-label">
+            {t("contactFormServiceLabel")} <span className="es-req">*</span>
           </label>
           <select
             id="service"
@@ -208,7 +199,7 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
             value={formData.service}
             onChange={handleChange}
             required
-            className={`${inputClass(false)} min-h-[44px]`}
+            className={`${inputClass(false)} es-select`}
             disabled={status === "loading"}
           >
             <option value="design">{t("contactFormServiceDesign")}</option>
@@ -219,9 +210,9 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
         </div>
 
         {/* Message Field */}
-        <div className="space-y-2">
-          <label htmlFor="message" className="block text-sm font-semibold">
-            {t("contactFormMessageLabel")} <span className="text-accent">*</span>
+        <div className="es-field">
+          <label htmlFor="message" className="es-label">
+            {t("contactFormMessageLabel")} <span className="es-req">*</span>
           </label>
           <textarea
             id="message"
@@ -233,7 +224,7 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
             required
             placeholder={t("contactFormMessagePlaceholder")}
             rows={5}
-            className={`${inputClass(!!fieldErrors.message)} min-h-[120px] resize-y`}
+            className={`${inputClass(!!fieldErrors.message)} es-textarea`}
             disabled={status === "loading"}
           />
           {fieldError("message")}
@@ -272,17 +263,15 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
         )}
 
         {/* Submit Button */}
-        <motion.button
+        <button
           type="submit"
           aria-busy={status === "loading"}
           disabled={status === "loading" || status === "success"}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          className="w-full px-6 py-3 min-h-[48px] btn-green disabled:opacity-60 disabled:cursor-not-allowed font-semibold rounded-xl transition-all flex items-center justify-center gap-2 touch-manipulation text-base"
+          className="es-submit"
         >
           {status === "loading" ? (
             <>
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <span className="es-spin" aria-hidden />
               {t("contactFormSending")}
             </>
           ) : status === "success" ? (
@@ -296,19 +285,19 @@ export default function ContactForm({ defaultService = "design" }: { defaultServ
               {t("contactFormSendMessage")}
             </>
           )}
-        </motion.button>
+        </button>
 
-        <p className="text-xs text-muted-foreground text-center">
+        <p className="es-note">
           {t("contactFormPrivacyNote")}{" "}
-          <Link href="/privacy" className="underline hover:text-accent">{t("footerPrivacyLink")}</Link>
+          <Link href="/privacy" className="es-ul">{t("footerPrivacyLink")}</Link>
         </p>
-        <p className="text-xs text-muted-foreground text-center">
+        <p className="es-note">
           {t("contactFormFooterNote")}{" "}
-          <a href="mailto:mohameddhiaarfa@gmail.com" className="text-accent hover:underline font-medium">
+          <a href="mailto:mohameddhiaarfa@gmail.com" className="es-ul">
             mohameddhiaarfa@gmail.com
           </a>
         </p>
       </form>
-    </motion.div>
+    </div>
   )
 }

@@ -1,99 +1,71 @@
 "use client"
 
+import type React from "react"
+import Image from "next/image"
 import { Link } from "next-view-transitions"
-import { Compass, Palette, Code2 } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import Navbar from "@/components/navbar-new"
 import Footer from "@/components/footer"
 import { useLanguage } from "@/components/language-provider"
 
+// The home desk's objects, scattered: they wandered off too.
+// [file, x, y, rotation, width % of the stage, float index, tag]
+const STRAYS = [
+  ["football", "4%", "52%", "0deg", 13, 0, "01"],
+  ["camera-polaroid", "74%", "16%", "8deg", 21, 1, "02"],
+  ["clapper", "80%", "56%", "-9deg", 15, 2, "03"],
+  ["app-ps", "14%", "20%", "-8deg", 6.5, 3, ""],
+  ["app-claude", "66%", "74%", "7deg", 5, 4, ""],
+] as const
+
 export default function NotFound() {
   const { t } = useLanguage()
+  const places = [
+    ["/designer", t("notFoundDesignLabel")],
+    ["/trainer", t("notFoundTrainingLabel")],
+    ["/developer", t("notFoundWebDevLabel")],
+  ] as const
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
-      <main id="main-content" className="relative flex-1 flex items-center justify-center px-6 pt-24 pb-16 overflow-hidden">
-        {/* Dot-network motif, echoing the homepage hero, a 404 is still a
-            moment where a visitor is evaluating the site, so it gets the
-            same visual language instead of a generic bare card. */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.16] bg-dot-grid"
-          style={{
-            maskImage: "radial-gradient(ellipse 60% 60% at 50% 40%, black, transparent)",
-            WebkitMaskImage: "radial-gradient(ellipse 60% 60% at 50% 40%, black, transparent)",
-          }}
-          aria-hidden
-        />
-
-        <div
-          className="pointer-events-none absolute left-[12%] top-[22%] h-3 w-3 rounded-full bg-accent/50 animate-float"
-          style={{ animationDelay: "0.3s" }}
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute right-[16%] top-[30%] h-2.5 w-2.5 rounded-full bg-accent/35 animate-float"
-          style={{ animationDelay: "1.4s" }}
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute right-[22%] bottom-[26%] h-3 w-3 rounded-full bg-accent/60 animate-float"
-          style={{ animationDelay: "2.2s" }}
-          aria-hidden
-        />
-
-        <div className="relative text-center max-w-lg">
-          <div className="mb-5 flex justify-center">
-            <span className="relative grid h-20 w-20 place-items-center rounded-full bg-accent-subtle animate-float">
-              <Compass className="h-9 w-9 text-accent" />
+      <main id="main-content" className="ep ep-404 flex-1">
+        <div className="ep-404-stage">
+          {STRAYS.map(([f, x, y, r, w, i, tag]) => (
+            <span key={f} className="ep-objw" style={{ "--x": x, "--y": y, "--w": `${w}%` } as React.CSSProperties} aria-hidden>
+              <Image src={`/img/e/${f}.webp`} alt="" width={320} height={320} priority={i < 3} sizes="(max-width: 760px) 24vw, 220px" className={f.startsWith("app-") ? "ep-obj ep-app" : "ep-obj"} style={{ "--r": r, "--i": i } as React.CSSProperties} />
+              {tag && <span className="ep-tag">({tag})</span>}
             </span>
-          </div>
-          <p className="text-7xl sm:text-8xl font-display font-black text-accent mb-2 leading-none">404</p>
-          <h1 className="text-2xl lg:text-3xl font-bold text-foreground mb-3">
-            {t("notFoundHeading")}
-          </h1>
-          <p className="text-muted-foreground text-base lg:text-lg mb-8 leading-relaxed">
-            {t("notFoundDesc")}
-          </p>
+          ))}
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
-            <Link
-              href="/designer"
-              className="tactile tactile-hover group flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 transition-all hover:border-accent/40 hover:shadow-md"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-accent-gradient text-white">
-                <Palette className="h-5 w-5" />
-              </span>
-              <span className="text-sm font-semibold text-foreground">{t("notFoundDesignLabel")}</span>
-            </Link>
-            <Link
-              href="/trainer"
-              className="tactile tactile-hover group flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 transition-all hover:border-accent/40 hover:shadow-md"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-accent-gradient text-white">
-                <Compass className="h-5 w-5" />
-              </span>
-              <span className="text-sm font-semibold text-foreground">{t("notFoundTrainingLabel")}</span>
-            </Link>
-            <Link
-              href="/developer"
-              className="tactile tactile-hover group flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 transition-all hover:border-accent/40 hover:shadow-md"
-            >
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-accent-gradient text-white">
-                <Code2 className="h-5 w-5" />
-              </span>
-              <span className="text-sm font-semibold text-foreground">{t("notFoundWebDevLabel")}</span>
-            </Link>
-          </div>
+          <div className="ep-404-txt">
+            <p className="ep-404-n" aria-hidden>404</p>
+            <h1 className="ep-h1 ep-404-h">{t("notFoundHeading")}</h1>
+            <p className="ep-lede ep-404-d">{t("notFoundDesc")}</p>
 
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Link href="/" className="btn-green">
-              {t("notFoundGoHome")}
-            </Link>
-            <Link href="/freebies" className="btn-outline">
-              {t("notFoundFreeResources")}
-            </Link>
-            <Link href="/#contact" className="btn-outline">
-              {t("contact")}
-            </Link>
+            <ul className="ep-404-places">
+              {places.map(([href, label], k) => (
+                <li key={href}>
+                  <Link href={href}>
+                    <span className="ep-mono">({String(k + 1).padStart(2, "0")})</span>
+                    {label}
+                    <ArrowRight className="ep-404-arr" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="he-btns ep-404-btns">
+              <Link href="/" className="he-pill">
+                {t("notFoundGoHome")}
+              </Link>
+              <Link href="/freebies" className="he-pill he-ghost">
+                {t("notFoundFreeResources")}
+              </Link>
+              <Link href="/#contact" className="he-pill he-ghost">
+                {t("contact")}
+              </Link>
+            </div>
           </div>
         </div>
       </main>

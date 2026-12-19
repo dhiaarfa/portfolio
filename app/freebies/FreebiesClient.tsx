@@ -1,11 +1,11 @@
 "use client"
 
+import type React from "react"
 import { useState, useSyncExternalStore } from "react"
 import { YouTubeFacade } from "@/components/youtube-facade"
 import { useAutoAnimate } from "@formkit/auto-animate/react"
-import { motion } from "framer-motion"
 import Image from "next/image"
-import { Download, Lock, CheckCircle, X, Mail, Youtube, BookOpen, ExternalLink, GraduationCap, Wrench } from "lucide-react"
+import { Download, Lock, CheckCircle, X, Mail, ExternalLink } from "lucide-react"
 import { publishedFreebies, type Freebie } from "@/lib/freebies"
 import { learningResources, type LearningResource } from "@/lib/learning-resources"
 import { useLanguage } from "@/components/language-provider"
@@ -14,13 +14,6 @@ import { siteConfig } from "@/lib/site-config"
 
 type Category = "all" | "design" | "training" | "development"
 type ResourceFilter = "all" | LearningResource["category"]
-
-const resourceIcon = (type: LearningResource["type"]) => {
-  if (type === "youtube") return Youtube
-  if (type === "course") return GraduationCap
-  if (type === "tool") return Wrench
-  return BookOpen
-}
 
 function resourceCategoryLabel(cat: LearningResource["category"], t: (k: string) => string) {
   const map: Record<LearningResource["category"], string> = {
@@ -159,31 +152,6 @@ export default function FreebiesClient() {
     }
   }
 
-  // Charte-graphique pass (Oct 2026): freebies used to get a pink/amber/blue
-  // treatment by category -- retired in favor of the site's single green
-  // accent. Keys kept (pink/amber/blue) since freebie data still tags each
-  // item with one of these three, but they now all resolve to the same look.
-  const colorMap = {
-    pink: {
-      bg: "bg-accent-subtle",
-      border: "border-accent/20",
-      icon: "text-accent",
-      badge: "bg-accent-subtle text-accent",
-    },
-    amber: {
-      bg: "bg-accent-subtle",
-      border: "border-accent/20",
-      icon: "text-accent",
-      badge: "bg-accent-subtle text-accent",
-    },
-    blue: {
-      bg: "bg-accent-subtle",
-      border: "border-accent/20",
-      icon: "text-accent",
-      badge: "bg-accent-subtle text-accent",
-    },
-  } as const
-
   const categoryLabel = (cat: Category) => {
     if (cat === "design") return t("freebiesCategoryDesign")
     if (cat === "training") return t("freebiesCategoryTraining")
@@ -197,204 +165,164 @@ export default function FreebiesClient() {
     return t("freebiesCategoryDevelopment")
   }
 
-  return (
-    <>
-      <section className="relative overflow-hidden pt-[5.5rem] pb-12 px-6 text-center">
-        {/* Dot-grid wash, the same signature texture used on Home/Designer/
-            404/footer -- Freebies and Insights were the two pages where the
-            hero "spirit" was completely absent (flat bare header), per the
-            site-wide consistency audit. */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.16] bg-dot-grid"
-          style={{
-            maskImage: "radial-gradient(ellipse 60% 60% at 50% 40%, black, transparent)",
-            WebkitMaskImage: "radial-gradient(ellipse 60% 60% at 50% 40%, black, transparent)",
-          }}
-          aria-hidden
-        />
-        <div className="relative">
-          <p className="label mb-3">{t("freebies.title")}</p>
-          <h1 className="h1-article text-foreground mb-4">
-            {t("freebies.heroTitle")}{" "}
-            <span className="text-accent">{t("freebies.heroHighlight")}</span>
-          </h1>
-          <p className="text-muted-foreground max-w-xl mx-auto text-base lg:text-lg leading-relaxed">
-            {t("freebies.subtitle")}
-          </p>
-          <p className="mt-4 text-sm font-medium text-accent">{t("freebies.socialProof")}</p>
+  // Hero desk: a folder with three real first pages spilling out (one per
+  // category), Mohamed's photo clipped to it, his tools floating around.
+  const papers = [
+    ["brand-brief-template", "design"],
+    ["icebreakers-guide", "training"],
+    ["nextjs-supabase-checklist", "development"],
+  ] as const
+  const tools = [
+    ["pantone", "0%", "60%", "-9deg", 30, 0],
+    ["app-ps", "84%", "6%", "8deg", 13, 1],
+    ["app-ai", "92%", "40%", "-8deg", 9, 2],
+    ["app-claude", "6%", "8%", "-6deg", 11, 3],
+  ] as const
 
-          <div className="flex justify-center gap-2 mt-8 flex-wrap">
-            {(["all", "design", "training", "development"] as Category[]).map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                aria-pressed={activeCategory === cat}
-                className={`px-5 py-2.5 rounded-xl text-sm lg:text-base font-medium transition-all ${
-                  activeCategory === cat
-                    ? "bg-accent text-white shadow-md shadow-green-500/20"
-                    : "bg-muted text-muted-foreground hover:bg-muted/80"
-                }`}
-              >
-                {categoryLabel(cat)}
-                <span className="ms-1.5 tabular-nums font-normal">
-                  {cat === "all" ? freebies.length : freebies.filter((f) => f.category === cat).length}
+  return (
+    <div className="ep ep-free">
+      <section className="ep-wrap ep-hero">
+        <div className="ep-hero-txt">
+          <p className="ep-mono ep-kicker">({t("freebies.title")})</p>
+          <h1 className="ep-h1">
+            {t("freebies.heroTitle")} <span className="ep-g">{t("freebies.heroHighlight")}</span>
+          </h1>
+          <p className="ep-lede">{t("freebies.subtitle")}</p>
+          <p className="ep-proof"><span className="he-dot" aria-hidden />{t("freebies.socialProof")}</p>
+        </div>
+
+        <div className="ep-desk-wrap">
+          <div className="ep-desk ep-fdesk" aria-hidden>
+            <div className="ep-fold">
+              <span className="ep-fold-back" />
+              <span className="ep-fold-tab">{t("freebies.title")}</span>
+              {papers.map(([id], k) => (
+                <span key={id} className={`ep-paper ep-paper-${k + 1}`}>
+                  <Image src={`/images/freebies/previews/${id}.jpg`} alt="" width={360} height={509} sizes="(max-width: 760px) 30vw, 170px" priority={k === 0} />
+                  <span className="ep-ptag">({String(k + 1).padStart(2, "0")})</span>
                 </span>
-              </button>
+              ))}
+              <span className="ep-fold-front">
+                <span className="ep-clip">
+                  <Image src="/images/photos/dhia-main.png" alt="" width={160} height={170} sizes="80px" />
+                </span>
+              </span>
+            </div>
+            {tools.map(([f, x, y, r, w, i]) => (
+              <span key={f} className="ep-objw" style={{ "--x": x, "--y": y, "--w": `${w}%` } as React.CSSProperties}>
+                <Image src={`/img/e/${f}.webp`} alt="" width={320} height={320} sizes="(max-width: 760px) 30vw, 160px" className={f.startsWith("app-") ? "ep-obj ep-app" : "ep-obj"} style={{ "--r": r, "--i": i } as React.CSSProperties} />
+              </span>
             ))}
           </div>
+          <p className="ep-legend" aria-hidden>
+            {papers.map(([id, cat], k) => (
+              <span key={id}>({String(k + 1).padStart(2, "0")}) {freebieCategoryLabel(cat)}</span>
+            ))}
+          </p>
         </div>
       </section>
 
-      <section id="freebies-grid" className="pb-20 px-6 scroll-mt-24">
-        <div ref={freebiesGridRef} className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <section id="freebies-grid" className="ep-wrap ep-sec ep-fsec scroll-mt-24">
+        <div className="ep-chips" role="group">
+          {(["all", "design", "training", "development"] as Category[]).map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveCategory(cat)}
+              aria-pressed={activeCategory === cat}
+              className="ep-chip"
+            >
+              {categoryLabel(cat)}
+              <span className="ep-chip-n">
+                {cat === "all" ? freebies.length : freebies.filter((f) => f.category === cat).length}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div ref={freebiesGridRef} className="ep-grid">
           {filtered.length === 0 ? (
-            <p className="col-span-full text-center text-muted-foreground py-12">{t("freebies.empty")}</p>
+            <p className="ep-empty">{t("freebies.empty")}</p>
           ) : (
             filtered.map((freebie, i) => {
-              const colors = colorMap[freebie.color]
               const isUnlocked = unlockedIds.includes(freebie.id)
-              // First tile in whatever's currently filtered gets a bigger
-              // "featured" bento treatment (wider span, taller preview) —
-              // positional rather than a hardcoded freebie id, so it holds
-              // up under every category filter instead of only looking
-              // right for one specific item. Needs at least 3 results or
-              // the span reads as a layout bug instead of a design choice.
-              const isFeaturedTile = i === 0 && filtered.length > 2
-
               return (
-                <motion.div
+                <div
                   key={freebie.id}
-                  // First card holds the LCP image: no fade-in, so it paints before JS runs.
-                  initial={i === 0 ? false : { opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.4, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className={`tactile tactile-hover relative overflow-hidden rounded-2xl border flex flex-col transition-all hover:shadow-lg cursor-pointer bg-card ${colors.border} ${isFeaturedTile ? "sm:col-span-2" : ""}`}
+                  className="ep-card ep-fcard"
                   onClick={() => !isUnlocked && setSelectedFreebie(freebie)}
                 >
-                  {freebie.bgImage ? (
-                    <div className={`relative w-full ${isFeaturedTile ? "h-48 sm:h-56" : "h-36"}`}>
+                  <div className="ep-fcard-img">
+                    {freebie.bgImage ? (
                       <Image
                         src={freebie.bgImage}
                         alt=""
                         fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 340px"
                         className="object-cover"
-                        // First card is the page's largest image (LCP).
+                        // First card is the page's largest image below the hero.
                         priority={i === 0}
                       />
-                      {/* Real first page of the PDF (roadmap: show what you
-                          get, not "trust me"). Built by
-                          scripts/build-freebie-previews.sh. */}
-                      {freebie.delivery.kind === "pdf" && (
-                        <div className={`absolute bottom-0 end-4 translate-y-3 rotate-[-3deg] overflow-hidden rounded-t-md border border-black/10 bg-white shadow-xl ${isFeaturedTile ? "w-32 sm:w-36" : "w-24"}`}>
-                          <Image
-                            src={pdfPreview(freebie.delivery.path)}
-                            alt=""
-                            width={360}
-                            height={509}
-                            sizes="144px"
-                            className="h-auto w-full"
-                          />
-                        </div>
-                      )}
+                    ) : (
+                      // No photo for this one: a plain sheet of template tiles,
+                      // not a fake screenshot of the real file.
+                      <span className="ep-tiles" aria-hidden>
+                        <i /><i /><i /><i /><i /><i />
+                      </span>
+                    )}
+                    {/* Real first page of the PDF (built by
+                        scripts/build-freebie-previews.sh). */}
+                    {freebie.delivery.kind === "pdf" && (
+                      <span className="ep-fcard-page">
+                        <Image src={pdfPreview(freebie.delivery.path)} alt="" width={360} height={509} sizes="110px" className="h-auto w-full" />
+                      </span>
+                    )}
+                  </div>
+                  <div className="ep-fcard-body">
+                    <span className="ep-mono">{freebieCategoryLabel(freebie.category)}</span>
+                    <h3 className="ep-h3">{freebieText(freebie, "title", t)}</h3>
+                    <p className="ep-cardp">{freebieText(freebie, "description", t)}</p>
+                    <div className="ep-fmeta">
+                      <span className="ep-mono">{freebieText(freebie, "format", t)}</span>
+                      <span className="ep-benefit">{freebieText(freebie, "benefit", t)}</span>
                     </div>
-                  ) : (
-                    // A stylized generic preview, not a fake screenshot of the
-                    // real file, just a "this is a downloadable document/template"
-                    // visual cue, since "trust me, it's useful" reads weaker than
-                    // showing something resembling what you're about to get.
-                    <div className={`relative w-full ${isFeaturedTile ? "h-48 sm:h-56" : "h-36"} ${colors.bg} flex items-center justify-center overflow-hidden`}>
-                      <div
-                        className="pointer-events-none absolute inset-0 opacity-[0.35]"
-                        style={{
-                          backgroundImage: "radial-gradient(currentColor 1px, transparent 1px)",
-                          backgroundSize: "16px 16px",
-                          color: "var(--site-accent)",
+                    {isUnlocked ? (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          const url =
+                            freebie.delivery.kind === "canva"
+                              ? freebie.delivery.url
+                              : `${window.location.origin}${freebie.delivery.path}`
+                          triggerDownload(url, freebie.delivery.kind)
                         }}
-                        aria-hidden
-                      />
-                      {freebie.delivery.kind === "canva" ? (
-                        <div className="relative grid grid-cols-2 gap-1.5 rotate-[-4deg]">
-                          <div className={`h-8 w-14 rounded-md ${colors.badge}`} />
-                          <div className="h-8 w-14 rounded-md bg-white/70 dark:bg-white/10" />
-                          <div className="h-8 w-14 rounded-md bg-white/70 dark:bg-white/10" />
-                          <div className={`h-8 w-14 rounded-md ${colors.badge}`} />
-                        </div>
-                      ) : (
-                        <div className="relative flex h-20 w-16 flex-col gap-1.5 rounded-md bg-white/90 dark:bg-white/10 p-2.5 shadow-sm rotate-[-3deg]">
-                          <div className={`h-1.5 w-8 rounded-full ${colors.badge}`} />
-                          <div className="h-1 w-full rounded-full bg-black/10 dark:bg-white/20" />
-                          <div className="h-1 w-full rounded-full bg-black/10 dark:bg-white/20" />
-                          <div className="h-1 w-3/4 rounded-full bg-black/10 dark:bg-white/20" />
-                          <div className="mt-auto h-1 w-1/2 rounded-full bg-black/10 dark:bg-white/20" />
-                        </div>
-                      )}
-                      <span className="absolute bottom-2 right-3 text-2xl">{freebie.emoji}</span>
-                    </div>
-                  )}
-                  <div className="relative z-10 flex flex-col gap-4 p-6 flex-1">
-                  <span className={`self-start text-xs font-semibold px-2.5 py-1 rounded-full ${colors.badge}`}>
-                    {freebieCategoryLabel(freebie.category)}
-                  </span>
-
-                  <div>
-                    <h3 className={`font-bold text-foreground leading-snug ${isFeaturedTile ? "text-lg lg:text-xl" : "text-base lg:text-lg"}`}>{freebieText(freebie, "title", t)}</h3>
-                    <p className="text-sm lg:text-base text-muted-foreground mt-2 leading-relaxed">{freebieText(freebie, "description", t)}</p>
+                        className="he-pill ep-fbtn"
+                      >
+                        <Download className="h-4 w-4" />
+                        {t("freebies.downloadAgain")}
+                      </button>
+                    ) : (
+                      <button type="button" className="he-pill ep-fbtn">
+                        <Lock className="h-3.5 w-3.5" />
+                        {t("freebies.unlockBtn")}
+                      </button>
+                    )}
                   </div>
-
-                  <div className="flex items-center justify-between mt-auto pt-3 border-t border-border/60">
-                    <span className="text-xs lg:text-sm text-muted-foreground">{freebieText(freebie, "format", t)}</span>
-                    <span className={`text-xs lg:text-sm font-medium ${colors.icon}`}>{freebieText(freebie, "benefit", t)}</span>
-                  </div>
-
-                  {isUnlocked ? (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        const url =
-                          freebie.delivery.kind === "canva"
-                            ? freebie.delivery.url
-                            : `${window.location.origin}${freebie.delivery.path}`
-                        triggerDownload(url, freebie.delivery.kind)
-                      }}
-                      className="flex items-center justify-center gap-2 w-full py-3 bg-accent hover:opacity-90 text-white text-sm lg:text-base font-semibold rounded-xl transition-colors"
-                    >
-                      <Download className="w-4 h-4" />
-                      {t("freebies.downloadAgain")}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="flex items-center justify-center gap-2 w-full py-3 bg-foreground hover:opacity-90 text-background text-sm lg:text-base font-semibold rounded-xl transition-colors"
-                    >
-                      <Lock className="w-3.5 h-3.5" />
-                      {t("freebies.unlockBtn")}
-                    </button>
-                  )}
-                  </div>
-                </motion.div>
+                </div>
               )
             })
           )}
 
           {activeCategory === "all" && (
-            <div className="tactile tactile-hover rounded-2xl border border-dashed border-border bg-muted/30 p-6 flex flex-col justify-center text-center gap-4 min-h-[280px]">
-              <div className="w-12 h-12 rounded-xl bg-accent-subtle flex items-center justify-center mx-auto">
-                <Mail className="w-6 h-6 text-accent" />
-              </div>
-              <div>
-                <h3 className="font-bold text-foreground text-lg">{t("freebies.moreComingTitle")}</h3>
-                <p className="text-sm text-muted-foreground mt-2">{t("freebies.moreComingDesc")}</p>
-              </div>
+            <div className="ep-card ep-soon">
+              <span className="ep-mono">(+)</span>
+              <h3 className="ep-h3">{t("freebies.moreComingTitle")}</h3>
+              <p className="ep-cardp">{t("freebies.moreComingDesc")}</p>
               {/* Dec 2026: "Notify me" asks for news of new freebies, so it goes
                   to the newsletter signup below, not the footer's call block. */}
-              <a
-                href="#newsletter"
-                className="inline-flex items-center justify-center gap-2 w-full py-3 bg-accent hover:opacity-90 text-white text-sm font-semibold rounded-xl transition-colors"
-              >
+              <a href="#newsletter" className="he-pill he-ghost ep-fbtn">
+                <Mail className="h-4 w-4" />
                 {t("freebies.notifyBtn")}
               </a>
             </div>
@@ -403,97 +331,60 @@ export default function FreebiesClient() {
       </section>
 
       {/* Curated learning resources */}
-      <section className="pb-16 px-6 bg-muted/20">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-8">
-            <p className="label mb-2">{t("freebies.learnMore")}</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
-              {t("freebies.learnSectionTitle")}
-            </h2>
-            <p className="text-muted-foreground text-sm max-w-xl mx-auto">
-              {t("freebies.learnSectionDesc")}
-            </p>
-          </div>
+      <section className="ep-wrap ep-sec ep-split ep-learn">
+        <div className="ep-sh">
+          <p className="ep-mono">({t("freebies.learnMore")})</p>
+          <h2 className="ep-h2">{t("freebies.learnSectionTitle")}</h2>
+          <p className="ep-note">{t("freebies.learnSectionDesc")}</p>
+        </div>
 
-          <div className="flex justify-center gap-2 mb-8 flex-wrap">
+        <div>
+          <div className="ep-chips">
             {(["all", "design", "training", "development", "marketing"] as ResourceFilter[]).map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setResourceFilter(cat)}
-                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                  resourceFilter === cat
-                    ? "bg-accent text-white shadow-md shadow-green-500/20"
-                    : "bg-background border border-border text-muted-foreground hover:border-accent/30"
-                }`}
+                aria-pressed={resourceFilter === cat}
+                className="ep-chip"
               >
                 {t(`resourceFilter.${cat}`)}
               </button>
             ))}
           </div>
 
-          <div ref={resourcesGridRef} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredResources.map((resource, i) => {
-              const Icon = resourceIcon(resource.type)
-              return (
-                <motion.article
-                  key={resource.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.4, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="tactile tactile-hover flex flex-col rounded-2xl border border-border bg-card overflow-hidden transition-all hover:border-accent/30 hover:shadow-md"
-                >
-                  {resource.youtubeId && (
-                    <div className="relative aspect-video bg-muted">
+          <div ref={resourcesGridRef} className="ep-res">
+            {filteredResources.map((resource) => (
+              <article key={resource.id} className="ep-resrow">
+                {(resource.youtubeId || resource.image) && (
+                  <div className="ep-resimg">
+                    {resource.youtubeId ? (
                       <YouTubeFacade id={resource.youtubeId} title={t(resource.titleKey)} />
-                    </div>
-                  )}
-                  {resource.image && (
-                    <div className="relative aspect-video bg-muted overflow-hidden">
-                      <Image
-                        src={resource.image}
-                        alt=""
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover"
-                        aria-hidden
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-col flex-1 p-5 gap-3">
-                    <div className="flex items-start gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-subtle text-accent">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <span className="text-[10px] font-bold text-muted-foreground">
-                          {resourceCategoryLabel(resource.category, t)} · {resource.type}
-                        </span>
-                        <h3 className="font-semibold text-foreground leading-snug mt-0.5">{t(resource.titleKey)}</h3>
-                      </div>
-                    </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed flex-1">{t(resource.descriptionKey)}</p>
-                    <a
-                      href={resource.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
-                    >
-                      {resource.type === "youtube" ? t("freebies.watchYoutube") : t("freebies.openResource")}
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
+                    ) : (
+                      <Image src={resource.image!} alt="" fill sizes="(max-width: 640px) 92vw, 220px" className="object-cover" aria-hidden />
+                    )}
                   </div>
-                </motion.article>
-              )
-            })}
+                )}
+                <div className="ep-resbody">
+                  <span className="ep-mono">
+                    {resourceCategoryLabel(resource.category, t)} · {resource.type}
+                  </span>
+                  <h3 className="ep-h3">{t(resource.titleKey)}</h3>
+                  <p className="ep-cardp">{t(resource.descriptionKey)}</p>
+                  <a href={resource.url} target="_blank" rel="noopener noreferrer" className="ep-link">
+                    {resource.type === "youtube" ? t("freebies.watchYoutube") : t("freebies.openResource")}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       {selectedFreebie && (
         <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="ep-modal-bg"
           onClick={() => {
             setSelectedFreebie(null)
             setStatus("idle")
@@ -501,7 +392,7 @@ export default function FreebiesClient() {
           }}
         >
           <div
-            className="bg-card text-card-foreground rounded-2xl p-8 max-w-md w-full shadow-2xl relative border border-border"
+            className="ep ep-modal" role="dialog" aria-modal="true"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -511,29 +402,27 @@ export default function FreebiesClient() {
                 setStatus("idle")
                 setDownloadUrl(null)
               }}
-              className="absolute top-4 right-4 text-muted-foreground hover:text-foreground"
+              className="ep-x"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
             </button>
 
             {status === "success" && downloadUrl ? (
-              <div className="text-center py-2">
-                <div className="w-14 h-14 bg-accent-subtle rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle className="w-7 h-7 text-accent" />
-                </div>
-                <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">{t("freebies.successTitle")}</h3>
-                <p className="text-muted-foreground text-sm lg:text-base mb-5">{t("freebies.successMsg")}</p>
+              <div className="ep-ok">
+                <p className="ep-mono ep-okline"><CheckCircle className="h-4 w-4" aria-hidden />{freebieText(selectedFreebie, "title", t)}</p>
+                <h3 className="ep-h3 ep-mh">{t("freebies.successTitle")}</h3>
+                <p className="ep-cardp">{t("freebies.successMsg")}</p>
                 <a
                   href={downloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => downloadKind && triggerDownload(downloadUrl, downloadKind)}
-                  className="btn-green mt-1 inline-flex"
+                  className="he-pill ep-mt"
                 >
                   {downloadKind === "canva" ? t("freebies.openTemplate") : t("freebies.downloadNow")}
                 </a>
-                <p className="mt-4 text-sm text-muted-foreground">
+                <p className="ep-note">
                   {t("freebies.emailCopy")} <b>{formData.email}</b>
                 </p>
 
@@ -541,13 +430,13 @@ export default function FreebiesClient() {
                     conversion path": a quiet next step after the download,
                     not a hard sell -- one line + one outline link to the
                     same Cal.com link used everywhere else on the site. */}
-                <div className="mt-6 pt-5 border-t border-border">
-                  <p className="text-sm text-muted-foreground mb-3">{t("freebies.conversionNudge")}</p>
+                <div className="ep-nudge">
+                  <p className="ep-note">{t("freebies.conversionNudge")}</p>
                   <a
                     href={siteConfig.calendlyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-muted"
+                    className="he-pill he-ghost ep-mt"
                   >
                     {t("bookFreeConsultation")}
                   </a>
@@ -556,7 +445,7 @@ export default function FreebiesClient() {
             ) : (
               <>
                 {selectedFreebie.bgImage ? (
-                  <div className="relative w-full h-32 rounded-xl overflow-hidden mb-4">
+                  <div className="ep-mimg">
                     <Image
                       src={selectedFreebie.bgImage}
                       alt=""
@@ -565,14 +454,13 @@ export default function FreebiesClient() {
                       className="object-cover"
                     />
                   </div>
-                ) : (
-                  <div className="text-2xl mb-2">{selectedFreebie.emoji}</div>
-                )}
-                <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-1">{selectedFreebie.title}</h3>
-                <p className="text-sm lg:text-base text-muted-foreground mb-4">{selectedFreebie.description}</p>
-                <p className="text-xs text-muted-foreground mb-6">{t("freebies.afterSignup")}</p>
+                ) : null}
+                <p className="ep-mono">{freebieCategoryLabel(selectedFreebie.category)}</p>
+                <h3 className="ep-h3 ep-mh">{selectedFreebie.title}</h3>
+                <p className="ep-cardp">{selectedFreebie.description}</p>
+                <p className="ep-note">{t("freebies.afterSignup")}</p>
 
-                <form onSubmit={handleUnlock} className="flex flex-col gap-3">
+                <form onSubmit={handleUnlock} className="ep-form">
                   <input type="text" name="website" value={formData.website} readOnly tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <input
                     type="text"
@@ -580,7 +468,7 @@ export default function FreebiesClient() {
                     placeholder={t("freebies.namePlaceholder")}
                     value={formData.name}
                     onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
-                    className="px-4 py-3.5 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
+                    className="ep-input"
                   />
                   <input
                     type="email"
@@ -588,16 +476,16 @@ export default function FreebiesClient() {
                     placeholder={t("freebies.emailPlaceholder")}
                     value={formData.email}
                     onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
-                    className="px-4 py-3.5 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-base focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent"
+                    className="ep-input"
                   />
-                  <p className="text-xs text-muted-foreground -mt-1">{t("freebies.privacyNote")}</p>
+                  <p className="ep-note ep-tight">{t("freebies.privacyNote")}</p>
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="flex items-center justify-center gap-2 py-3.5 bg-accent hover:opacity-90 disabled:opacity-60 text-white font-semibold rounded-xl text-base transition-colors"
+                    className="he-pill ep-submit"
                   >
                     {status === "loading" ? (
-                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      <span className="ep-spin" aria-hidden />
                     ) : (
                       <>
                         <Download className="w-4 h-4" />
@@ -606,15 +494,15 @@ export default function FreebiesClient() {
                     )}
                   </button>
                   {status === "error" && (
-                    <p className="text-sm text-red-500 dark:text-red-400 text-center">{t("freebies.errorMsg")}</p>
+                    <p className="ep-err">{t("freebies.errorMsg")}</p>
                   )}
-                  <p className="text-sm text-muted-foreground text-center">{t("freebies.privacy")}</p>
+                  <p className="ep-note ep-center">{t("freebies.privacy")}</p>
                 </form>
               </>
             )}
           </div>
         </div>
       )}
-    </>
+    </div>
   )
 }
