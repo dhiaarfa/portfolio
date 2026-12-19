@@ -194,7 +194,7 @@ export default function Navbar() {
                 its text and force an awkward mid-word wrap. */}
             <Link href="/" aria-label={t("navHomeLabel")} className="nl-name">
               <Image src="/images/photos/dhia-main.png" alt="" width={52} height={52} className="nl-face" priority />
-              {language === "ar" ? "ضياء عرفة" : "Dhia Arfa"}
+              {language === "ar" ? "محمد ضياء عرفة" : "Mohamed Dhia Arfa"}
             </Link>
           </motion.div>
 

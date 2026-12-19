@@ -124,8 +124,8 @@ export default function HomeE() {
               <div className="he-status"><span>{time}</span><span>{day}</span></div>
               <div className="he-sel">
                 <i /><i /><i /><i />
-                <b>Dhia</b><b>Arfa</b>
-                <span>ضياء عرفة</span>
+                <b>Mohamed</b><b>Dhia</b><b>Arfa</b>
+                <span>محمد ضياء عرفة</span>
                 <svg className="he-cursor" viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-3 7z" fill="#111" stroke="#fff" strokeWidth="1.2" /></svg>
               </div>
             </div>
@@ -139,7 +139,7 @@ export default function HomeE() {
                 width={640}
                 height={640}
                 sizes="200px"
-                style={{ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my, ["--w" as string]: `${w}px`, rotate: r }}
+                style={{ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my, ["--w" as string]: `${w}px`, ["--i" as string]: i, rotate: r }}
               />
               <span className="he-tag" style={{ left: x, top: `calc(${y} - 20px)` }}>(0{i + 2})</span>
             </span>

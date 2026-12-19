@@ -1486,9 +1486,9 @@ body:has(.hd) .nl-header:not(.is-solid), body:has(.rh) .nl-header:not(.is-solid)
 .he-lap > img { width: 100%; height: auto; display: block; }
 .he-screen { position: absolute; left: 6.6%; top: 5%; width: 81.7%; height: 56.3%; color: #fff; direction: ltr; }
 .he-status { position: absolute; top: 5%; inset-inline: 4%; display: flex; justify-content: space-between; font: 500 11px/1 var(--font-inter); color: rgba(255, 255, 255, .78); }
-.he-sel { position: absolute; left: 5%; top: 34%; padding: 6px 12px; border: 1.5px dashed var(--e-lime); }
-.he-sel b { display: block; font-weight: 800; font-size: clamp(24px, 3.4vw, 50px); line-height: .92; letter-spacing: -.05em; }
-.he-sel span { display: block; font: 700 clamp(12px, 1.2vw, 17px)/1.5 var(--font-plex-ar); color: var(--e-lime); margin-top: 4px; }
+.he-sel { position: absolute; left: 3.5%; top: 31%; padding: 6px 12px; border: 1.5px dashed var(--e-lime); }
+.he-sel b { display: block; font-weight: 800; font-size: clamp(13px, 1.95vw, 28px); line-height: .92; letter-spacing: -.05em; }
+.he-sel span { display: block; font: 700 clamp(9px, .95vw, 14px)/1.5 var(--font-plex-ar); color: var(--e-lime); margin-top: 4px; }
 .he-sel i { position: absolute; width: 8px; height: 8px; background: #111; border: 1.5px solid var(--e-lime); }
 .he-sel i:nth-child(1) { top: -5px; left: -5px; } .he-sel i:nth-child(2) { top: -5px; right: -5px; } .he-sel i:nth-child(3) { bottom: -5px; left: -5px; } .he-sel i:nth-child(4) { bottom: -5px; right: -5px; }
 .he-cursor { position: absolute; right: -26px; bottom: -24px; width: 26px; }
@@ -1598,3 +1598,8 @@ html .font-display { font-family: var(--font-sans) !important; font-weight: 600;
 html main .he-hi, html main .he-legend, html main .he-small, html main .he-greet, html main .he-lede, html main .he-card p, html main .he-nums p { font-size: var(--fs) !important; }
 .he-hi { --fs: 13px; } .he-legend { --fs: 11px; } .he-small { --fs: 12.5px; } .he-greet { --fs: 15px; } .he-lede { --fs: 16px; } .he-card p { --fs: 15px; } .he-card .he-line { --fs: 13px; } .he-nums p { --fs: 14px; }
 [dir="rtl"] .he-hi { --fs: 14px; } [dir="rtl"] .he-legend { --fs: 13px; }
+
+/* objects float gently around the laptop */
+@keyframes he-float { 0%, 100% { translate: 0 0; } 33% { translate: 3px -9px; } 66% { translate: -3px -4px; } }
+.he-obj { animation: he-float calc(6.5s + var(--i, 0) * .9s) ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.3s); }
+@media (prefers-reduced-motion: reduce) { .he-obj { animation: none; } }

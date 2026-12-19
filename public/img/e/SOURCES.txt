@@ -7,3 +7,5 @@ pantone          Unsplash 5Hl03JE699s
 mic              Unsplash UA1nd6-Dndw
 headphones       Pexels 7772547
 laptop-dhia      Pexels 11833898, screen: /images/photos/dhia-hero-green.jpg
+football.webp (replaced 19 Dec): Pixabay 257489 "football" 3D render, Pixabay Content License (free, commercial use, no attribution needed). https://pixabay.com/illustrations/football-ball-sport-soccer-257489/
+laptop-dhia.webp (19 Dec): same Pexels 11833898 laptop; screen now shows Dhia's hero photo cut out and centred on a new lime glow.
