@@ -44,13 +44,13 @@ const PAGE_CARDS: Record<string, CardDef> = {
   "/designer": {
     image: "/images/one-space-gold.png",
     en: {
-      kicker: "Brand & design · Zia Studio",
+      kicker: "Creative Studio · Zia Studio",
       title: "Brand identity that stays consistent everywhere",
       subhead: "Logo, social templates, packaging and campaigns for cafés, travel and product brands.",
       alt: "Brand identity work by Mohamed Dhia Arfa and Zia Studio",
     },
     fr: {
-      kicker: "Marque & design · Zia Studio",
+      kicker: "Studio créatif · Zia Studio",
       title: "Une identité de marque cohérente partout",
       subhead: "Logo, templates réseaux sociaux, emballages et campagnes pour cafés, voyages et produits.",
       alt: "Identités de marque par Mohamed Dhia Arfa et Zia Studio",

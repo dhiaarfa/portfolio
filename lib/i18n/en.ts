@@ -143,7 +143,7 @@ export const en = {
   whichDoorEyebrow: "Not sure where to start?",
   whichDoorHeading: "Pick what you need, I'll filter the rest",
   whichDoorAll: "Everything",
-  whichDoorDesigner: "Design & Branding",
+  whichDoorDesigner: "Creative Studio",
   whichDoorTrainer: "Training & Facilitation",
   whichDoorDeveloper: "Web Development",
   whichDoorDevNoTestimonials:
@@ -212,7 +212,7 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   marketingCampaigns: "Marketing Campaigns",
   happyClients: "Happy Clients",
   all: "All",
-  branding: "Branding & Design",
+  branding: "Creative Studio",
   digitalDesign: "Digital Design",
   marketing: "Marketing",
   printDesign: "Print Design",
@@ -458,7 +458,7 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   "nav.resources": "Resources",
   "nav.menu.freebies": "Free templates",
   "nav.webDev": "Web Dev",
-  "nav.short.branding": "Branding",
+  "nav.short.branding": "Creative",
   "nav.short.training": "Training",
   "nav.short.webDev": "Web Dev",
 

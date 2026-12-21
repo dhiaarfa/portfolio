@@ -141,7 +141,7 @@ export const ar: Partial<Record<TranslationKey, string>> = {
   whichDoorEyebrow: "لست متأكدًا من أين تبدأ؟",
   whichDoorHeading: "اختر ما تحتاجه، وسأعرض لك الباقي",
   whichDoorAll: "الكل",
-  whichDoorDesigner: "التصميم والهوية",
+  whichDoorDesigner: "استوديو إبداعي",
   whichDoorTrainer: "التدريب والتيسير",
   whichDoorDeveloper: "تطوير الويب",
   whichDoorDevNoTestimonials:
@@ -193,7 +193,7 @@ homeWhoIHelp3: "الشركات والمؤسسات، في تونس أو خارج�
   marketingCampaigns: "الحملات التسويقية",
   happyClients: "عملاء سعيدين",
   all: "الكل",
-  branding: "الهوية والتصميم",
+  branding: "استوديو إبداعي",
   digitalDesign: "التصميم الرقمي",
   marketing: "التسويق",
   printDesign: "طباعة التصميم",
@@ -428,7 +428,7 @@ homeWhoIHelp3: "الشركات والمؤسسات، في تونس أو خارج�
   "nav.resources": "الموارد",
   "nav.menu.freebies": "قوالب مجانية",
   "nav.webDev": "تطوير الويب",
-  "nav.short.branding": "الهوية",
+  "nav.short.branding": "إبداع",
   "nav.short.training": "التدريب",
   "nav.short.webDev": "الويب",
 

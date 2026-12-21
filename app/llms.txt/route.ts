@@ -50,7 +50,7 @@ ${faq}
 
 ## Services
 
-- [Branding & design](${SITE_URL}/designer): brand identity, social and campaign design, logos, Arabic + Latin identities.
+- [Creative Studio](${SITE_URL}/designer): brand identity, social and campaign design, logos, Arabic + Latin identities.
 - [Training & facilitation](${SITE_URL}/trainer): needs analysis, workshops, multi-session programmes, train-the-trainer, keynotes, reporting. Method: Listen. Shape. Deliver.
 - [Web development](${SITE_URL}/developer): React and Next.js sites and web apps, multilingual with right-to-left Arabic.
 

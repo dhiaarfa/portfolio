@@ -141,7 +141,7 @@ export const fr: Partial<Record<TranslationKey, string>> = {
   whichDoorEyebrow: "Pas s\u00fbr par o\u00f9 commencer\u00a0?",
   whichDoorHeading: "Choisissez ce qu'il vous faut, je filtre le reste",
   whichDoorAll: "Tout",
-  whichDoorDesigner: "Design & Identit\u00e9",
+  whichDoorDesigner: "Studio créatif",
   whichDoorTrainer: "Formation & Facilitation",
   whichDoorDeveloper: "D\u00e9veloppement Web",
   whichDoorDevNoTestimonials:
@@ -193,7 +193,7 @@ homeWhoIHelp3: "Entreprises et organisations, en Tunisie ou à l'étranger, qui 
   marketingCampaigns: "Campagnes Marketing",
   happyClients: "Clients Satisfaits",
   all: "Tout",
-  branding: "Branding & Design",
+  branding: "Studio créatif",
   digitalDesign: "Design Digital",
   marketing: "Marketing",
   printDesign: "Design Print",
@@ -428,7 +428,7 @@ homeWhoIHelp3: "Entreprises et organisations, en Tunisie ou à l'étranger, qui 
   "nav.resources": "Ressources",
   "nav.menu.freebies": "Modèles gratuits",
   "nav.webDev": "Développement Web",
-  "nav.short.branding": "Branding",
+  "nav.short.branding": "Création",
   "nav.short.training": "Formation",
   "nav.short.webDev": "Web",
 

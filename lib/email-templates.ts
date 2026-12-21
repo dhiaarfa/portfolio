@@ -145,7 +145,7 @@ const localePath = (lang: EmailLang, path: string) => `${SITE_URL}${lang === "en
 /* ─── Visitor: contact confirmation ─── */
 
 const SERVICE_LABEL: Record<string, Copy> = {
-  design: { en: "Branding & design", fr: "Identité et design", ar: "الهوية والتصميم" },
+  design: { en: "Creative Studio", fr: "Studio créatif", ar: "استوديو إبداعي" },
   development: { en: "Web development", fr: "Développement web", ar: "تطوير الويب" },
   training: { en: "Training & facilitation", fr: "Formation et facilitation", ar: "التدريب والتيسير" },
   other: { en: "Something else", fr: "Autre", ar: "موضوع آخر" },
