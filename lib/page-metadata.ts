@@ -78,13 +78,13 @@ const PAGE_CARDS: Record<string, CardDef> = {
     top: true,
     en: {
       kicker: "Web developer · Design-led",
-      title: "Your business has outgrown its Facebook page",
+      title: "Fast websites and web apps that turn visitors into clients",
       subhead: "Fast, mobile-first websites in Arabic, French and English.",
       alt: "Web development work by Mohamed Dhia Arfa",
     },
     fr: {
       kicker: "Développeur web · Pensé design",
-      title: "Votre activité a dépassé sa page Facebook",
+      title: "Des sites et applis web rapides qui transforment les visiteurs en clients",
       subhead: "Des sites rapides, pensés mobile, en arabe, français et anglais.",
       alt: "Projets web de Mohamed Dhia Arfa",
     },
