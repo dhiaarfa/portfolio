@@ -1625,3 +1625,17 @@ html.dark .bg-accent * { color: #111110; }
 html.dark .he-h1 em.he-ring path { stroke: var(--e-lime); }
 @keyframes he-ring { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .he-h1 em.he-ring path { animation: none; stroke-dashoffset: 0; } }
+/* 21 Dec: folders hold up to four of the project's own images; panel hugs its text */
+.he-fold { height: 420px; }
+.he-front { inset: auto 0 0 0; min-height: 168px; justify-content: flex-start; gap: 6px; }
+.he-ptags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.he-ptags .he-ptag { align-self: auto; }
+.he-spill { height: 270px; }
+.he-s1 { width: 60%; left: 4%; top: 34px; rotate: -5deg; z-index: 1; }
+.he-s2 { width: 34%; right: 3%; top: 6px; rotate: 6deg; z-index: 3; }
+.he-s3 { width: 38%; right: 8%; top: 104px; rotate: -3deg; z-index: 2; }
+.he-s4 { width: 30%; left: 28%; top: 0; rotate: 8deg; z-index: 0; }
+.he-fold:hover .he-s3 { transform: translateY(-8px) rotate(2deg); }
+.he-fold:hover .he-s4 { transform: translateY(-14px) rotate(-3deg); }
+@media (max-width: 760px) { .he-fold { height: 400px; } }
+.he-s2[src*="nakkla-mark"], .he-s2[src*="logo-lockup"] { width: 48%; }

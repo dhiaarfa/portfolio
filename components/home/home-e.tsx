@@ -63,13 +63,24 @@ const FOLDER = [
   ["#d9cdf6", "linear-gradient(160deg,#ebe4fb,#cfc1f3)"],
   ["#f3e3c3", "linear-gradient(160deg,#fbf1dc,#efdcb4)"],
 ]
-const SECOND_IMAGE: Record<string, string> = {
-  "CRIT Tunisie": "/projects/crit-tunisie-brand.png",
-  "MeetUp Pro": "/img/e/mic.webp",
-  "Youth Impact": "/images/projects/youth-impact-logo.jpg",
-  "Tafani Travel": "/img/e/camera-polaroid.webp",
-  "DigiMyTech Talent Hub": "/images/projects/digimytch/dashboard.png",
-  Nakkla: "/images/bdaf-screenshots/fruits.png",
+/* Images that peek out of each folder: [main, ...more], the project's own work */
+const SPILL: Record<string, string[]> = {
+  "CRIT Tunisie": ["/images/crit-screenshots/homepage.png", "/projects/crit-tunisie-brand.png", "/images/projects/crit/jobs.png"],
+  "MeetUp Pro": ["/images/meetuppro-thumbnail.png", "/images/projects/meetup-mark.jpg", "/images/projects/meetup-posts.jpg", "/images/projects/meetup-tablet.jpg"],
+  "Youth Impact": ["/images/projects/youth-impact-cover.jpg", "/images/projects/youth-impact-logo.jpg", "/images/projects/youth-impact-clubs.jpg", "/images/projects/youth-impact-door.jpg"],
+  "Tafani Travel": ["/images/tafani-white-png.png"],
+  "DigiMyTech Talent Hub": ["/images/projects/digimytch/home-live.jpg", "/images/projects/digimytch/logo-lockup.jpg", "/images/projects/digimytch/kanban.png"],
+  Nakkla: ["/images/projects/nakkla-boxes.jpg", "/images/projects/nakkla-mark.jpg", "/images/projects/nakkla-open.jpg"],
+}
+
+/* Short labels under each project name */
+const TAGS: Record<string, Record<string, string[]>> = {
+  "CRIT Tunisie": { en: ["Recruitment website", "Next.js"], fr: ["Site de recrutement", "Next.js"], ar: ["موقع توظيف", "Next.js"] },
+  "MeetUp Pro": { en: ["Event identity", "Campaign"], fr: ["Identité d'événement", "Campagne"], ar: ["هوية فعالية", "حملة"] },
+  "Youth Impact": { en: ["NGO identity", "Brand guide"], fr: ["Identité d'ONG", "Guide de marque"], ar: ["هوية جمعية", "دليل العلامة"] },
+  "Tafani Travel": { en: ["Travel brand", "Logo system"], fr: ["Marque de voyage", "Système de logo"], ar: ["علامة سفر", "نظام الشعار"] },
+  "DigiMyTech Talent Hub": { en: ["AI job platform", "Graduation project"], fr: ["Plateforme emploi IA", "Projet de fin d'études"], ar: ["منصة توظيف بالذكاء الاصطناعي", "مشروع تخرج"] },
+  Nakkla: { en: ["Packaging", "Illustration"], fr: ["Packaging", "Illustration"], ar: ["تغليف", "رسم"] },
 }
 
 export default function HomeE() {
@@ -228,12 +239,13 @@ export default function HomeE() {
                   <span className="he-back" />
                   <span className="he-tab" dir="ltr">_{p.name.toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/_$/, "")}</span>
                   <span className="he-spill" aria-hidden>
-                    {p.image && <Image src={p.image} alt="" width={480} height={360} sizes="220px" className="he-s1" />}
-                    {SECOND_IMAGE[raw.name] && <Image src={SECOND_IMAGE[raw.name]} alt="" width={360} height={300} sizes="160px" className="he-s2" />}
+                    {(SPILL[raw.name] ?? (p.image ? [p.image] : [])).map((src, k) => (
+                      <Image key={src} src={src} alt="" width={480} height={360} sizes={k === 0 ? "220px" : "140px"} className={`he-s${k + 1}`} />
+                    ))}
                   </span>
                   <span className={`he-front${i === 3 ? " ring" : ""}`}>
-                    <span className="he-ptag">{p.meta}</span>
                     <span className="he-pname">{p.name}</span>
+                    <span className="he-ptags">{(TAGS[raw.name]?.[language] ?? TAGS[raw.name]?.en ?? [p.meta]).map((l) => <span key={l} className="he-ptag">{l}</span>)}</span>
                     <span className="he-desc">{p.description}</span>
                   </span>
                 </>

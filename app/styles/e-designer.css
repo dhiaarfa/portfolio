@@ -194,3 +194,8 @@ html main .ed-li-s { font-size: 13.5px !important; color: var(--e-grey); margin-
   .ed-steps li { grid-template-columns: 40px 1fr; gap: 12px; }
 }
 .ed-chip[aria-pressed="true"] span { color: inherit; opacity: .75; }
+/* 21 Dec: no poster; Mohamed's photo is the centre of the desk */
+.ed-polaroid { left: 50%; top: 46%; width: 290px; translate: -50% -50%; rotate: -3deg; padding: 10px 10px 30px; }
+[dir="rtl"] .ed-polaroid { left: 50%; right: auto; rotate: 3deg; translate: -50% -50%; }
+.ed-obj[src*="paintbrush"] { filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .2)); }
+@media (max-width: 760px) { .ed-polaroid { width: 46vw; max-width: 210px; top: 48%; padding: 7px 7px 20px; } }

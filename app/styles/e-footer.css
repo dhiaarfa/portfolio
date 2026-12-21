@@ -69,3 +69,8 @@ html .ef-grid [class*="text-sm"], html .ef-grid [class*="text-sm"] * { font-size
 /* Photo prints without captions (21 Dec): an even white border, a little deeper at the bottom like a real print */
 .et-print { padding: 9px 9px 26px !important; }
 .ep-pola, .ed-polaroid { padding-bottom: 26px !important; }
+/* 21 Dec: tighter link lists */
+html .ef-grid ul { gap: 4px !important; }
+html .ef-grid ul > li { margin: 0 !important; }
+html .ef-grid ul a { min-height: 0 !important; display: inline-block; padding: 4px 0; line-height: 1.35; }
+@media (pointer: coarse) { html .ef-grid ul a { padding: 7px 0; } }

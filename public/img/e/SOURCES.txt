@@ -15,3 +15,5 @@ dice.webp (21 Dec): Unsplash photo f5eKYTkxhHQ (blue and red dice), Unsplash Lic
 keyboard.webp: Unsplash ZByWaPXD2fU (mechanical keyboard), Unsplash License, cut out by mask.
 /images/insights/cash-on-delivery-returns-tunisia.jpg: Unsplash xq4f56kzKmo (courier handing a parcel), Unsplash License.
 /images/freebies/cover-*.jpg: made from the first two pages of each freebie's own PDF.
+paintbrush.webp: Unsplash v6n0iUuD4M0 (angled brush), Unsplash License, cut out.
+app-pr/ae/meta/facebook/instagram/googleads.webp: tiles drawn here from the brands' marks (simple-icons paths).

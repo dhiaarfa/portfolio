@@ -93,16 +93,23 @@ const categoryLabelKeys: Record<(typeof categories)[number], string> = {
   Packaging: "categoryPackaging",
 }
 
-/* Desk objects around the poster: [file, x, y, rotation, width at desktop,
-   phone x, phone y, tag]. Tagged ones are numbered after the poster (01)
-   and the polaroid (02); the app tiles carry no tag, like the home. */
+/* Desk objects around Mohamed's photo: [file, x, y, rotation, width at
+   desktop, phone x, phone y]. Real cut-outs plus the tools he works in. */
 const OBJECTS = [
-  ["pantone", "0%", "21%", "-10deg", 150, "0%", "2%", "03"],
-  ["camera-polaroid", "67%", "63%", "7deg", 206, "66%", "66%", "04"],
-  ["filmstrip", "86%", "12%", "9deg", 86, "84%", "8%", "05"],
-  ["app-ps", "83%", "44%", "8deg", 74, "84%", "44%", ""],
-  ["app-ai", "73%", "1%", "-9deg", 50, "68%", "0%", ""],
-  ["app-claude", "40%", "85%", "-6deg", 42, "40%", "91%", ""],
+  ["pantone", "0%", "5%", "-10deg", 140, "0%", "2%"],
+  ["paintbrush", "9%", "36%", "-26deg", 46, "6%", "34%"],
+  ["camera-polaroid", "0%", "68%", "6deg", 170, "0%", "68%"],
+  ["clapper", "75%", "66%", "7deg", 150, "72%", "70%"],
+  ["filmstrip", "89%", "11%", "9deg", 80, "86%", "12%"],
+  ["app-pr", "29%", "1%", "-7deg", 56, "28%", "0%"],
+  ["app-ae", "47%", "-1%", "6deg", 46, "46%", "-1%"],
+  ["app-ai", "66%", "2%", "-9deg", 50, "64%", "1%"],
+  ["app-ps", "84%", "35%", "8deg", 66, "84%", "36%"],
+  ["app-meta", "88%", "53%", "-5deg", 46, "86%", "54%"],
+  ["app-instagram", "22%", "86%", "-8deg", 54, "24%", "88%"],
+  ["app-claude", "42%", "92%", "-6deg", 40, "42%", "93%"],
+  ["app-facebook", "58%", "88%", "7deg", 46, "58%", "90%"],
+  ["app-googleads", "90%", "86%", "-4deg", 50, "88%", "88%"],
 ] as const
 
 /* Folder colours, same family as the home's project folders */
@@ -118,8 +125,6 @@ const FOLDER = [
 const SECOND_IMAGE: Record<string, string> = {
   "speranza-cafe": "/images/speranza-pasta.jpg",
   "one-space": "/images/one-space-cards.jpg",
-  "tafani-travel": "/img/e/camera-polaroid.webp",
-  "meetup-pro": "/img/e/mic.webp",
 }
 
 export default function DesignerPageClient() {
@@ -178,22 +183,11 @@ export default function DesignerPageClient() {
           </div>
 
           <div className="ed-desk" aria-hidden>
-            <figure className="ed-poster">
-              <span className="ed-tape" />
-              <Image
-                src="/images/speranza-pasta.jpg"
-                alt=""
-                width={600}
-                height={800}
-                priority
-                sizes="(max-width: 760px) 50vw, 290px"
-              />
-            </figure>
             <figure className="ed-polaroid">
               <span className="ed-clip" />
-              <Image src="/images/photos/dhia-main.png" alt="" width={300} height={320} sizes="(max-width: 760px) 30vw, 160px" />
+              <Image src="/images/photos/dhia-main.png" alt="" width={600} height={640} priority sizes="(max-width: 760px) 50vw, 300px" />
             </figure>
-            {OBJECTS.map(([src, x, y, r, w, mx, my, tag], i) => (
+            {OBJECTS.map(([src, x, y, r, w, mx, my], i) => (
               <span key={src}>
                 <Image
                   className={`ed-obj${src.startsWith("app-") ? " ed-app" : ""}`}
