@@ -426,7 +426,7 @@ homeWhoIHelp3: "الشركات والمؤسسات، في تونس أو خارج�
   "nav.about": "من أنا",
   "nav.insights": "مقالات",
   "nav.resources": "الموارد",
-  "nav.menu.freebies": "قوالب مجانية",
+  "nav.menu.freebies": "موارد مجانية",
   "nav.webDev": "تطوير الويب",
   "nav.short.branding": "إبداع",
   "nav.short.training": "التدريب",

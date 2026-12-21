@@ -456,7 +456,7 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   "nav.about": "About me",
   "nav.insights": "Insights",
   "nav.resources": "Resources",
-  "nav.menu.freebies": "Free templates",
+  "nav.menu.freebies": "Freebies",
   "nav.webDev": "Web Dev",
   "nav.short.branding": "Creative",
   "nav.short.training": "Training",
