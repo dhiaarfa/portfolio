@@ -77,7 +77,6 @@ export default function LibraryContent() {
           <div className="ep-desk ep-ldesk">
             <figure className="ep-pola">
               <Image src="/images/photos/dhia-red-polo.jpg" alt="" width={560} height={560} priority sizes="(max-width: 760px) 56vw, 290px" />
-              <figcaption>Mohamed Dhia Arfa</figcaption>
             </figure>
             {desk.map(([f, x, y, r, w, i]) => (
               <span key={f} className="ep-objw" style={{ "--x": x, "--y": y, "--w": `${w}%` } as React.CSSProperties}>

@@ -61,7 +61,6 @@ export default function NewsletterSection() {
             <ul className="ep-news-list">
               {[t("newsletterBenefit1"), t("newsletterBenefit2"), t("newsletterBenefit3")].map((item, k) => (
                 <li key={item}>
-                  <span className="ep-mono">({String(k + 1).padStart(2, "0")})</span>
                   {item}
                 </li>
               ))}

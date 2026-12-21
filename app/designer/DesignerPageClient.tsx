@@ -105,12 +105,6 @@ const OBJECTS = [
   ["app-claude", "40%", "85%", "-6deg", 42, "40%", "91%", ""],
 ] as const
 
-const LEGEND: Record<string, string[]> = {
-  en: ["Speranza Café", "Mohamed", "Pantone cards", "Camera", "Film strip"],
-  fr: ["Speranza Café", "Mohamed", "Nuancier Pantone", "Appareil photo", "Pellicule"],
-  ar: ["Speranza Café", "محمد", "بطاقات ألوان", "كاميرا", "شريط سينما"],
-}
-
 /* Folder colours, same family as the home's project folders */
 const FOLDER = [
   ["#f6c98b", "linear-gradient(160deg,#fde1a8,#f7b977)"],
@@ -138,7 +132,6 @@ export default function DesignerPageClient() {
   const certifications = profileCertifications.filter((c) =>
     ["graphic-design", "hubspot", "inco"].includes(c.id)
   )
-  const legend = LEGEND[language] ?? LEGEND.en
 
   const filteredGallery =
     activeCategory === "All"
@@ -195,13 +188,10 @@ export default function DesignerPageClient() {
                 priority
                 sizes="(max-width: 760px) 50vw, 290px"
               />
-              <span className="ed-tag ed-tag-in">(01)</span>
             </figure>
             <figure className="ed-polaroid">
               <span className="ed-clip" />
               <Image src="/images/photos/dhia-main.png" alt="" width={300} height={320} sizes="(max-width: 760px) 30vw, 160px" />
-              <figcaption>Mohamed Dhia Arfa</figcaption>
-              <span className="ed-tag ed-tag-in">(02)</span>
             </figure>
             {OBJECTS.map(([src, x, y, r, w, mx, my, tag], i) => (
               <span key={src}>
@@ -214,10 +204,8 @@ export default function DesignerPageClient() {
                   sizes={src.startsWith("app-") ? "80px" : "210px"}
                   style={{ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my, ["--w" as string]: w, ["--i" as string]: i, rotate: r }}
                 />
-                {tag && <span className="ed-tag" style={{ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my }}>({tag})</span>}
               </span>
             ))}
-            <p className="ed-legend">{legend.map((l, i) => <bdi key={l}>{i > 0 && " / "}(0{i + 1}) {l}</bdi>)}</p>
           </div>
         </section>
 

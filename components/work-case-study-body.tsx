@@ -142,7 +142,6 @@ export default function WorkCaseStudyBody({ content }: { content: string }) {
           <section key={i} className="ew-row">
             {/* h2: the page's h1 is the project title; these are the only heading level in the body */}
             <h2 className="ew-h">
-              <span className="ew-num"><bdi>({pad(i + 1)})</bdi></span>
               <span className="ew-htxt">{s.title}</span>
             </h2>
             {s.chunks.map((c, j) =>

@@ -86,7 +86,6 @@ export default function TrainerImpactWall() {
           const s = profileStats[tile.stat]
           return (
             <div key={tile.stat}>
-              <span className="et-mono" aria-hidden>(0{i + 1})</span>
               <div className="et-n" dir="ltr">
                 <AnimatedNumber value={s.value} suffix={s.suffix} />
               </div>
@@ -110,10 +109,6 @@ export default function TrainerImpactWall() {
                 style={{ objectPosition: tile.photo!.position ?? "center" }}
               />
             </span>
-            <figcaption>
-              <span>{t(tile.labelKey)}</span>
-              {tile.placeKey && <span>{t(tile.placeKey)}</span>}
-            </figcaption>
           </figure>
         ))}
       </div>

@@ -41,9 +41,9 @@ export default function ClientLogosStrip() {
   const prefersReducedMotion = useReducedMotionSafe()
 
   return (
-    <section className="py-10 md:py-12 border-y border-border bg-muted/30 dark:bg-card/40">
+    <section className="el-logos py-10 md:py-12">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <p className="text-center text-sm font-medium text-muted-foreground mb-6">{t("trustedAndCollaboratedWith")}</p>
+        <p className="el-logos-h">{t("trustedAndCollaboratedWith")}</p>
         <div
           className="overflow-hidden pb-2"
           style={{
@@ -76,7 +76,7 @@ export default function ClientLogosStrip() {
           * someone searching any of these organizations by name, not just
           * "Mohamed Dhia Arfa". Nothing here is invented -- same list, same
           * names, already used for the logos rendered above. */}
-        <p className="mt-6 text-center text-xs text-muted-foreground max-w-4xl mx-auto leading-relaxed px-4">
+        <p className="el-logos-names">
           {/* Isolated LTR run (RTL bidi fix, Oct 2026): this paragraph's
               base direction flips to RTL on the Arabic locale, and the
               organization names are a long list of Latin-script proper

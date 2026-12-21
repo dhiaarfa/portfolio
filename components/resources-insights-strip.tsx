@@ -1,6 +1,7 @@
 "use client"
 
 import { Link } from "@/components/locale-link"
+import Image from "next/image"
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { publishedInsightArticles, type InsightCategory } from "@/lib/insights"
@@ -68,8 +69,11 @@ export default function ResourcesInsightsStrip({ focus = "all", className = "" }
           <ul>
             {articles.map((a) => (
               <li key={a.slug}>
-                <Link href={`/insights/${a.slug}`} className="es-res-item">
-                  <span>
+                <Link href={`/insights/${a.slug}`} className="es-res-item es-res-art">
+                  <span className="es-res-thumb">
+                    <Image src={a.thumbnail} alt="" fill sizes="112px" className="object-cover" loading="lazy" />
+                  </span>
+                  <span className="es-res-txt">
                     <span className="es-res-t">{t(a.titleKey)}</span>
                     <span className="es-res-d">{t(a.excerptKey)}</span>
                   </span>

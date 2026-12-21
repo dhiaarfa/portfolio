@@ -273,3 +273,12 @@ html[dir="rtl"] main .et-case blockquote:not(#_) { font-family: var(--font-plex-
 }
 /* small labels on the dark bands stay readable */
 html main .et-nums .et-mono:not(#_), html main .et-kolb .et-mono:not(#_) { color: #a9a8a2; }
+/* Morocco and Qatar insets beside the Tunisia map (21 Dec) */
+.et-map-row { display: flex; align-items: flex-start; gap: 22px; }
+.et-map-row .et-map-svg { flex: 1; }
+.et-insets { flex: 0 0 104px; display: grid; gap: 16px; padding-top: 6px; }
+.et-inset { margin: 0; padding: 10px 10px 8px; border: 1px solid var(--e-line); border-radius: 12px; background: var(--e-bg); }
+.et-inset svg { display: block; width: 100%; height: auto; max-height: 120px; }
+.et-inset figcaption { margin-top: 6px; text-align: center; font-size: 10px !important; }
+[dir="rtl"] .et-inset figcaption { font-family: var(--font-plex-ar); letter-spacing: 0; text-transform: none; font-size: 12px !important; }
+@media (max-width: 560px) { .et-map-row { flex-direction: column; align-items: stretch; } .et-map-row .et-map-svg { width: 100%; flex: none; } .et-insets { display: flex; flex-basis: auto; gap: 10px; padding-top: 0; } .et-inset { width: 96px; } }

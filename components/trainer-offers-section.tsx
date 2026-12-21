@@ -42,7 +42,6 @@ export default function TrainerOffersSection() {
 
           return (
             <article key={offer.id} className="et-row">
-              <span className="et-num" aria-hidden>({String(i + 1).padStart(2, "0")})</span>
               <div>
                 <h3>{name}</h3>
                 <p className="et-for">

@@ -151,7 +151,6 @@ export default function TrackFaq({ track }: { track: FaqTrack }) {
         {items.map(({ q, a }, i) => (
           <details key={q} className="es-qa">
             <summary>
-              <span className="es-mono">({String(i + 1).padStart(2, "0")})</span>
               <span className="es-q">{q}</span>
               <span className="es-plus" aria-hidden />
             </summary>

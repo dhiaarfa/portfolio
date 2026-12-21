@@ -1,5 +1,6 @@
 "use client"
 
+import { CountUpText } from "@/components/count-up-text"
 import { useLanguage } from "@/components/language-provider"
 
 /** Look E headings: the first part in ink, the rest in grey. Splits after
@@ -113,7 +114,7 @@ export default function MarketingSection() {
       <div className="ed-band">
         {experiences.map((exp) => (
           <div key={exp.roleKey} className="ed-band-cell">
-            <p className="ed-band-n">{exp.metricValueKey ? t(exp.metricValueKey) : <span dir="ltr">{exp.metricValue}</span>}</p>
+            <p className="ed-band-n">{exp.metricValueKey ? t(exp.metricValueKey) : <span dir="ltr"><CountUpText text={exp.metricValue ?? ""} /></span>}</p>
             <p className="ed-band-l">{t(exp.metricLabelKey)}</p>
             <h3 className="ed-band-r">{t(exp.roleKey)}</h3>
             {exp.company && <p className="ed-band-c">{exp.company}</p>}

@@ -1,5 +1,6 @@
 "use client"
 
+import { CountUpText } from "@/components/count-up-text"
 import Image from "next/image"
 import { PhotoProvider, PhotoView } from "react-photo-view"
 import "react-photo-view/dist/react-photo-view.css"
@@ -69,7 +70,7 @@ export default function DevCaseStudyVisuals({ slug }: { slug: string }) {
           <div className="ew-band-g">
             {METRICS.map(({ value, labelKey, subKey, sub }) => (
               <div key={labelKey}>
-                <p className="ew-bn"><bdi>{value}</bdi></p>
+                <p className="ew-bn"><bdi><CountUpText text={value} /></bdi></p>
                 <p className="ew-bl">{t(labelKey)}</p>
                 <p className="ew-bs">{subKey ? t(subKey) : sub}</p>
               </div>
@@ -91,7 +92,6 @@ export default function DevCaseStudyVisuals({ slug }: { slug: string }) {
                     <Image src={image} alt={t(titleKey)} fill className="object-cover object-top" sizes="(max-width: 760px) 90vw, 340px" />
                   </div>
                 </PhotoView>
-                <p className="ew-mono"><bdi>({pad(i + 1)})</bdi></p>
                 <p className="ew-mod-t">{t(titleKey)}</p>
                 <p className="ew-mod-d">{t(descKey)}</p>
               </li>

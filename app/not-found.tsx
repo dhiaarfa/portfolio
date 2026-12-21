@@ -43,7 +43,6 @@ export default function NotFound() {
           {STRAYS.map(([f, x, y, r, w, i, tag]) => (
             <span key={f} className="ep-objw" style={{ "--x": x, "--y": y, "--w": `${w}%` } as React.CSSProperties} aria-hidden>
               <Image src={`/img/e/${f}.webp`} alt="" width={320} height={320} priority={i < 3} sizes="(max-width: 760px) 24vw, 220px" className={f.startsWith("app-") ? "ep-obj ep-app" : "ep-obj"} style={{ "--r": r, "--i": i } as React.CSSProperties} />
-              {tag && <span className="ep-tag">({tag})</span>}
             </span>
           ))}
 
@@ -56,7 +55,6 @@ export default function NotFound() {
               {places.map(([href, label], k) => (
                 <li key={href}>
                   <Link href={lp(href)}>
-                    <span className="ep-mono">({String(k + 1).padStart(2, "0")})</span>
                     {label}
                     <ArrowRight className="ep-404-arr" aria-hidden />
                   </Link>

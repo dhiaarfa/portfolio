@@ -55,7 +55,6 @@ export default function DevPricing() {
       <ul className="ev-prices">
         {ITEMS.map((item, i) => (
           <li key={item.id} className="ev-price">
-            <span className="es-mono">({String(i + 1).padStart(2, "0")})</span>
             <h3 className="ev-price-name">{item.name[lang]}</h3>
             <p className="ev-price-desc">{item.desc[lang]}</p>
             <p className="ev-price-amt">{fromPrice(item.id, lang)}</p>

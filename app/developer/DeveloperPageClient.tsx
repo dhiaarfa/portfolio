@@ -38,7 +38,17 @@ const MOBILE_PREVIEWS: Record<string, string> = {
 const STAGE = ["#cdeaf2", "#e9fb9f", "#fde1a8"]
 
 const domain = (url?: string) => (url ? url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : "")
-const pad = (n: number) => `(${String(n).padStart(2, "0")})`
+// Code tiles around the laptop: languages and tools Mohamed builds with
+const DEV_TILES = [
+  ["app-claude", "84%", "4%", "84%", "0%", 60, "9deg"],
+  ["app-typescript", "62%", "-2%", "62%", "-2%", 48, "7deg"],
+  ["app-nextdotjs", "30%", "-5%", "34%", "-4%", 40, "-5deg"],
+  ["app-react", "4%", "44%", "2%", "40%", 52, "-6deg"],
+  ["app-javascript", "94%", "27%", "90%", "24%", 40, "-8deg"],
+  ["app-html5", "72%", "84%", "74%", "86%", 46, "9deg"],
+  ["app-tailwindcss", "47%", "90%", "48%", "92%", 38, "-4deg"],
+] as const
+
 const pos = (x: string, y: string, mx: string, my: string, i: number, r: string) =>
   ({ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my, ["--i" as string]: i, rotate: r }) as CSSProperties
 
@@ -119,32 +129,29 @@ export default function DeveloperPageClient() {
               <span className="ev-screen">
                 <Image src="/images/crit-screenshots/homepage.png" alt="" fill priority sizes="(max-width: 760px) 64vw, 410px" />
               </span>
-              <span className="ev-tag" style={{ insetInlineStart: "10%", top: "-20px" }}>(01)</span>
             </div>
             <span className="ev-obj ev-pola" style={pos("-1%", "2%", "-2%", "0%", 0, "-7deg")}>
               <Image src="/images/photos/dhia-laptop-classroom.jpg" alt="" width={300} height={300} sizes="150px" />
-              <span className="ev-tag">(02)</span>
             </span>
             <span className="ev-obj ev-phone" style={pos("82%", "40%", "80%", "42%", 1, "6deg")}>
               <span className="ev-phone-in">
                 <Image src="/images/mobile-previews/crit-tunisie.png" alt="" width={390} height={844} sizes="110px" />
               </span>
-              <span className="ev-tag">(03)</span>
             </span>
-            <span className="ev-obj ev-cut ev-claude" style={pos("82%", "5%", "84%", "2%", 2, "9deg")}>
-              <Image src="/img/e/app-claude.webp" alt="" width={256} height={256} sizes="70px" />
-              <span className="ev-tag">(04)</span>
+            <span className="ev-obj ev-cut ev-kb" style={pos("-3%", "66%", "-6%", "70%", 3, "-6deg")}>
+              <Image src="/img/e/keyboard.webp" alt="" width={640} height={483} sizes="240px" />
             </span>
-            <span className="ev-obj ev-cut ev-phones" style={pos("0%", "72%", "-4%", "76%", 3, "-8deg")}>
-              <Image src="/img/e/headphones.webp" alt="" width={640} height={369} sizes="160px" />
-              <span className="ev-tag">(05)</span>
-            </span>
+            {DEV_TILES.map(([src, x, y, mx, my, w, r], i) => (
+              <span key={src} className="ev-obj ev-cut ev-tile" style={{ ...pos(x, y, mx, my, i + 4, r), ["--w" as string]: `${w}px` }}>
+                <Image src={`/img/e/${src}.webp`} alt="" width={256} height={256} sizes="64px" />
+              </span>
+            ))}
           </div>
         </section>
 
         {/* Featured projects: browser frames on coloured stages */}
         <section id="projects" className="ev-wrap ev-sec" aria-labelledby="ev-projects">
-          <p className="ev-mono">(01) {t("devFeaturedLabel")}</p>
+          <p className="ev-mono">{t("devFeaturedLabel")}</p>
           <h2 id="ev-projects" className="ev-h2"><Head text={t("devFeaturedHeading")} /></h2>
           <p className="ev-lede">{t("devFeaturedIntro")}</p>
 
@@ -201,7 +208,7 @@ export default function DeveloperPageClient() {
 
                   <div className="ev-info">
                     <p className="ev-mono">
-                      {pad(i + 1)} {(language === "fr" ? theme?.tagFr : language === "ar" ? theme?.tagAr : theme?.tag) ?? "Web Dev"}
+                      {(language === "fr" ? theme?.tagFr : language === "ar" ? theme?.tagAr : theme?.tag) ?? "Web Dev"}
                     </p>
                     <h3 className="ev-ptitle">{lw.title}</h3>
                     {theme?.meta && (
@@ -293,7 +300,6 @@ export default function DeveloperPageClient() {
             <ul>
               {otherDevProjects.map((p) => localizedOtherDevProject(p, language)).map((p, i) => (
                 <li key={p.title} className="ev-orow">
-                  <span className="ev-mono">{pad(projects.length + i + 1)}</span>
                   <div>
                     <p className="ev-oname">
                       {p.title}
@@ -329,7 +335,6 @@ export default function DeveloperPageClient() {
           <ol className="ev-bridge">
             {bridgeItems.map((item, i) => (
               <li key={item.titleKey}>
-                <span className="ev-mono">{pad(i + 1)}</span>
                 <h3 className="ev-rtitle">{t(item.titleKey)}</h3>
                 <p className="ev-text">{t(item.descKey)}</p>
                 {item.external ? (
@@ -352,7 +357,6 @@ export default function DeveloperPageClient() {
           <ul className="ev-rows">
             {capabilities.map((cap, i) => (
               <li key={cap.titleKey} className="ev-row">
-                <span className="ev-mono">{pad(i + 1)}</span>
                 <h3 className="ev-rtitle">{t(cap.titleKey)}</h3>
                 <div>
                   <p className="ev-text">{t(cap.descKey)}</p>

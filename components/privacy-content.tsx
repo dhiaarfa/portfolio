@@ -120,7 +120,6 @@ export default function PrivacyContent() {
         <div className="ep-priv-secs">
           {sections.map((sec, k) => (
             <section key={sec.h} id={`priv-${k + 1}`} className="ep-priv-sec">
-              <p className="ep-mono">({String(k + 1).padStart(2, "0")})</p>
               <h2 className="ep-h3 ep-priv-h">{sec.h}</h2>
               <div className="ep-priv-p">
                 {sec.p.map((para) => (

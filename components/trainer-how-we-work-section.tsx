@@ -35,7 +35,6 @@ export default function TrainerHowWeWorkSection() {
             const desc = lang === "fr" ? step.descFr : lang === "ar" ? step.descAr : step.descEn
             return (
               <li key={step.step}>
-                <span className="et-num" aria-hidden>({String(step.step).padStart(2, "0")})</span>
                 <h3>{title}</h3>
                 <p>{desc}</p>
               </li>

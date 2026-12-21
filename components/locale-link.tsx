@@ -3,7 +3,9 @@
 // Dec 2026: every internal link keeps the visitor's language. On /fr and /ar
 // pages a plain href="/designer" now points to /fr/designer or /ar/designer
 // (when that page has a twin), so clicking around never drops back to English.
-import { Link as VTLink } from "next-view-transitions"
+// Plain next/link (21 Dec): the animated page transition timed out on slower
+// laptops ("Transition was aborted because of timeout in DOM update").
+import VTLink from "next/link"
 import { usePathname } from "next/navigation"
 import { forwardRef, type ComponentProps } from "react"
 import { getLocalizedPath } from "@/lib/locale-routes"

@@ -68,7 +68,6 @@ export default function InsightsPageClient() {
           <div className="ep-desk ep-idesk">
             <figure className="ep-pola ep-pola-sq">
               <Image src="/images/photos/dhia-laptop-classroom.jpg" alt="" width={560} height={560} priority sizes="(max-width: 760px) 56vw, 290px" />
-              <figcaption>Mohamed Dhia Arfa</figcaption>
             </figure>
             {desk.map(([f, x, y, r, w, i]) => (
               <span key={f} className="ep-objw" style={{ "--x": x, "--y": y, "--w": `${w}%` } as React.CSSProperties}>
@@ -115,7 +114,6 @@ export default function InsightsPageClient() {
         <div ref={articlesListRef} className="ep-list">
           {filtered.map((article, i) => (
             <article key={article.slug} className="ep-item group">
-              <span className="ep-mono ep-item-n">({String(i + 1).padStart(2, "0")})</span>
               {/* Same target as the title link: hidden from screen readers and
                   the tab order so it is not an unnamed link. */}
               <Link href={`/insights/${article.slug}`} className="ep-item-img" aria-hidden tabIndex={-1}>

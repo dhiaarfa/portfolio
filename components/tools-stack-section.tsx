@@ -36,7 +36,7 @@ export default function ToolsStackSection({
             <ul className="es-tool-list" dir="ltr">
               {group.tools.map((tool) => (
                 <li key={tool.name}>
-                  <BrandIcon slug={tool.slug} size={15} mono className="es-tool-ic" />
+                  <BrandIcon slug={tool.slug} size={16} className="es-tool-ic" />
                   {tool.name}
                 </li>
               ))}

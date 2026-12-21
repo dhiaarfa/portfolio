@@ -56,8 +56,9 @@ html main .ev-sub:not(#_) { margin: 22px 0 28px; max-width: 46ch; font-size: 17p
 [dir="rtl"] .ev-obj { left: auto; right: var(--x); }
 @media (prefers-reduced-motion: reduce) { .ev-obj { animation: none; } }
 .ev-cut img { display: block; height: auto; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .18)); }
-.ev-claude img { width: 62px; border-radius: 22%; }
-.ev-phones img { width: 160px; }
+.ev-tile img { width: var(--w, 48px); border-radius: 22%; }
+.ev-kb img { width: 230px; -webkit-mask-image: linear-gradient(150deg, #000 64%, transparent 94%); mask-image: linear-gradient(150deg, #000 64%, transparent 94%); }
+.ev-kb { z-index: 0; } .ev-lap { z-index: 1; }
 .ev-pola { width: 150px; background: #fff; padding: 8px 8px 30px; border-radius: 2px; box-shadow: 0 16px 30px rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .08); }
 .ev-pola img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 40%; }
 .ev-phone { width: 104px; padding: 5px; border-radius: 20px; background: #161615; box-shadow: 0 18px 30px rgba(0, 0, 0, .22); }
@@ -149,8 +150,7 @@ html main .ev-price-amt:not(#_) { font: 500 13.5px/1.45 var(--e-mono); color: va
 .es-tool-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; }
 [dir="rtl"] .es-tool-list { justify-content: flex-end; }
 .es-tool-list li { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--e-ink); white-space: nowrap; }
-.es-tool-ic { color: var(--e-grey-2); flex-shrink: 0; }
-.es-tool-list li img.es-tool-ic { filter: grayscale(1); opacity: .7; }
+.es-tool-ic { flex-shrink: 0; }
 
 /* ---------- shared: resources strip ---------- */
 .es-res-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
@@ -243,8 +243,8 @@ html main .es-note:not(#_) { margin: 0; font-size: 12.5px; line-height: 1.6; col
   .ev-pola { width: 96px; padding: 5px 5px 18px; }
   .ev-phone { width: 66px; padding: 3px; border-radius: 13px; }
   .ev-phone .ev-phone-in { border-radius: 10px; }
-  .ev-claude img { width: 42px; }
-  .ev-phones img { width: 100px; }
+  .ev-tile img { width: calc(var(--w, 48px) * .72); }
+  .ev-kb img { width: 140px; }
   .ev-stage { height: 290px; padding: 52px 18px 0; }
   .ev-phone-lg { width: 112px; padding: 4px; border-radius: 18px; margin-bottom: 16px; }
   .ev-phone-lg .ev-phone-in { border-radius: 14px; }

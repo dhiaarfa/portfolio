@@ -55,14 +55,14 @@ export default function Footer({ variant }: FooterProps = {}) {
   }
 
   return (
-    <footer id="contact" className="relative w-full bg-card text-foreground">
+    <footer id="contact" className="ef relative w-full text-foreground">
       {/* Seam fade: softens the hard edge between whatever section precedes
           the footer and its background (Master to-do, Tier 2). */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-20 sm:h-28 -translate-y-full bg-gradient-to-b from-transparent to-background"
         aria-hidden
       />
-      <div className="relative overflow-hidden border-b border-border">
+      <div className="ef-cta relative overflow-hidden">
         {/* Dot-grid texture only -- the faint background photo that used
             to sit under this (Charte-graphique pass, Oct 2026) read as
             visual clutter, not texture, and has been removed. */}
@@ -74,7 +74,7 @@ export default function Footer({ variant }: FooterProps = {}) {
           }}
           aria-hidden
         />
-        <div className="relative max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="ef-cta-in relative max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <p className="label text-accent mb-1">{t("footerLetsWork")}</p>
             <h3 className="font-display font-bold text-2xl sm:text-3xl text-foreground leading-snug">
@@ -87,7 +87,7 @@ export default function Footer({ variant }: FooterProps = {}) {
               href={siteConfig.calendlyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-green py-4 px-7 !rounded-2xl"
+              className="ef-book btn-green py-4 px-7"
             >
               <Calendar className="w-5 h-5" /> {t("bookFreeConsultation")}
             </a>
@@ -111,7 +111,7 @@ export default function Footer({ variant }: FooterProps = {}) {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
+      <div className="ef-grid max-w-5xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
         <div>
           <div className="flex items-center gap-2.5 mb-4">
             <div className="relative w-8 h-8 rounded-xl overflow-hidden shrink-0 ring-1 ring-border">
@@ -122,7 +122,7 @@ export default function Footer({ variant }: FooterProps = {}) {
           <p className="text-muted-foreground text-xs leading-relaxed mb-5">
             {t("footerDesc")}
           </p>
-          <div className="flex gap-2.5">
+          <div className="ef-social flex gap-2.5">
             <a
               href={siteConfig.linkedin}
               target="_blank"
@@ -226,7 +226,7 @@ export default function Footer({ variant }: FooterProps = {}) {
       </div>
 
       {(latestArticle || newestFreebie) && (
-        <div className="border-t border-border">
+        <div className="ef-news border-t border-border">
           <div className="max-w-5xl mx-auto px-6 py-4 flex flex-col sm:flex-row gap-3 sm:gap-8 text-sm">
             {latestArticle && (
               <Link href={`/insights/${latestArticle.slug}`} className="group flex min-w-0 items-baseline gap-2 text-muted-foreground hover:text-accent transition-colors">
@@ -246,7 +246,8 @@ export default function Footer({ variant }: FooterProps = {}) {
         </div>
       )}
 
-      <div className="border-t border-border">
+      <p className="ef-mark" aria-hidden dir="ltr">Mohamed Dhia Arfa</p>
+      <div className="ef-bottom border-t border-border">
         <div className="max-w-5xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-muted-foreground text-xs">
           <span>© 2026 Mohamed Dhia Arfa · {t("allRightsReserved")}</span>
           <Link href="/privacy" className="hover:text-accent transition-colors">{t("footerPrivacyLink")}</Link>

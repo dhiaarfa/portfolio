@@ -54,12 +54,6 @@ const APPS = [
   ["app-claude", "91%", "56%", "10deg", 58, "82%", "18%"],
 ] as const
 
-const LEGEND: Record<string, string[]> = {
-  en: ["Laptop", "Camera", "Football", "Clapper board", "Film strip", "Pantone cards", "Microphone", "Headphones"],
-  fr: ["Ordinateur", "Appareil photo", "Ballon", "Clap", "Pellicule", "Nuancier Pantone", "Micro", "Casque"],
-  ar: ["حاسوب", "كاميرا", "كرة القدم", "لوح التصوير", "شريط سينما", "بطاقات ألوان", "ميكروفون", "سمّاعات"],
-}
-
 /* Christine-style folders: one colour pair per project, in selectedWork order */
 const FOLDER = [
   ["#f6c98b", "linear-gradient(160deg,#fde1a8,#f7b977)"],
@@ -72,7 +66,7 @@ const FOLDER = [
 const SECOND_IMAGE: Record<string, string> = {
   "CRIT Tunisie": "/projects/crit-tunisie-brand.png",
   "MeetUp Pro": "/img/e/mic.webp",
-  "Best Dates & Fruits": "/images/bdaf-screenshots/products.png",
+  "Youth Impact": "/images/projects/youth-impact-logo.jpg",
   "Tafani Travel": "/img/e/camera-polaroid.webp",
   "DigiMyTech Talent Hub": "/images/projects/digimytch/dashboard.png",
   Nakkla: "/images/bdaf-screenshots/fruits.png",
@@ -82,7 +76,6 @@ export default function HomeE() {
   const { t, language } = useLanguage()
   const { time, day } = useTunisTime(language)
   const name = language === "ar" ? "ضياء" : "Dhia"
-  const legend = LEGEND[language] ?? LEGEND.en
 
   const part1 = t("homeHeroTaglinePart1")
   const cut = part1.lastIndexOf(" ")
@@ -149,7 +142,6 @@ export default function HomeE() {
                 sizes="200px"
                 style={{ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my, ["--w" as string]: w, ["--i" as string]: i, rotate: r }}
               />
-              <span className="he-tag" style={{ left: x, top: `calc(${y} - 20px)` }}>(0{i + 2})</span>
             </span>
           ))}
           {APPS.map(([src, x, y, r, w, mx, my], i) => (
@@ -165,21 +157,17 @@ export default function HomeE() {
               style={{ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my, ["--w" as string]: w, ["--i" as string]: i + 7, rotate: r }}
             />
           ))}
-          <p className="he-legend" aria-hidden>{legend.map((l, i) => `(0${i + 1}) ${l}`).join(" / ")}</p>
         </div>
 
         <div className="he-state">
           <div>
             <p className="he-greet">{t("helloGreeting")} <b>{name}</b></p>
             <h1 id="he-h1" className="he-h1">
-              <b>{lead}<em>{last}</em></b>{" "}
+              <b>{lead}<em className="he-ring">{last}<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden><path pathLength={1} d="M150 9C112 1 46 4 18 22 -4 37 8 62 52 71c42 8 105 5 133-12 20-13 13-36-16-46C140 3 98 2 70 8" /></svg></em></b>{" "}
               <span>{t("homeHeroTaglinePart2")}</span>
             </h1>
           </div>
           <div className="he-side">
-            <ul className="he-proof">
-              {["heroProof1", "heroProof2", "heroProof3"].map((k) => <li key={k}>{t(k)}</li>)}
-            </ul>
             <div className="he-btns">
               <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="he-pill">
                 <Calendar className="w-4 h-4" aria-hidden />{t("bookFreeConsultation")}
@@ -188,7 +176,6 @@ export default function HomeE() {
                 {t("exploreMyWork")}<ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden />
               </a>
             </div>
-            <p className="he-small">{t("footerCallShort")}</p>
           </div>
         </div>
       </section>
@@ -200,7 +187,6 @@ export default function HomeE() {
         <div className="he-cards">
           {roles.map((r, i) => (
             <Link key={r.slug} href={`/${r.slug}`} className="he-card">
-              <span className="he-mono">[0{i + 1}]</span>
               <h3>{r.title}</h3>
               <p>{t(r.descriptionKey)}</p>
               <p className="he-line">{r.line}</p>

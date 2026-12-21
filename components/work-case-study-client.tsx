@@ -157,7 +157,7 @@ export default function WorkCaseStudyClient({ slug, project, content, nextProjec
                     className={o.print ? "ew-oprint" : undefined}
                   />
                   <span className="ew-otag" dir="ltr">
-                    ({pad(i + 1)}){o.tag ? ` ${o.tag}` : ""}
+                    {o.tag ?? ""}
                   </span>
                 </span>
               ))}

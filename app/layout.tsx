@@ -8,6 +8,7 @@ import "./styles/e-work.css"
 import "./styles/e-designer.css"
 import "./styles/e-trainer.css"
 import "./styles/e-pages.css"
+import "./styles/e-footer.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { LanguageProvider } from "@/components/language-provider"
 import { Inter, Geist_Mono, Instrument_Serif } from "next/font/google"
@@ -19,7 +20,6 @@ import GlobalComponents from "@/components/global-components"
 import { Toaster } from "@/components/ui/sonner"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { ViewTransitions } from "next-view-transitions"
 
 // Typography (Sep 30): Inter is now the site's single principal typeface
 // (replacing General Sans/Fontshare, which is no longer loaded anywhere --
@@ -146,7 +146,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <ViewTransitions>
+    <>
     <html
       lang="en"
       dir="ltr"
@@ -285,6 +285,6 @@ export default function RootLayout({
         </ThemeProvider>
       </body>
     </html>
-    </ViewTransitions>
+    </>
   )
 }

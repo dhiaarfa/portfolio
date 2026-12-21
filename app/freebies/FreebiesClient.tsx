@@ -199,7 +199,6 @@ export default function FreebiesClient() {
               {papers.map(([id], k) => (
                 <span key={id} className={`ep-paper ep-paper-${k + 1}`}>
                   <Image src={`/images/freebies/previews/${id}.jpg`} alt="" width={360} height={509} sizes="(max-width: 760px) 30vw, 170px" priority={k === 0} />
-                  <span className="ep-ptag">({String(k + 1).padStart(2, "0")})</span>
                 </span>
               ))}
               <span className="ep-fold-front">
@@ -216,7 +215,7 @@ export default function FreebiesClient() {
           </div>
           <p className="ep-legend" aria-hidden>
             {papers.map(([id, cat], k) => (
-              <span key={id}>({String(k + 1).padStart(2, "0")}) {freebieCategoryLabel(cat)}</span>
+              <span key={id}>{freebieCategoryLabel(cat)}</span>
             ))}
           </p>
         </div>

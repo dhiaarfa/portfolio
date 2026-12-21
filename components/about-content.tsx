@@ -1,5 +1,6 @@
 "use client"
 
+import { CountUpText } from "@/components/count-up-text"
 import type React from "react"
 import Image from "next/image"
 import { Link } from "@/components/locale-link"
@@ -120,7 +121,7 @@ export default function AboutContent() {
     const m = v.match(/^([\d.,]+)(.*)$/)
     return m ? (
       <>
-        {m[1]}
+        <CountUpText text={m[1]} />
         {m[2] && <sup>{m[2]}</sup>}
       </>
     ) : (
@@ -166,7 +167,6 @@ export default function AboutContent() {
                 priority
                 sizes="(max-width: 760px) 56vw, 300px"
               />
-              <figcaption>{NAME[lang]}</figcaption>
             </figure>
             {objects.map(([f, x, y, r, w, i, tag]) => (
               <span key={f} className="ep-objw" style={{ "--x": x, "--y": y, "--w": `${w}%` } as React.CSSProperties}>
@@ -179,13 +179,12 @@ export default function AboutContent() {
                   className={f.startsWith("app-") ? "ep-obj ep-app" : "ep-obj"}
                   style={{ "--r": r, "--i": i } as React.CSSProperties}
                 />
-                {tag && <span className="ep-tag" aria-hidden>({tag})</span>}
               </span>
             ))}
           </div>
           <p className="ep-legend" aria-hidden>
             {legend.map((n, k) => (
-              <span key={n}>({String(k + 1).padStart(2, "0")}) {n}</span>
+              <span key={n}>{n}</span>
             ))}
           </p>
         </div>
@@ -214,7 +213,6 @@ export default function AboutContent() {
 
       <section className="ep-wrap ep-sec ep-split" aria-labelledby="about-exp">
         <div className="ep-sh">
-          <p className="ep-mono">(01)</p>
           <h2 id="about-exp" className="ep-h2">{ui.experience}</h2>
         </div>
         <ul className="ep-rows">
@@ -236,7 +234,6 @@ export default function AboutContent() {
       <div className="ep-wrap ep-sec ep-two">
         <section aria-labelledby="about-edu">
           <div className="ep-sh">
-            <p className="ep-mono">(02)</p>
             <h2 id="about-edu" className="ep-h2">{ui.education}</h2>
           </div>
           <ul className="ep-rows">
@@ -253,7 +250,6 @@ export default function AboutContent() {
         </section>
         <section aria-labelledby="about-certs">
           <div className="ep-sh">
-            <p className="ep-mono">(03)</p>
             <h2 id="about-certs" className="ep-h2">{ui.certs}</h2>
           </div>
           <ul className="ep-rows">
@@ -272,7 +268,6 @@ export default function AboutContent() {
 
       <section className="ep-wrap ep-sec ep-split" aria-labelledby="about-faq">
         <div className="ep-sh">
-          <p className="ep-mono">(04)</p>
           <h2 id="about-faq" className="ep-h2">{ui.faq}</h2>
         </div>
         <div className="ep-faq">
@@ -290,7 +285,6 @@ export default function AboutContent() {
 
       <section className="ep-wrap ep-sec ep-split ep-last" aria-labelledby="about-profiles">
         <div className="ep-sh">
-          <p className="ep-mono">(05)</p>
           <h2 id="about-profiles" className="ep-h2">{ui.profiles}</h2>
         </div>
         <ul className="ep-pills">

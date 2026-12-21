@@ -72,6 +72,22 @@ export const webProjects: Project[] = [
 
 export const designProjects: Project[] = [
   {
+    name: "Youth Impact",
+    client: true,
+    meta: "Brand identity & campaign",
+    description:
+      "Visual identity and brand guide for Association YOUTH CLUBs. High-school clubs across Tunisia, 2025-2026.",
+    metaFr: "Identité de marque & campagne",
+    metaAr: "هوية بصرية وحملة",
+    descriptionFr:
+      "Identité visuelle et guide de marque pour l'Association YOUTH CLUBs. Des clubs de lycées partout en Tunisie, 2025-2026.",
+    descriptionAr:
+      "هوية بصرية ودليل علامة لجمعية YOUTH CLUBs. نوادٍ في المعاهد الثانوية في كامل تونس، 2025-2026.",
+    tags: ["Illustrator", "Brand Identity"],
+    image: "/images/projects/youth-impact-cover.jpg",
+    href: "https://www.behance.net/gallery/257318465/Youth-Impact-Brand-Identity-Campaign-Guidelines",
+  },
+  {
     name: "MeetUp Pro",
     meta: "Event · Branding & campaign",
     description:
@@ -148,7 +164,7 @@ const pick = (list: Project[], name: string) => list.find((p) => p.name === name
 export const selectedWork: Project[] = [
   pick(webProjects, "CRIT Tunisie"),
   pick(designProjects, "MeetUp Pro"),
-  pick(webProjects, "Best Dates & Fruits"),
+  pick(designProjects, "Youth Impact"),
   pick(designProjects, "Tafani Travel"),
   pick(webProjects, "DigiMyTech Talent Hub"),
   pick(designProjects, "Nakkla"),

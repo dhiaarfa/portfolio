@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react"
 import Image from "next/image"
 import { useLanguage } from "@/components/language-provider"
+import { INSET_MAPS } from "@/lib/inset-maps"
 import {
   DJERBA_OUTLINE,
   MAP_VIEWBOX,
@@ -87,7 +88,23 @@ export default function TrainerImpactMap() {
         {/* Tunisia map -- SVG is decorative (aria-hidden); interaction is on
             the overlaid HTML buttons so it stays keyboard- and screen-reader-
             accessible. */}
-        <div className="et-card et-map-box" dir="ltr">
+        <div className="et-card et-map-box et-map-row" dir="ltr">
+          {/* Morocco and Qatar as small insets, for the trainings held there */}
+          <div className="et-insets">
+            {([["morocco", "mapLocMorocco"], ["qatar", "mapLocQatar"]] as const).map(([k, key]) => {
+              const m = INSET_MAPS[k]
+              return (
+                <figure key={k} className="et-inset">
+                  <svg viewBox={`0 0 ${m.w} ${m.h}`} aria-hidden="true">
+                    <path d={m.d} className="et-land" strokeWidth={1.2} />
+                    <circle cx={m.pin.x} cy={m.pin.y} r={9} className="et-pin-halo" opacity={0.5} />
+                    <circle cx={m.pin.x} cy={m.pin.y} r={4.5} className="et-pin" strokeWidth={2} />
+                  </svg>
+                  <figcaption className="et-mono">{t(key)}</figcaption>
+                </figure>
+              )
+            })}
+          </div>
           <div className="relative et-map-svg">
             <svg viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`} className="w-full h-auto" aria-hidden="true">
               <path d={outlinePath} className="et-land" strokeWidth={1.2} />

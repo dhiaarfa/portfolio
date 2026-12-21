@@ -38,17 +38,11 @@ const SECTION_INDEX = [
 
 // Objects around the photo: [file, x, y, rotation, width at 1440, phone x, phone y]
 const OBJECTS = [
-  ["headphones", "2%", "3%", "8deg", 150, "0%", "0%"],
+  ["sticky-notes", "0%", "2%", "-6deg", 200, "0%", "0%"],
   ["mic", "79%", "40%", "-10deg", 190, "72%", "36%"],
-  ["clapper", "0%", "60%", "-6deg", 178, "0%", "62%"],
-  ["football", "63%", "73%", "0deg", 116, "66%", "74%"],
+  ["flipchart", "3%", "36%", "-4deg", 104, "2%", "50%"],
+  ["dice", "66%", "74%", "8deg", 70, "68%", "76%"],
 ] as const
-
-const LEGEND: Record<string, string[]> = {
-  en: ["Photo", "Headphones", "Microphone", "Clapper board", "Football"],
-  fr: ["Photo", "Casque", "Micro", "Clap", "Ballon"],
-  ar: ["صورة", "سمّاعات", "ميكروفون", "لوح التصوير", "كرة القدم"],
-}
 
 // One consistent portrait (the site's own icon photo) for every year, per
 // Dhia's "just use my website icon photo portrait for all instead" request.
@@ -56,7 +50,6 @@ const PORTRAIT = "/images/photos/dhia-main.png"
 
 export default function TrainerClientPage() {
   const { t, language } = useLanguage()
-  const legend = LEGEND[language] ?? LEGEND.en
 
   // First part of the headline in ink, the rest after the last comma in grey.
   const headline = t("trainerHeroHeadline")
@@ -101,7 +94,6 @@ export default function TrainerClientPage() {
               </span>
             </span>
             <figure className="et-print et-p1">
-              <span className="et-tag" aria-hidden>(01)</span>
               <span className="et-ph">
                 <Image
                   src="/images/photos/dhia-facilitating-board.jpg"
@@ -124,10 +116,8 @@ export default function TrainerClientPage() {
                   sizes="190px"
                   style={{ ["--x" as string]: x, ["--y" as string]: y, ["--mx" as string]: mx, ["--my" as string]: my, ["--w" as string]: w, ["--i" as string]: i, rotate: r }}
                 />
-                <span className="et-tag" style={{ ["--x" as string]: x, top: `calc(${y} - 18px)` }}>(0{i + 2})</span>
               </span>
             ))}
-            <p className="et-legend" aria-hidden>{legend.map((l, i) => `(0${i + 1}) ${l}`).join(" / ")}</p>
           </div>
         </section>
 

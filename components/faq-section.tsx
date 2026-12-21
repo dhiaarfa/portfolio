@@ -23,7 +23,6 @@ export default function FAQSection() {
         {faqs.map((faq, index) => (
           <details key={index} className="es-qa">
             <summary>
-              <span className="es-mono">({String(index + 1).padStart(2, "0")})</span>
               <span className="es-q">{faq.question}</span>
               <span className="es-plus" aria-hidden />
             </summary>

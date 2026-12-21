@@ -9,3 +9,9 @@ headphones       Pexels 7772547
 laptop-dhia      Pexels 11833898, screen: /images/photos/dhia-hero-green.jpg
 football.webp (replaced 19 Dec): Pixabay 257489 "football" 3D render, Pixabay Content License (free, commercial use, no attribution needed). https://pixabay.com/illustrations/football-ball-sport-soccer-257489/
 laptop-dhia.webp (19 Dec): same Pexels 11833898 laptop; screen now shows Dhia's hero photo cut out and centred on a new lime glow.
+flipchart.webp (21 Dec): Unsplash photo SSE8c42d7hw (flip chart easel by a window), Unsplash License; cut out, board edges masked by hand.
+sticky-notes.webp (21 Dec): Unsplash photo 1Hl8D2qJYuA (sticky notes on a wall); four notes (Team work, Ideas, Learning, Share knowledge) cut out and arranged as one stack. Unsplash License.
+dice.webp (21 Dec): Unsplash photo f5eKYTkxhHQ (blue and red dice), Unsplash License; cut out with rembg.
+keyboard.webp: Unsplash ZByWaPXD2fU (mechanical keyboard), Unsplash License, cut out by mask.
+/images/insights/cash-on-delivery-returns-tunisia.jpg: Unsplash xq4f56kzKmo (courier handing a parcel), Unsplash License.
+/images/freebies/cover-*.jpg: made from the first two pages of each freebie's own PDF.
