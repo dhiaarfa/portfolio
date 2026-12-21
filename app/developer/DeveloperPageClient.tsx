@@ -38,6 +38,16 @@ const MOBILE_PREVIEWS: Record<string, string> = {
 const STAGE = ["#cdeaf2", "#e9fb9f", "#fde1a8"]
 
 const domain = (url?: string) => (url ? url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : "")
+// Lines typed on the laptop's terminal
+const TERM_LINES = [
+  "$ npx create-next-app@latest client-site",
+  "✓ TypeScript · Tailwind · App Router",
+  "$ npm run build",
+  "✓ Compiled successfully",
+  "$ git push origin main",
+  "✓ Deployed: ready in 38s",
+]
+
 // Code tiles around the laptop: languages and tools Mohamed builds with
 const DEV_TILES = [
   ["app-claude", "84%", "4%", "84%", "0%", 60, "9deg"],
@@ -126,17 +136,16 @@ export default function DeveloperPageClient() {
           <div className="ev-desk" aria-hidden>
             <div className="ev-lap">
               <Image src="/img/e/laptop-dhia.webp" alt="" width={1000} height={837} priority sizes="(max-width: 760px) 78vw, 500px" />
-              <span className="ev-screen">
-                <Image src="/images/crit-screenshots/homepage.png" alt="" fill priority sizes="(max-width: 760px) 64vw, 410px" />
+              <span className="ev-screen ev-term">
+                <span className="ev-term-bar"><i /><i /><i /></span>
+                {TERM_LINES.map((l, k) => (
+                  <span key={k} className={`ev-tl${l.startsWith("$") ? " ev-cmd" : ""}`} style={{ ["--k" as string]: k, ["--n" as string]: l.length }}>{l}</span>
+                ))}
+                <span className="ev-caret" />
               </span>
             </div>
             <span className="ev-obj ev-pola" style={pos("-1%", "2%", "-2%", "0%", 0, "-7deg")}>
               <Image src="/images/photos/dhia-laptop-classroom.jpg" alt="" width={300} height={300} sizes="150px" />
-            </span>
-            <span className="ev-obj ev-phone" style={pos("82%", "40%", "80%", "42%", 1, "6deg")}>
-              <span className="ev-phone-in">
-                <Image src="/images/mobile-previews/crit-tunisie.png" alt="" width={390} height={844} sizes="110px" />
-              </span>
             </span>
             <span className="ev-obj ev-cut ev-kb" style={pos("-3%", "66%", "-6%", "70%", 3, "-6deg")}>
               <Image src="/img/e/keyboard.webp" alt="" width={640} height={483} sizes="240px" />

@@ -199,3 +199,9 @@ html main .ed-li-s { font-size: 13.5px !important; color: var(--e-grey); margin-
 [dir="rtl"] .ed-polaroid { left: 50%; right: auto; rotate: 3deg; translate: -50% -50%; }
 .ed-obj[src*="paintbrush"] { filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .2)); }
 @media (max-width: 760px) { .ed-polaroid { width: 46vw; max-width: 210px; top: 48%; padding: 7px 7px 20px; } }
+/* 21 Dec: EL BACKSTORY reels strip */
+.ed-reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+.ed-reel { width: 100%; aspect-ratio: 720 / 1150; object-fit: cover; border-radius: 14px; background: #1b1714; box-shadow: 0 18px 30px rgba(0, 0, 0, .16); }
+.ed-reel:nth-child(even) { margin-top: 36px; }
+html main a.ed-reel-link { display: inline-block; margin-top: 22px; font: 400 13px/1.4 var(--e-mono); letter-spacing: .03em; color: var(--e-ink); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .ed-reels { grid-template-columns: repeat(2, 1fr); gap: 12px; } .ed-reel:nth-child(even) { margin-top: 24px; } }

@@ -282,3 +282,10 @@ html main .et-nums .et-mono:not(#_), html main .et-kolb .et-mono:not(#_) { color
 .et-inset figcaption { margin-top: 6px; text-align: center; font-size: 10px !important; }
 [dir="rtl"] .et-inset figcaption { font-family: var(--font-plex-ar); letter-spacing: 0; text-transform: none; font-size: 12px !important; }
 @media (max-width: 560px) { .et-map-row { flex-direction: column; align-items: stretch; } .et-map-row .et-map-svg { width: 100%; flex: none; } .et-insets { display: flex; flex-basis: auto; gap: 10px; padding-top: 0; } .et-inset { width: 96px; } }
+/* 21 Dec: offers rows without the number column */
+@media (min-width: 1001px) { .et-row { grid-template-columns: 1.15fr 1fr 1fr; } }
+@media (min-width: 761px) and (max-width: 1000px) { .et-row { grid-template-columns: 1fr 1fr; } .et-row > :nth-child(3) { grid-column: 1 / -1; } .et-row > :nth-child(4) { grid-column: auto; } }
+/* 21 Dec: offer meta lines in plain sentence case */
+html main .et-row .et-mono:not(#_) { text-transform: none !important; font-family: var(--font-sans) !important; letter-spacing: 0 !important; font-size: 13.5px !important; color: var(--e-grey) !important; }
+.et-steps li { grid-template-columns: minmax(0, 1fr); }
+.et-inset-city { font-family: var(--font-sans); font-weight: 600; fill: var(--e-ink); paint-order: stroke; stroke: var(--e-bg, #f5f4f1); }

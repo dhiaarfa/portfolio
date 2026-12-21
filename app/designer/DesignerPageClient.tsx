@@ -256,6 +256,18 @@ export default function DesignerPageClient() {
         </section>
 
         {/* 4. Full gallery: breadth right after depth */}
+        {/* Motion & video: EL BACKSTORY reels, short muted loops */}
+        <section id="motion" className="ed-wrap ed-sec" aria-labelledby="ed-motion">
+          <h2 id="ed-motion" className="ed-h2"><b>EL BACKSTORY</b> <span>{language === "fr" ? "des reels d'explication géopolitique" : language === "ar" ? "ريلز تشرح الجغرافيا السياسية" : "geopolitical explainer reels"}</span></h2>
+          <p className="ed-lede">{language === "fr" ? "Une série de reels en darija tunisienne pour Instagram : recherche, script, voix, motion design et montage, du premier document au rendu final." : language === "ar" ? "سلسلة ريلز بالدارجة التونسية على إنستغرام: بحث، كتابة، تعليق صوتي، موشن ديزاين ومونتاج، من أول وثيقة إلى النسخة النهائية." : "A series of reels in Tunisian Darija for Instagram: research, script, voice, motion design and editing, from the first document to the final render."}</p>
+          <div className="ed-reels">
+            {[1, 2, 3, 4].map((n) => (
+              <video key={n} className="ed-reel" src={`/media/elbackstory/eb-${n}.mp4`} poster={`/media/elbackstory/eb-${n}.jpg`} muted loop playsInline autoPlay preload="none" aria-hidden />
+            ))}
+          </div>
+          <a className="ed-reel-link" href="https://www.instagram.com/elbackstory/" target="_blank" rel="noopener noreferrer">{language === "fr" ? "Voir sur Instagram" : language === "ar" ? "شاهد على إنستغرام" : "Watch on Instagram"} @elbackstory →</a>
+        </section>
+
         <section id="gallery" className="ed-wrap ed-sec">
           <p className="ed-mono">{t("designerPortfolioLabel")}</p>
           <h2 className="ed-h2"><SplitHeading text={t("designerPortfolioHeading")} /></h2>
@@ -337,16 +349,14 @@ export default function DesignerPageClient() {
             <figure className="ed-print">
               <span className="ed-tape" />
               <Image
-                src="/images/photos/dhia-hero-green.jpg"
-                alt="Mohamed Dhia Arfa, designer"
-                width={1729}
-                height={910}
+                src="/images/projects/youth-impact-process.jpg"
+                alt="Youth Impact logo, built in four steps"
+                width={868}
+                height={730}
                 sizes="(max-width: 900px) 92vw, 440px"
               />
             </figure>
             <div>
-              {/* The named method, shared with /trainer. */}
-              <p className="ed-mono">{t("methodName")}</p>
               <h2 className="ed-h2"><SplitHeading text={t("designerProcessHeading")} /></h2>
               <ol className="ed-steps">
                 {howWeWork.map((step) => (

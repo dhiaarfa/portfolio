@@ -368,3 +368,5 @@ html .ep .ep-404-h:not(#_) { font-size: clamp(30px, 3.2vw, 44px) !important; lin
   .ep-404-stage > .ep-objw:nth-child(5) { inset-inline-start: 6%; top: auto; bottom: 30px; --w: 9% !important; }
   .ep-404-txt { padding-top: 132px; }
 }
+/* 21 Dec: insights list without the number column */
+@media (min-width: 1001px) { .ep-item { grid-template-columns: 220px 1fr; } }

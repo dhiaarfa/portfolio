@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import { Link } from "@/components/locale-link"
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Calendar, ChevronDown, Gift, Linkedin, Mail, Menu, Search, Sparkles, X } from 'lucide-react'
+import { Calendar, ChevronDown, Gift, Linkedin, Mail, Menu, Search, X } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { ThemeToggle } from './theme-toggle'
 import { LanguageToggle } from './language-toggle'
@@ -77,13 +77,6 @@ export default function Navbar() {
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
 
   const whatsappUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`
-  // Opens the same floating chat panel FloatingActions renders, that
-  // component listens for this event (it's also how the hero's ask bar
-  // opens the assistant) rather than the button living where the panel does.
-  const openAssistant = () => {
-    setOpen(false)
-    window.dispatchEvent(new CustomEvent('dhia:ask-ai'))
-  }
   // Mobile-parity fix (Sep 2026): the Ctrl/Cmd+K search button in the
   // desktop control cluster is `hidden sm:flex` -- below 640px it
   // disappeared with no equivalent anywhere in the xl:hidden drawer, so
@@ -450,16 +443,6 @@ export default function Navbar() {
                   <Search className="w-4 h-4" />
                 </span>
                 {t("navSearch")}
-              </button>
-              <button
-                type="button"
-                onClick={openAssistant}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 text-left"
-              >
-                <span className="w-8 h-8 rounded-full bg-slate-100 dark:bg-muted flex items-center justify-center shrink-0 text-slate-600 dark:text-slate-300">
-                  <Sparkles className="w-4 h-4" />
-                </span>
-                {t("navAskAssistant")}
               </button>
             </nav>
             {/* Theme + language, moved out of the phone header bar. */}

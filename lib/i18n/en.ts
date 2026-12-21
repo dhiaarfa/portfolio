@@ -825,7 +825,7 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   milestone2025Desc: "Delivered {{hours}} training hours and {{facHours}} facilitation hours for {{participants}} participants across multiple organizations",
   milestone2025Stats: "{{participants}} Participants",
   milestone2026Title: "Multi-Organization Trainer",
-  milestone2026Desc: "Currently training at Rayen Academy (since Oct 2025) and Centre Three Alfa Formation (since Apr 2026), following earlier 2024–2025 engagements at Groupe Etoile Formation and Supplier Training & Consulting (STC), graphic design and digital marketing curricula for youth participants",
+  milestone2026Desc: "Currently training at Rayen Academy (since Oct 2025) and Centre Three Alfa Formation (since Apr 2026, now running a 40-hour graphic design and AI course), following earlier 2024–2025 engagements at Groupe Etoile Formation and Supplier Training & Consulting (STC), graphic design and digital marketing curricula for youth participants",
   milestone2026Stats: "2 Active Partners",
 
   // Training methodology section (components/training-methodology-section.tsx) -- had no useLanguage import at all.

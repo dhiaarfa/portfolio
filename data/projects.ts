@@ -72,6 +72,21 @@ export const webProjects: Project[] = [
 
 export const designProjects: Project[] = [
   {
+    name: "EL BACKSTORY",
+    meta: "Motion & video",
+    description:
+      "Geopolitical explainer reels in Tunisian Darija for Instagram: research, script, voice, motion design and editing.",
+    metaFr: "Motion & vidéo",
+    metaAr: "موشن وفيديو",
+    descriptionFr:
+      "Des reels d'explication géopolitique en darija tunisienne pour Instagram : recherche, script, voix, motion design et montage.",
+    descriptionAr:
+      "ريلز تشرح الجغرافيا السياسية بالدارجة التونسية على إنستغرام: بحث، كتابة، تعليق صوتي، موشن ديزاين ومونتاج.",
+    tags: ["After Effects", "Premiere Pro"],
+    image: "/media/elbackstory/eb-1.jpg",
+    href: "https://www.instagram.com/elbackstory/",
+  },
+  {
     name: "Youth Impact",
     client: true,
     meta: "Brand identity & campaign",
@@ -167,7 +182,7 @@ export const selectedWork: Project[] = [
   pick(designProjects, "Youth Impact"),
   pick(designProjects, "Tafani Travel"),
   pick(webProjects, "DigiMyTech Talent Hub"),
-  pick(designProjects, "Nakkla"),
+  pick(designProjects, "EL BACKSTORY"),
 ]
 
 /** Picks the French/Arabic copy for a project card, English when missing. */

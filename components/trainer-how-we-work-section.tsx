@@ -13,7 +13,6 @@ export default function TrainerHowWeWorkSection() {
   return (
     <section id="trainer-process" className="et-wrap et-sec">
       {/* The named method (Oct 2026), shared with /designer. */}
-      <p className="et-mono">{t("methodName")}</p>
       <h2 className="et-h2">
         <b>{lang === "fr" ? "Comment nous travaillons ensemble" : lang === "ar" ? "كيف نعمل معاً" : "How we work together"}</b>
       </h2>

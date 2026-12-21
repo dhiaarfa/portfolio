@@ -70,6 +70,7 @@ const SPILL: Record<string, string[]> = {
   "Youth Impact": ["/images/projects/youth-impact-cover.jpg", "/images/projects/youth-impact-logo.jpg", "/images/projects/youth-impact-clubs.jpg", "/images/projects/youth-impact-door.jpg"],
   "Tafani Travel": ["/images/tafani-white-png.png"],
   "DigiMyTech Talent Hub": ["/images/projects/digimytch/home-live.jpg", "/images/projects/digimytch/logo-lockup.jpg", "/images/projects/digimytch/kanban.png"],
+  "EL BACKSTORY": ["/media/elbackstory/eb-1.jpg", "/media/elbackstory/eb-2.jpg", "/media/elbackstory/eb-3.jpg", "/media/elbackstory/eb-4.jpg"],
   Nakkla: ["/images/projects/nakkla-boxes.jpg", "/images/projects/nakkla-mark.jpg", "/images/projects/nakkla-open.jpg"],
 }
 
@@ -80,6 +81,7 @@ const TAGS: Record<string, Record<string, string[]>> = {
   "Youth Impact": { en: ["NGO identity", "Brand guide"], fr: ["Identité d'ONG", "Guide de marque"], ar: ["هوية جمعية", "دليل العلامة"] },
   "Tafani Travel": { en: ["Travel brand", "Logo system"], fr: ["Marque de voyage", "Système de logo"], ar: ["علامة سفر", "نظام الشعار"] },
   "DigiMyTech Talent Hub": { en: ["AI job platform", "Graduation project"], fr: ["Plateforme emploi IA", "Projet de fin d'études"], ar: ["منصة توظيف بالذكاء الاصطناعي", "مشروع تخرج"] },
+  "EL BACKSTORY": { en: ["Explainer reels", "Motion design"], fr: ["Reels explicatifs", "Motion design"], ar: ["ريلز تفسيرية", "موشن ديزاين"] },
   Nakkla: { en: ["Packaging", "Illustration"], fr: ["Packaging", "Illustration"], ar: ["تغليف", "رسم"] },
 }
 

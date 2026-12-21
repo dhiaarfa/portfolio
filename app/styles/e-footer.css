@@ -74,3 +74,4 @@ html .ef-grid ul { gap: 4px !important; }
 html .ef-grid ul > li { margin: 0 !important; }
 html .ef-grid ul a { min-height: 0 !important; display: inline-block; padding: 4px 0; line-height: 1.35; }
 @media (pointer: coarse) { html .ef-grid ul a { padding: 7px 0; } }
+html body .ef .ef-cta-in p.label { display: none !important; }

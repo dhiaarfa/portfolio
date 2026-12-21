@@ -1639,3 +1639,12 @@ html.dark .he-h1 em.he-ring path { stroke: var(--e-lime); }
 .he-fold:hover .he-s4 { transform: translateY(-14px) rotate(-3deg); }
 @media (max-width: 760px) { .he-fold { height: 400px; } }
 .he-s2[src*="nakkla-mark"], .he-s2[src*="logo-lockup"] { width: 48%; }
+/* 21 Dec: no small all-caps eyebrow lines above headings (user rule) */
+html main p:is(.ed-mono, .ev-mono, .et-mono, .ep-mono, .es-mono, .ew-mono, .he-mono, .el-logos-h-k):has(+ :is(h1, h2)) { display: none !important; }
+html .ef .ef-cta p:has(+ :is(h2, p[class*="text-"])) { }
+/* project folders: text panel above the images, images kept short */
+.he-front { z-index: 5; }
+.he-spill img { max-height: 250px; object-fit: cover; }
+html main p:is(.ed-mono, .ev-mono, .et-mono, .ep-mono, .es-mono, .ew-mono, .he-mono):has(+ :is(.et-head, h3.et-kolb-h)) { display: none !important; }
+/* list labels: sentence case, not shouty caps */
+html main :is(.ed-brands > p.ed-mono, .es-res-col > p.es-mono, .et-places > p.et-mono) { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--font-sans) !important; font-size: 14px !important; font-weight: 600 !important; }

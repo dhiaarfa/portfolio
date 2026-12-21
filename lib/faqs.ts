@@ -4,7 +4,7 @@ import { formatStat } from "@/lib/profile"
 // as a full accordion section rendered at the bottom of the homepage. Per
 // Dhia's feedback, that dedicated section was removed, the same questions
 // now surface instead as one-at-a-time suggestions inside the floating AI
-// assistant (components/floating-actions.tsx), so both places read from
+// assistant (removed Dec 2026); the FAQ sections read from
 // this single list instead of duplicating the copy.
 export type Faq = {
   question: string

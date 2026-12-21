@@ -9,7 +9,6 @@ import { siteConfig } from "@/lib/site-config"
  * - /api/contact (contact form, newsletter, freebie requests) emails the
  *   submission to Dhia's inbox through Resend and sends the visitor a
  *   confirmation; nothing is written to a database.
- * - /api/chat sends chat messages to Anthropic's Claude API to generate a reply.
  * - Vercel hosts the site; Vercel Web Analytics / Speed Insights are
  *   cookie-free and aggregate.
  * - localStorage only holds language, theme and unlocked freebies.
@@ -35,11 +34,10 @@ const SECTIONS = (email: string): Record<Lang, Section[]> => ({
     { h: "What is collected, and why", p: [
       "Contact form: your name, email, the service you pick and your message, used only to answer you.",
       "Newsletter and free resources: your email (and name if given), used to send what you asked for and, for the newsletter, occasional updates. You can unsubscribe at any time by replying to any email or writing to me.",
-      "Chat assistant: the messages you type, used only to generate a reply. Do not share sensitive personal information in the chat.",
       "Visit statistics: anonymous, aggregate page views and performance measures (Vercel Web Analytics and Speed Insights). No advertising or tracking cookies are used.",
     ] },
     { h: "Who processes the data", p: [
-      "Resend (email delivery) sends form submissions to my inbox and confirmations to you. Anthropic (Claude) receives chat messages to generate the reply. Vercel hosts the site and produces the anonymous statistics. Booking a call happens on Cal.com, under Cal.com's own privacy policy.",
+      "Resend (email delivery) sends form submissions to my inbox and confirmations to you. Vercel hosts the site and produces the anonymous statistics. Booking a call happens on Cal.com, under Cal.com's own privacy policy.",
       "Nothing is sold or shared for advertising.",
     ] },
     { h: "How long it is kept", p: ["Messages stay in my email inbox for as long as needed to follow up with you, and are deleted on request. Newsletter addresses are kept until you unsubscribe. The site itself keeps no database of submissions."] },
@@ -53,11 +51,10 @@ const SECTIONS = (email: string): Record<Lang, Section[]> => ({
     { h: "Données collectées et finalités", p: [
       "Formulaire de contact : votre nom, votre email, le service choisi et votre message, utilisés uniquement pour vous répondre.",
       "Newsletter et ressources gratuites : votre email (et votre nom s'il est indiqué), pour vous envoyer ce que vous avez demandé et, pour la newsletter, des nouvelles occasionnelles. Vous pouvez vous désabonner à tout moment en répondant à un email ou en m'écrivant.",
-      "Assistant de discussion : les messages que vous écrivez, utilisés uniquement pour générer une réponse. N'y partagez pas d'informations personnelles sensibles.",
       "Statistiques de visite : pages vues et mesures de performance anonymes et agrégées (Vercel Web Analytics et Speed Insights). Aucun cookie publicitaire ou de suivi n'est utilisé.",
     ] },
     { h: "Sous-traitants", p: [
-      "Resend (envoi d'emails) transmet les formulaires à ma boîte mail et vous envoie les confirmations. Anthropic (Claude) reçoit les messages du chat pour générer la réponse. Vercel héberge le site et produit les statistiques anonymes. La prise de rendez-vous se fait sur Cal.com, selon sa propre politique de confidentialité.",
+      "Resend (envoi d'emails) transmet les formulaires à ma boîte mail et vous envoie les confirmations. Vercel héberge le site et produit les statistiques anonymes. La prise de rendez-vous se fait sur Cal.com, selon sa propre politique de confidentialité.",
       "Aucune donnée n'est vendue ni partagée à des fins publicitaires.",
     ] },
     { h: "Durée de conservation", p: ["Les messages restent dans ma boîte mail le temps nécessaire au suivi de votre demande et sont supprimés sur simple demande. Les adresses de la newsletter sont conservées jusqu'au désabonnement. Le site ne conserve aucune base de données des envois."] },
@@ -71,11 +68,10 @@ const SECTIONS = (email: string): Record<Lang, Section[]> => ({
     { h: "البيانات التي تُجمع ولماذا", p: [
       "نموذج التواصل: اسمك وبريدك الإلكتروني والخدمة التي تختارها ورسالتك، وتُستعمل فقط للرد عليك.",
       "النشرة البريدية والموارد المجانية: بريدك الإلكتروني (واسمك إن أدخلته)، لإرسال ما طلبته، وللنشرة تحديثات من حين لآخر. يمكنك إلغاء الاشتراك في أي وقت بالرد على أي رسالة أو بمراسلتي.",
-      "مساعد المحادثة: الرسائل التي تكتبها، وتُستعمل فقط لتوليد الرد. لا تشارك فيه معلومات شخصية حساسة.",
       "إحصائيات الزيارة: عدد مشاهدات الصفحات وقياسات الأداء بشكل مجهول ومجمّع (Vercel Web Analytics وSpeed Insights). لا تُستعمل أي ملفات تعريف ارتباط إعلانية أو للتتبّع.",
     ] },
     { h: "من يعالج البيانات", p: [
-      "Resend (إرسال البريد) ينقل النماذج إلى بريدي ويرسل لك التأكيدات. Anthropic (Claude) تستقبل رسائل المحادثة لتوليد الرد. Vercel يستضيف الموقع وينتج الإحصائيات المجهولة. حجز المكالمات يتم على Cal.com وفق سياسة الخصوصية الخاصة به.",
+      "Resend (إرسال البريد) ينقل النماذج إلى بريدي ويرسل لك التأكيدات. Vercel يستضيف الموقع وينتج الإحصائيات المجهولة. حجز المكالمات يتم على Cal.com وفق سياسة الخصوصية الخاصة به.",
       "لا تُباع أي بيانات ولا تُشارك لأغراض إعلانية.",
     ] },
     { h: "مدة الاحتفاظ", p: ["تبقى الرسائل في بريدي الإلكتروني للمدة اللازمة لمتابعة طلبك، وتُحذف عند الطلب. تُحفظ عناوين النشرة البريدية حتى إلغاء الاشتراك. الموقع نفسه لا يحتفظ بأي قاعدة بيانات للإرسالات."] },

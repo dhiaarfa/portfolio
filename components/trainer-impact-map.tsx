@@ -99,6 +99,7 @@ export default function TrainerImpactMap() {
                     <path d={m.d} className="et-land" strokeWidth={1.2} />
                     <circle cx={m.pin.x} cy={m.pin.y} r={9} className="et-pin-halo" opacity={0.5} />
                     <circle cx={m.pin.x} cy={m.pin.y} r={4.5} className="et-pin" strokeWidth={2} />
+                    <text x={m.pin.x - m.w / 18} y={m.pin.y + m.w / 40} textAnchor="end" fontSize={m.w / 12} strokeWidth={m.w / 55} className="et-inset-city">{m.pin.n}</text>
                   </svg>
                   <figcaption className="et-mono">{t(key)}</figcaption>
                 </figure>
