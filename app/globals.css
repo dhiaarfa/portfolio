@@ -1649,3 +1649,10 @@ html main p:is(.ed-mono, .ev-mono, .et-mono, .ep-mono, .es-mono, .ew-mono, .he-m
 /* list labels: sentence case, not shouty caps */
 html main :is(.ed-brands > p.ed-mono, .es-res-col > p.es-mono, .et-places > p.et-mono) { text-transform: none !important; letter-spacing: 0 !important; font-family: var(--font-sans) !important; font-size: 14px !important; font-weight: 600 !important; }
 html .he-state { grid-template-columns: minmax(0, 1fr); } html .he-state .he-h1 { max-width: 880px; }
+/* hero: one quiet link to the work, no duplicate of the top-bar call button */
+html main a.he-explore { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; font-size: 15px; font-weight: 500; color: var(--e-ink); text-decoration: none; }
+html main a.he-explore span { background: linear-gradient(var(--e-lime), var(--e-lime)) 0 100% / 100% 6px no-repeat; padding-bottom: 1px; transition: background-size .25s var(--nl-ease, ease); }
+html main a.he-explore i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--e-ink); color: var(--e-lime); transform: rotate(90deg); transition: transform .25s var(--nl-ease, ease); }
+html main a.he-explore:hover span { background-size: 100% 100%; }
+html main a.he-explore:hover i { transform: rotate(90deg) translateX(3px); }
+@media (prefers-reduced-motion: reduce) { html main a.he-explore i, html main a.he-explore span { transition: none; } }

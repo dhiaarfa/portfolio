@@ -179,6 +179,10 @@ export default function HomeE() {
               <b>{lead}<em className="he-ring">{last}<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden><path pathLength={1} d="M150 9C112 1 46 4 18 22 -4 37 8 62 52 71c42 8 105 5 133-12 20-13 13-36-16-46C140 3 98 2 70 8" /></svg></em></b>{" "}
               <span>{t("homeHeroTaglinePart2")}</span>
             </h1>
+            <a href="#work" className="he-explore">
+              <span>{t("exploreMyWork")}</span>
+              <i aria-hidden><ArrowRight className="w-4 h-4" /></i>
+            </a>
           </div>
         </div>
       </section>
@@ -218,7 +222,7 @@ export default function HomeE() {
       </section>
 
       {/* Selected work as folders */}
-      <section className="he-board" aria-labelledby="he-work">
+      <section id="work" className="he-board" aria-labelledby="he-work">
         <div className="he-wrap">
           <h2 id="he-work" className="he-h2"><b>{t("homeSelectedWorkTitle")}</b></h2>
           <p className="he-lede">{t("homeSelectedWorkSubtitle")}</p>
