@@ -180,16 +180,6 @@ export default function HomeE() {
               <span>{t("homeHeroTaglinePart2")}</span>
             </h1>
           </div>
-          <div className="he-side">
-            <div className="he-btns">
-              <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="he-pill">
-                <Calendar className="w-4 h-4" aria-hidden />{t("bookFreeConsultation")}
-              </a>
-              <a href="#expertise" className="he-pill he-ghost">
-                {t("exploreMyWork")}<ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden />
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
