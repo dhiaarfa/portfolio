@@ -1,5 +1,6 @@
 "use client"
 
+import { Mark } from "@/components/scribble"
 import type React from "react"
 import { useState, useSyncExternalStore } from "react"
 import { YouTubeFacade } from "@/components/youtube-facade"
@@ -36,9 +37,6 @@ function parseCategory(value: string | null): Category {
   return "all"
 }
 
-/** First-page preview rendered from a freebie PDF path. */
-const pdfPreview = (path: string) =>
-  `/images/freebies/previews/${path.split("/").pop()!.replace(/\.pdf$/, "")}.jpg`
 
 /** ?category= from the address bar. Read with useSyncExternalStore instead of
  *  useSearchParams(): that hook made Next skip server rendering for this whole
@@ -185,7 +183,7 @@ export default function FreebiesClient() {
         <div className="ep-hero-txt">
           <p className="ep-mono ep-kicker">({t("freebies.title")})</p>
           <h1 className="ep-h1">
-            {t("freebies.heroTitle")} <span className="ep-g">{t("freebies.heroHighlight")}</span>
+            {t("freebies.heroTitle")} <span className="ep-g"><Mark v="under">{t("freebies.heroHighlight")}</Mark></span>
           </h1>
           <p className="ep-lede">{t("freebies.subtitle")}</p>
           <p className="ep-proof"><span className="he-dot" aria-hidden />{t("freebies.socialProof")}</p>
@@ -267,13 +265,6 @@ export default function FreebiesClient() {
                       // not a fake screenshot of the real file.
                       <span className="ep-tiles" aria-hidden>
                         <i /><i /><i /><i /><i /><i />
-                      </span>
-                    )}
-                    {/* Real first page of the PDF (built by
-                        scripts/build-freebie-previews.sh). */}
-                    {freebie.delivery.kind === "pdf" && (
-                      <span className="ep-fcard-page">
-                        <Image src={pdfPreview(freebie.delivery.path)} alt="" width={360} height={509} sizes="110px" className="h-auto w-full" />
                       </span>
                     )}
                   </div>
@@ -371,7 +362,7 @@ export default function FreebiesClient() {
                   <h3 className="ep-h3">{t(resource.titleKey)}</h3>
                   <p className="ep-cardp">{t(resource.descriptionKey)}</p>
                   <a href={resource.url} target="_blank" rel="noopener noreferrer" className="ep-link">
-                    {resource.type === "youtube" ? t("freebies.watchYoutube") : t("freebies.openResource")}
+                    <span>{resource.type === "youtube" ? t("freebies.watchYoutube") : t("freebies.openResource")}</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>

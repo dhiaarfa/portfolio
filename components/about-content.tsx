@@ -1,5 +1,6 @@
 "use client"
 
+import { MarkLast } from "@/components/scribble"
 import { CountUpText } from "@/components/count-up-text"
 import type React from "react"
 import Image from "next/image"
@@ -136,7 +137,7 @@ export default function AboutContent() {
         <div className="ep-hero-txt">
           <span className="sticker">{lang === "fr" ? "Ravi de vous rencontrer" : lang === "ar" ? "تشرفت بمعرفتك" : "Nice to meet you"}</span>
           <p className="ep-mono ep-kicker">({ui.kicker})</p>
-          <h1 className="ep-h1">{NAME[lang]}</h1>
+          <h1 className="ep-h1"><MarkLast text={NAME[lang]} v="swash" /></h1>
           <p className="ep-sub">{lede}</p>
           <p className="ep-lede">
             {lang === "fr"

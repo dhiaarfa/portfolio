@@ -1,5 +1,6 @@
 "use client"
 
+import { MarkLast } from "@/components/scribble"
 /**
  * /developer in look E (Dec 2026). Same copy and i18n keys as before; only
  * the layout changed: a light hero with a laptop showing a real client site,
@@ -105,7 +106,7 @@ export default function DeveloperPageClient() {
         <section className="ev-wrap ev-hero" aria-labelledby="ev-h1">
           <div className="ev-hero-text">
             <h1 id="ev-h1" className="ev-h1">
-              <b>{t("devHeroHeadlinePart1")}</b> <span>{t("devHeroHeadlinePart2")}</span>
+              <b><MarkLast text={t("devHeroHeadlinePart1")} v="under" /></b> <span>{t("devHeroHeadlinePart2")}</span>
             </h1>
             <p className="ev-sub">{t("devHeroSubtext")}</p>
             <div className="ev-btns">
@@ -243,7 +244,7 @@ export default function DeveloperPageClient() {
                         </a>
                       )}
                       <Link href={`/work/${project.slug}`} className="ev-more">
-                        {t("caseStudyLabel")}
+                        <span>{t("caseStudyLabel")}</span>
                         <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
                       </Link>
                     </div>

@@ -264,7 +264,7 @@ export default function HomeE() {
               { href: "/trainer", key: "exploreTraining" },
               { href: "/developer", key: "seeMyProjects" },
             ].map(({ href, key }) => (
-              <Link key={href} href={href}>{t(key)}<ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden /></Link>
+              <Link key={href} href={href}><span>{t(key)}</span><ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden /></Link>
             ))}
           </nav>
         </div>

@@ -154,7 +154,7 @@ export default function DesignerPageClient() {
           <div className="ed-hero-text">
             <p className="ed-mono">{t("designerHeroLabel")}</p>
             <h1 id="ed-h1" className="ed-h1">
-              <SplitHeading text={t("designerHeroHeadline")} />
+              <SplitHeading text={t("designerHeroHeadline")} mark="loop" />
             </h1>
             <p className="ed-lede">{t("designerHeroSubtext")}</p>
             <div className="ed-btns">
@@ -308,7 +308,7 @@ export default function DesignerPageClient() {
             })}
           </div>
           <a href={siteConfig.behance} target="_blank" rel="noopener noreferrer" className="ed-textlink">
-            {t("designerSeeFullArchive")}
+            <span>{t("designerSeeFullArchive")}</span><ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
           </a>
         </section>
 

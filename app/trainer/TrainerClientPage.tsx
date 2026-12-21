@@ -1,5 +1,6 @@
 "use client"
 
+import { MarkLast } from "@/components/scribble"
 /**
  * /trainer in look E (Dec 2026): light hero with Mohamed's facilitation
  * photo as a printed polaroid and his things floating around it, then the
@@ -68,7 +69,7 @@ export default function TrainerClientPage() {
           <div>
             <p className="et-hi"><span className="et-dot" aria-hidden />{t("trainerHeroTitle")}</p>
             <h1 id="et-h1" className="et-h1">
-              <b>{lead}</b>{rest && <span>{rest}</span>}
+              <b><MarkLast text={lead} v="swash" /></b>{rest && <span>{rest}</span>}
             </h1>
             <p className="et-sub"><b>{formatStat("participantsTrained")}</b> {t("trainerHeroSubtitleRest")}</p>
             <div className="et-btns">

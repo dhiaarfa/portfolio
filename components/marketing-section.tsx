@@ -1,12 +1,13 @@
 "use client"
 
+import { MarkLast, type MarkKind } from "@/components/scribble"
 import { CountUpText } from "@/components/count-up-text"
 import { useLanguage } from "@/components/language-provider"
 
 /** Look E headings: the first part in ink, the rest in grey. Splits after
  *  the first comma (Latin or Arabic) or, failing that, at the middle word.
  *  Only styling: the sentence is printed exactly as written. */
-export function SplitHeading({ text }: { text: string }) {
+export function SplitHeading({ text, mark }: { text: string; mark?: MarkKind }) {
   const m = text.match(/^(.+?[,،:])\s+(.+)$/)
   let a = text
   let b = ""
@@ -25,7 +26,7 @@ export function SplitHeading({ text }: { text: string }) {
   }
   return (
     <>
-      <b>{a}</b>
+      <b>{mark ? <MarkLast text={a} v={mark} /> : a}</b>
       {b && <> {b}</>}
     </>
   )

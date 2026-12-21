@@ -157,7 +157,7 @@ export function TestimonialsShowcase({
                   <p className="text-sm text-muted-foreground line-clamp-1">{featuredText.role}</p>
                   <p className="mt-1 text-sm font-medium text-accent">{featuredText.relation}</p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    {t("testimonialSource")} · {featured.date.slice(0, 4)}
+                    {featured.date.slice(0, 4)}
                     {featuredText.translated ? ` · ${t("testimonialTranslated")}` : ""}
                   </p>
                 </div>

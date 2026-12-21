@@ -209,12 +209,13 @@ export default function Navbar() {
                 </span>
                 <ChevronDown className="relative z-10 h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="center" className="min-w-[11rem] rounded-xl">
+              <DropdownMenuContent align="center" sideOffset={10} className="nl-dd">
                 {resourceLinks.map(link => (
                   <DropdownMenuItem key={link.href} asChild>
                     <Link
                       href={link.href}
-                      className={`cursor-pointer rounded-lg ${basePath.startsWith(link.href) ? 'font-semibold text-accent' : ''}`}
+                      className="nl-dd-item"
+                      data-active={basePath.startsWith(link.href) || undefined}
                     >
                       {t(link.labelKey)}
                     </Link>

@@ -1,5 +1,6 @@
 "use client"
 
+import { MarkLast } from "@/components/scribble"
 import { Link } from "@/components/locale-link"
 import { ArrowRight } from "lucide-react"
 import Image from "next/image"
@@ -60,7 +61,7 @@ export default function InsightsPageClient() {
       <header className="ep-wrap ep-hero">
         <div className="ep-hero-txt">
           <p className="ep-mono ep-kicker">({t("insights.title")})</p>
-          <h1 className="ep-h1 ep-h1-m">{t("insights.heroTitle")}</h1>
+          <h1 className="ep-h1 ep-h1-m"><MarkLast text={t("insights.heroTitle")} v="zig" /></h1>
           <p className="ep-lede">{t("insights.subtitle")}</p>
           <p className="ep-note">{t("insights.note")}</p>
         </div>
@@ -103,7 +104,7 @@ export default function InsightsPageClient() {
                 <h2 className="ep-h2 ep-feat-h">{t(featured.titleKey)}</h2>
                 <p className="ep-cardp">{t(featured.excerptKey)}</p>
                 <span className="ep-link">
-                  {t("insights.readArticle")}
+                  <span>{t("insights.readArticle")}</span>
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </span>
               </div>
@@ -129,7 +130,7 @@ export default function InsightsPageClient() {
                 <p className="ep-cardp line-clamp-2">{t(article.excerptKey)}</p>
                 <div className="ep-item-links">
                   <Link href={`/insights/${article.slug}`} className="ep-link">
-                    {t("insights.readArticle")}
+                    <span>{t("insights.readArticle")}</span>
                     <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                   </Link>
                   <Link href={article.servicePath} className="ep-quiet">

@@ -14,6 +14,15 @@ sticky-notes.webp (21 Dec): Unsplash photo 1Hl8D2qJYuA (sticky notes on a wall);
 dice.webp (21 Dec): Unsplash photo f5eKYTkxhHQ (blue and red dice), Unsplash License; cut out with rembg.
 keyboard.webp: Unsplash ZByWaPXD2fU (mechanical keyboard), Unsplash License, cut out by mask.
 /images/insights/cash-on-delivery-returns-tunisia.jpg: Unsplash xq4f56kzKmo (courier handing a parcel), Unsplash License.
-/images/freebies/cover-*.jpg: made from the first two pages of each freebie's own PDF.
 paintbrush.webp: Unsplash v6n0iUuD4M0 (angled brush), Unsplash License, cut out.
 app-pr/ae/meta/facebook/instagram/googleads.webp: tiles drawn here from the brands' marks (simple-icons paths).
+/images/freebies/cover-color-palette-guide.jpg: Unsplash PtabTe6iJ_8 (colour fan deck), Unsplash License.
+/images/freebies/cover-workshop-plan-template.jpg: Unsplash jfYazFxTqTQ (woman placing sticky notes on glass), Unsplash License.
+/images/freebies/cover-icebreakers-guide.jpg: Unsplash 5VdmdLY1Ouc (young women laughing over a board game), Unsplash License.
+/images/freebies/cover-nextjs-supabase-checklist.jpg: Unsplash 8qEB0fTe9Vw (laptop screen with colourful code), Unsplash License.
+/images/freebies/cover-website-content-checklist.jpg: Unsplash 4UGmm3WRUoQ (hand-drawn website wireframe with orange pen), Unsplash License.
+/images/freebies/cover-tunisian-marketing-calendar-2027.jpg: Unsplash cnuXEBrW-6U (Sidi Bou Said street with blue doors), Unsplash License.
+/images/freebies/cover-brand-brief-template.jpg: Unsplash D6mlvnGbAVg (material samples and a 'let's talk about your project' notebook), Unsplash License.
+/images/freebies/cover-brand-consistency-scorecard.jpg: Unsplash jR4Zf-riEjI (repeating pastel tile wall), Unsplash License.
+/images/freebies/cover-trainer-checklist.jpg: Unsplash I9meM8YQ9DM (trainer leading a session at a table with projector), Unsplash License.
+/images/freebies/cover-training-evaluation-report-pack.jpg: Unsplash ew-YYDfJrds (facilitator smiling at the end of a session), Unsplash License.

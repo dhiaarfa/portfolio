@@ -53,10 +53,10 @@ export default function ResourcesInsightsStrip({ focus = "all", className = "" }
         </div>
         <div className="es-res-all">
           <Link href="/insights">
-            {t("resourcesStripAllArticles")} <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden />
+            <span>{t("resourcesStripAllArticles")}</span> <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden />
           </Link>
           <Link href="/freebies">
-            {t("resourcesStripAllFreebies")} <Download className="w-3.5 h-3.5" aria-hidden />
+            <span>{t("resourcesStripAllFreebies")}</span> <Download className="w-3.5 h-3.5" aria-hidden />
           </Link>
         </div>
       </div>

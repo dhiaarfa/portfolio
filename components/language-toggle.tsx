@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter, usePathname } from "next/navigation"
-import { Languages, Check } from "lucide-react"
+import { Languages } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { getLocalizedPath } from "@/lib/locale-routes"
 import {
@@ -44,15 +44,15 @@ export function LanguageToggle() {
           <Languages className="w-4 h-4 text-slate-600 dark:text-slate-300" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-[9rem]">
+      <DropdownMenuContent align="end" sideOffset={10} className="nl-dd">
         {LANGUAGES.map(({ code, label }) => (
           <DropdownMenuItem
             key={code}
             onSelect={() => handleSelect(code)}
-            className="flex items-center justify-between gap-2 cursor-pointer"
+            className="nl-dd-item"
+            data-active={language === code || undefined}
           >
             <span>{label}</span>
-            {language === code ? <Check className="w-3.5 h-3.5 text-primary" /> : null}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

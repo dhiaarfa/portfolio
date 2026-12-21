@@ -27,7 +27,7 @@ export default function HomeQuotes({ ids }: { ids: string[] }) {
               <figure key={item.id} className={`tactile tactile-hover flex flex-col p-6 ${BLOCKS[i % 3]} ${TILT[i % 3]}`}>
                 <span aria-hidden className="font-display text-6xl leading-none h-8 select-none" >&ldquo;</span>
                 <blockquote className="mt-2 text-[15px] leading-relaxed flex-1">{text.quote}</blockquote>
-                <figcaption className="mt-5 flex items-center gap-3 text-sm">
+                <figcaption className="hq-cap mt-5 flex items-center gap-3 text-sm">
                   <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-current font-display text-lg">
                     {text.name.trim().charAt(0)}
                   </span>
@@ -35,7 +35,7 @@ export default function HomeQuotes({ ids }: { ids: string[] }) {
                     <span className="block font-bold">{text.name}</span>
                     <span className="muted block">{text.relation}</span>
                     <span className="muted block text-xs">
-                      {t("testimonialSource")} &middot; {item.date.slice(0, 4)}
+                      {item.date.slice(0, 4)}
                       {text.translated ? ` · ${t("testimonialTranslated")}` : ""}
                     </span>
                   </span>
