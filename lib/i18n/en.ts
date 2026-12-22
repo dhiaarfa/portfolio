@@ -261,7 +261,7 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   testimonialsDesc: "Kind words from people I've worked with",
   testimonialTranslated: "Translated",
   testimonialSource: "LinkedIn recommendation",
-  testimonialsSubtitle: "LinkedIn recommendations from teammates, a former teacher and an internship manager.",
+  testimonialsSubtitle: "LinkedIn recommendations from teammates, an ISG Tunis teacher and an internship manager.",
   testimonialsSubtitleDesign: "From clients and collaborators who've worked with me on branding and visual identity.",
   testimonialsSubtitleTraining: "From organizers and participants who booked training sessions.",
   hudSwipeHint: "Swipe for profile details →",

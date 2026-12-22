@@ -243,7 +243,7 @@ homeWhoIHelp3: "الشركات والمؤسسات، في تونس أو خارج�
   testimonialsDesc: "كلمات طيبة من أشخاص عملت معهم",
   testimonialTranslated: "مترجم",
   testimonialSource: "توصية على LinkedIn",
-  testimonialsSubtitle: "توصيات على لينكدإن من زملاء في الفريق وأستاذ سابق ومسؤول تربّص.",
+  testimonialsSubtitle: "توصيات على لينكدإن من زملاء في الفريق وأستاذ في ISG تونس ومسؤول تربّص.",
   testimonialsSubtitleDesign: "من عملاء ومتعاونين في الهوية البصرية والعلامة التجارية.",
   testimonialsSubtitleTraining: "من منظمين ومشاركين حجزوا جلسات تدريب.",
   hudSwipeHint: "اسحب لعرض تفاصيل الملف →",

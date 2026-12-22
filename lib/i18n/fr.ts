@@ -243,7 +243,7 @@ homeWhoIHelp3: "Entreprises et organisations, en Tunisie ou à l'étranger, qui 
   testimonialsDesc: "Des mots gentils de ceux avec qui j'ai travaillé",
   testimonialTranslated: "Traduit",
   testimonialSource: "Recommandation LinkedIn",
-  testimonialsSubtitle: "Recommandations LinkedIn de coéquipiers, d'un ancien enseignant et d'un responsable de stage.",
+  testimonialsSubtitle: "Recommandations LinkedIn de coéquipiers, d'un enseignant de l'ISG Tunis et d'un responsable de stage.",
   testimonialsSubtitleDesign: "De clients et collaborateurs en branding et identité visuelle.",
   testimonialsSubtitleTraining: "D'organisateurs et participants qui ont réservé des formations.",
   hudSwipeHint: "Glissez pour les détails du profil →",
