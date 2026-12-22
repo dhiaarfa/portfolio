@@ -22,6 +22,7 @@ import MarketingSection, { SplitHeading } from "@/components/marketing-section"
 import ResourcesInsightsStrip from "@/components/resources-insights-strip"
 import SectionIndex from "@/components/section-index"
 import { useState } from "react"
+import type React from "react"
 import { useLanguage } from "@/components/language-provider"
 import TrackFaq from "@/components/track-faq"
 import { fromPrice } from "@/lib/pricing"
@@ -46,6 +47,17 @@ const DESIGN_BRANDS = [
   "MeetUp Pro",
   "TravelTodo",
 ]
+
+/** Each brand row: a real piece of the work and, where there is one, its case study */
+const BRAND_ROWS: Record<string, { img: string; slug?: string }> = {
+  "Speranza Café": { img: "/images/speranza-pasta.jpg", slug: "speranza-cafe" },
+  "Tafani Travel": { img: "/images/tafani-white-png.png", slug: "tafani-travel" },
+  "ONE SPACE": { img: "/images/one-space-gold.png", slug: "one-space" },
+  "CRIT Tunisie": { img: "/images/projects/crit/home.png", slug: "crit-tunisie" },
+  "Nakkla": { img: "/images/projects/nakkla-boxes.jpg" },
+  "MeetUp Pro": { img: "/images/meetuppro-thumbnail.png", slug: "meetup-pro" },
+  "TravelTodo": { img: "/images/billboard-48x14-ft-mockup-3.jpeg", slug: "traveltodo-campaign" },
+}
 
 const howWeWork = [
   { step: "01", titleKey: "howWeWorkStep1Title", descKey: "howWeWorkStep1Desc" },
@@ -121,10 +133,12 @@ const FOLDER = [
   ["#d9cdf6", "linear-gradient(160deg,#ebe4fb,#cfc1f3)"],
   ["#f3e3c3", "linear-gradient(160deg,#fbf1dc,#efdcb4)"],
 ]
-/* A second real piece peeking out of each folder, where there is one */
-const SECOND_IMAGE: Record<string, string> = {
-  "speranza-cafe": "/images/speranza-pasta.jpg",
-  "one-space": "/images/one-space-cards.jpg",
+/* More real pieces of each project peeking out of its folder */
+const MORE_IMAGES: Record<string, string[]> = {
+  "speranza-cafe": ["/images/speranza-pasta.jpg", "/images/speranza-benna.jpg"],
+  "one-space": ["/images/one-space-cards.jpg", "/images/one-space-mockup.jpg"],
+  "meetup-pro": ["/images/projects/meetup-posts.jpg", "/images/projects/meetup-tablet.jpg"],
+  "traveltodo-campaign": ["/images/affiche-traveltodo.jpg"],
 }
 
 export default function DesignerPageClient() {
@@ -207,10 +221,24 @@ export default function DesignerPageClient() {
         <section aria-labelledby="designer-brands" className="ed-wrap">
           <div className="ed-brands">
             <p id="designer-brands" className="ed-mono">{t("designerBrandsLabel")}</p>
-            <ul>
-              {DESIGN_BRANDS.map((name) => (
-                <li key={name}>{name}</li>
-              ))}
+            <ul className="ed-bidx">
+              {DESIGN_BRANDS.map((name) => {
+                const row = BRAND_ROWS[name]
+                const p = row?.slug ? featuredWorkProjects().find((w) => w.slug === row.slug) : undefined
+                const inner = (
+                  <>
+                    <span className="ed-bidx-name">{name}</span>
+                    {p && <span className="ed-bidx-cat">{t(categoryKey(p.category))}</span>}
+                    {row && <Image src={row.img} alt="" width={220} height={160} sizes="220px" className="ed-bidx-img" />}
+                    {row?.slug && <ArrowRight className="ed-bidx-go h-4 w-4 rtl:rotate-180" aria-hidden />}
+                  </>
+                )
+                return (
+                  <li key={name}>
+                    {row?.slug ? <Link href={`/work/${row.slug}`} className="ed-bidx-row">{inner}</Link> : <span className="ed-bidx-row">{inner}</span>}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </section>
@@ -224,7 +252,7 @@ export default function DesignerPageClient() {
             <div className="ed-folders">
               {featured.map((project, i) => {
                 const lw = localizedWork(project, language)
-                const second = SECOND_IMAGE[project.slug]
+                const more = MORE_IMAGES[project.slug] ?? []
                 return (
                   <Link
                     key={project.slug}
@@ -236,7 +264,9 @@ export default function DesignerPageClient() {
                     <span className="ed-ftab" dir="ltr">_{project.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, "_").replace(/_$/, "")}</span>
                     <span className="ed-spill" aria-hidden>
                       <Image src={project.cardImage} alt="" width={480} height={360} sizes="(max-width: 760px) 50vw, 220px" className="ed-s1" />
-                      {second && <Image src={second} alt="" width={360} height={300} sizes="160px" className={`ed-s2${second.startsWith("/img/e/") ? " is-obj" : ""}`} />}
+                      {more.map((src, k) => (
+                        <Image key={src} src={src} alt="" width={360} height={300} sizes="160px" className={`ed-s${k + 2}`} />
+                      ))}
                     </span>
                     <span className="ed-front">
                       <span className="ed-ptag">
@@ -265,7 +295,12 @@ export default function DesignerPageClient() {
               <video key={n} className="ed-reel" src={`/media/elbackstory/eb-${n}.mp4`} poster={`/media/elbackstory/eb-${n}.jpg`} muted loop playsInline autoPlay preload="none" aria-hidden />
             ))}
           </div>
-          <a className="ed-reel-link" href="https://www.instagram.com/elbackstory/" target="_blank" rel="noopener noreferrer">{language === "fr" ? "Voir sur Instagram" : language === "ar" ? "شاهد على إنستغرام" : "Watch on Instagram"} @elbackstory →</a>
+          <p className="ed-reel-links">
+            <span>{language === "fr" ? "Voir sur" : language === "ar" ? "شاهد على" : "Watch on"}</span>
+            {[["Instagram", "https://www.instagram.com/elbackstory/"], ["YouTube", "https://www.youtube.com/@dhiaarfa"], ["TikTok", "https://www.tiktok.com/@elbackstory"]].map(([n, h]) => (
+              <a key={n} className="ed-reel-link" href={h} target="_blank" rel="noopener noreferrer">{n}</a>
+            ))}
+          </p>
         </section>
 
         <section id="gallery" className="ed-wrap ed-sec">
@@ -343,33 +378,20 @@ export default function DesignerPageClient() {
           </ol>
         </section>
 
-        {/* 7. How we work: a printed photo of Mohamed beside the four steps */}
+        {/* 7. How we work: four steps on one track, drawn as you scroll */}
         <section id="process" className="ed-wrap ed-sec">
-          <div className="ed-process">
-            <figure className="ed-print">
-              <span className="ed-tape" />
-              <Image
-                src="/images/projects/youth-impact-process.jpg"
-                alt="Youth Impact logo, built in four steps"
-                width={868}
-                height={730}
-                sizes="(max-width: 900px) 92vw, 440px"
-              />
-            </figure>
-            <div>
-              <h2 className="ed-h2"><SplitHeading text={t("designerProcessHeading")} /></h2>
-              <ol className="ed-steps">
-                {howWeWork.map((step) => (
-                  <li key={step.step}>
-                    <span className="ed-num" dir="ltr">{step.step}</span>
-                    <div>
-                      <h3 className="ed-h3">{t(step.titleKey)}</h3>
-                      <p className="ed-p">{t(step.descKey)}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+          <div className="ed-flow">
+            <h2 className="ed-h2"><SplitHeading text={t("designerProcessHeading")} mark="swash" /></h2>
+            <ol className="ed-track">
+              {howWeWork.map((step, i) => (
+                <li key={step.step} style={{ ["--i" as string]: i } as React.CSSProperties}>
+                  <span className="ed-node" aria-hidden><i /></span>
+                  <span className="ed-num" dir="ltr">{step.step}</span>
+                  <h3 className="ed-h3">{t(step.titleKey)}</h3>
+                  <p className="ed-p">{t(step.descKey)}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

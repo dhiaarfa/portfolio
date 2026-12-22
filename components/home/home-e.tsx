@@ -11,7 +11,7 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Link } from "@/components/locale-link"
-import { ArrowRight, Calendar } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { siteConfig } from "@/lib/site-config"
 import { AnimatedNumber } from "@/components/ui/animated-number"
 import ClientLogosStrip from "@/components/client-logos-strip"
@@ -274,18 +274,6 @@ export default function HomeE() {
       <HomeQuotes ids={["yassine", "youssef", "amir"]} />
       <HowWeWorkSection />
 
-      <section className="he-wrap he-sec">
-        <div className="he-cta">
-          <p className="he-mono">{language === "fr" ? "On se parle ?" : language === "ar" ? "لنتحدث؟" : "Let's talk"}</p>
-          <h2 className="he-h2"><b>{language === "fr" ? "Envie de construire quelque chose ensemble ?" : language === "ar" ? "هل نبني شيئاً معاً؟" : "Ready to build something together?"}</b></h2>
-          <p className="he-lede">{language === "fr" ? "Je serais ravi d'en discuter. Un appel de 30 minutes, sans engagement." : language === "ar" ? "يسعدني أن نتحدث. مكالمة 30 دقيقة، بلا التزام." : "I'd love to hear about it. A 30-minute call, no commitment."}</p>
-          <div className="he-btns">
-            <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="he-pill"><Calendar className="w-4 h-4" aria-hidden />{t("bookFreeConsultation")}</a>
-            <a href={`mailto:${siteConfig.email}`} className="he-pill he-ghost">{siteConfig.email}</a>
-            <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" className="he-pill he-ghost">LinkedIn</a>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

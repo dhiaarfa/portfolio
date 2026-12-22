@@ -1,5 +1,6 @@
 "use client"
 
+import type React from "react"
 import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { siteConfig } from "@/lib/site-config"
@@ -17,27 +18,21 @@ export default function HowWeWorkSection() {
   const { t } = useLanguage()
 
   return (
-    <section className="section-compact px-4">
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] gap-x-10 gap-y-6">
-        <div>
-          <h2 className="font-display text-[clamp(24px,3vw,34px)] leading-tight text-slate-900 dark:text-white mb-5">
-            {t("homeHowWeWorkTitle")}
-          </h2>
-          <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="btn-green inline-flex">
-            {t("bookFreeConsultation")}
-            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+    <section className="hw-sec px-4">
+      <div className="hw-in max-w-5xl mx-auto">
+        <div className="hw-head">
+          <h2 className="hw-h">{t("homeHowWeWorkTitle")}</h2>
+          <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="he-explore">
+            <span>{t("bookFreeConsultation")}</span>
+            <i aria-hidden><ArrowRight className="w-4 h-4 rtl:rotate-180" /></i>
           </a>
         </div>
-        <ol className="space-y-4">
+        <ol className="hw-track">
           {STEPS.map(({ titleKey, descKey }, i) => (
-            <li key={titleKey} className="tactile flex gap-4 items-start p-4 bg-card">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-[var(--tactile-ink)] bg-[var(--block-lime)] font-display text-lg text-[#14140f] tabular-nums" aria-hidden>
-                {i + 1}
-              </span>
-              <span>
-                <span className="block font-semibold text-foreground">{t(titleKey)}</span>
-                <span className="block text-sm text-muted-foreground">{t(descKey)}</span>
-              </span>
+            <li key={titleKey} style={{ ["--i" as string]: i } as React.CSSProperties}>
+              <span className="hw-node" aria-hidden><i /></span>
+              <span className="hw-t">{t(titleKey)}</span>
+              <span className="hw-d">{t(descKey)}</span>
             </li>
           ))}
         </ol>

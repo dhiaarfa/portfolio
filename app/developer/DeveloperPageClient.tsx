@@ -202,12 +202,20 @@ export default function DeveloperPageClient() {
                           </span>
                         </span>
                       ) : (
+                        <>
+                        {(theme?.screenshots ?? []).filter((src) => src !== project.cardImage).slice(0, 2).map((src, k) => (
+                          <span key={src} className={`ev-side ev-side-${k ? "b" : "a"}`} aria-hidden>
+                            <span className="ev-bar"><i /><i /><i /></span>
+                            <span className="ev-side-img"><Image src={src} alt="" fill sizes="240px" /></span>
+                          </span>
+                        ))}
                         <span className="ev-win">
                           <span className="ev-bar" dir="ltr"><i /><i /><i /><span>{domain(project.liveUrl)}</span></span>
                           <span className="ev-win-img">
                             <Image src={project.cardImage} alt={project.title} fill sizes="(max-width: 760px) 86vw, 560px" />
                           </span>
                         </span>
+                        </>
                       )}
                       <span className="ev-view">
                         <Images className="h-3.5 w-3.5" aria-hidden />

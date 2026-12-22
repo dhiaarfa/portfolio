@@ -8,10 +8,10 @@
 .ef-cta .bg-dot-grid { display: none; }
 .ef-cta-in { background: #111110; color: #f2f1ec; border-radius: 28px; max-width: 1120px !important; padding: 48px 56px !important; }
 .dark .ef-cta-in { background: #1d1d1b; box-shadow: inset 0 0 0 1px #2c2c29; }
-.ef-cta-in .label { font: 400 11px/1.4 var(--e-mono) !important; letter-spacing: .1em; text-transform: uppercase; color: #a9a8a2 !important; display: inline-flex; align-items: center; gap: 8px; }
+.ef-cta-in .label { font: 400 12px/1.4 var(--e-mono) !important; letter-spacing: .1em; text-transform: uppercase; color: #a9a8a2 !important; display: inline-flex; align-items: center; gap: 8px; }
 .ef-cta-in .label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--e-lime); }
-html .ef-cta-in h3 { color: #fff !important; font: 600 clamp(28px, 3.4vw, 46px)/1.05 var(--font-sans) !important; letter-spacing: -.04em !important; }
-html .ef-cta-in h3 + p { color: #a9a8a2 !important; font-size: 15px !important; margin-top: 10px; }
+html .ef-cta-in h3 { color: #fff !important; font: 600 clamp(28px, 3vw, 40px)/1.05 var(--font-sans) !important; letter-spacing: -.04em !important; }
+html .ef-cta-in h3 + p { color: #a9a8a2 !important; font-size: 16px !important; margin-top: 10px; }
 html body .ef .ef-book.btn-green, html.dark body .ef .ef-book.btn-green { background: var(--e-lime) !important; color: #111110 !important; border-radius: 999px !important; border: 0 !important; box-shadow: none !important; font-weight: 600; }
 html body .ef .ef-book.btn-green:hover { background: #d8ff70 !important; }
 .ef-cta-in a[href^="mailto"], .ef-cta-in button:not(.ef-book) { color: #c9c7bf !important; }
@@ -19,10 +19,10 @@ html body .ef .ef-book.btn-green:hover { background: #d8ff70 !important; }
 
 /* Footer columns: quiet mono headings, plain links, hairlines */
 .ef-grid { max-width: 1120px !important; padding-top: 64px !important; padding-bottom: 40px !important; }
-.ef-grid > div > p.text-\[12px\] { font: 400 11px/1.4 var(--e-mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--e-grey-2) !important; margin-bottom: 18px; }
+.ef-grid > div > p.text-\[12px\] { font: 400 12px/1.4 var(--e-mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--e-grey-2) !important; margin-bottom: 18px; }
 .ef-grid > div:first-child p { font-size: 14px !important; color: var(--e-grey) !important; max-width: 30ch; }
-.ef-grid > div:first-child span.font-display { font-size: 15px !important; font-weight: 600 !important; }
-html .ef-grid ul a, html .ef-grid a { font-size: 15px !important; color: var(--e-ink) !important; opacity: .78; transition: opacity .2s; text-decoration: none; }
+.ef-grid > div:first-child span.font-display { font-size: 16px !important; font-weight: 600 !important; }
+html .ef-grid ul a, html .ef-grid a { font-size: 16px !important; color: var(--e-ink) !important; opacity: .78; transition: opacity .2s; text-decoration: none; }
 html .ef-grid ul a:hover, html .ef-grid a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .ef-grid ul { display: grid; gap: 10px; }
 html .ef-social a { width: 40px; height: 40px; border-radius: 999px !important; background: transparent !important; box-shadow: inset 0 0 0 1px var(--e-line); color: var(--e-ink) !important; opacity: 1 !important; }
@@ -33,13 +33,13 @@ html .ef-grid .text-green-700 { color: var(--e-lime-d) !important; font: 400 12p
 /* Latest article / newest freebie: one hairline row with mono labels */
 .ef-news, .ef-bottom { border-color: var(--e-line) !important; }
 .ef-news > div, .ef-bottom > div { max-width: 1120px !important; }
-.ef-news .text-accent.shrink-0 { font: 400 11px/1.4 var(--e-mono) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--e-grey-2) !important; }
+.ef-news .text-accent.shrink-0 { font: 400 12px/1.4 var(--e-mono) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--e-grey-2) !important; }
 .ef-news a { font-size: 14px; }
 .ef-news a:hover .text-foreground { text-decoration: underline; text-underline-offset: 4px; }
 .ef-bottom > div { font: 400 12px/1.4 var(--e-mono); color: var(--e-grey) !important; }
 
 /* The name, very large, as the last thing on the page */
-html body .ef p.ef-mark { margin: 8px auto 0 !important; max-width: 1180px; padding: 0 16px; font: 600 clamp(30px, 8.6vw, 128px)/.9 var(--font-sans) !important; letter-spacing: -.055em; color: var(--e-ink); white-space: nowrap; overflow: hidden; text-align: center; user-select: none; }
+html body .ef p.ef-mark { margin: 8px auto 0 !important; max-width: 1180px; padding: 0 16px; font: 600 clamp(44px, 6.4vw, 96px)/.9 var(--font-sans) !important; letter-spacing: -.055em; color: var(--e-ink); white-space: nowrap; overflow: hidden; text-align: center; user-select: none; }
 .ef-mark::first-line { color: var(--e-ink); }
 @media (max-width: 760px) {
   .ef-cta { padding: 0 10px; }
@@ -50,7 +50,7 @@ html body .ef p.ef-mark { margin: 8px auto 0 !important; max-width: 1180px; padd
 /* Organisations I've worked with: left heading like the other sections, logos in one quiet tone */
 .el-logos { background: transparent !important; border: 0 !important; }
 .el-logos > div { max-width: 1120px !important; }
-html main .el-logos-h, .el-logos-h { font: 600 clamp(26px, 2.6vw, 36px)/1.1 var(--font-sans) !important; letter-spacing: -.035em !important; color: var(--e-ink) !important; text-align: start; margin: 0 0 28px; }
+html main .el-logos-h, .el-logos-h { font: 600 clamp(28px, 3vw, 40px)/1.1 var(--font-sans) !important; letter-spacing: -.035em !important; color: var(--e-ink) !important; text-align: start; margin: 0 0 28px; }
 .el-logos img { filter: grayscale(1) contrast(1.05); opacity: .62 !important; mix-blend-mode: multiply; transition: filter .3s, opacity .3s; }
 .el-logos img:hover { filter: none; opacity: 1 !important; }
 .dark .el-logos img { mix-blend-mode: normal; opacity: .8 !important; }
@@ -64,7 +64,7 @@ html main .el-logos-names, .el-logos-names { margin: 26px 0 0 !important; paddin
 .es-res-art:hover .es-res-thumb img { transform: scale(1.04); }
 .es-res-txt { flex: 1; min-width: 0; }
 @media (max-width: 560px) { .es-res-thumb { flex-basis: 84px; } }
-html .ef-grid [class*="text-sm"], html .ef-grid [class*="text-sm"] * { font-size: 15px !important; }
+html .ef-grid [class*="text-sm"], html .ef-grid [class*="text-sm"] * { font-size: 16px !important; }
 
 /* Photo prints without captions (21 Dec): an even white border, a little deeper at the bottom like a real print */
 .et-print { padding: 9px 9px 26px !important; }
