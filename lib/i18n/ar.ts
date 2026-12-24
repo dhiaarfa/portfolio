@@ -790,8 +790,8 @@ homeWhoIHelp3: "الشركات والمؤسسات، في تونس أو خارج�
   milestone2025Desc: "قدّم {{hours}} ساعة تدريب و{{facHours}} ساعة تيسير لـ{{participants}} مشارك عبر منظمات متعددة",
   milestone2025Stats: "{{participants}} مشارك",
   milestone2026Title: "مدرب متعدد المنظمات",
-  milestone2026Desc: "يدرّب حالياً في أكاديمية رايان (منذ أكتوبر 2025) ومركز Three Alfa للتكوين (منذ أبريل 2026، ويقدّم حالياً تكويناً من 40 ساعة في التصميم الجرافيكي والذكاء الاصطناعي)، بعد مهام سابقة بين 2024 و2025 في Groupe Etoile Formation وSupplier Training & Consulting (STC)، في مناهج التصميم الجرافيكي والتسويق الرقمي للمشاركين الشباب",
-  milestone2026Stats: "شريكان نشطان",
+  milestone2026Desc: "يدرّب حالياً في مركز Three Alfa للتكوين (منذ أبريل 2026، ويقدّم حالياً تكويناً من 40 ساعة في التصميم الجرافيكي والذكاء الاصطناعي)، بعد مهام سابقة بين 2024 و2025 في Groupe Etoile Formation وSupplier Training & Consulting (STC)، في مناهج التصميم الجرافيكي والتسويق الرقمي للمشاركين الشباب",
+  milestone2026Stats: "تكوين من 40 ساعة",
 
   // قسم منهجية التدريب
   methodologyKicker: "منهجية التدريب",

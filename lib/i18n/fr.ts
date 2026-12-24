@@ -790,8 +790,8 @@ homeWhoIHelp3: "Entreprises et organisations, en Tunisie ou à l'étranger, qui 
   milestone2025Desc: "A dispensé {{hours}} heures de formation et {{facHours}} heures de facilitation pour {{participants}} participants au sein de plusieurs organisations",
   milestone2025Stats: "{{participants}} participants",
   milestone2026Title: "Formateur multi-organisations",
-  milestone2026Desc: "Forme actuellement à Rayen Academy (depuis oct. 2025) et au Centre Three Alfa Formation (depuis avril 2026, avec en ce moment une formation de 40 h en design graphique et IA), après des missions en 2024-2025 chez Groupe Etoile Formation et Supplier Training & Consulting (STC), cursus de design graphique et de marketing digital pour jeunes participants",
-  milestone2026Stats: "2 partenaires actifs",
+  milestone2026Desc: "Forme actuellement au Centre Three Alfa Formation (depuis avril 2026, avec en ce moment une formation de 40 h en design graphique et IA), après des missions en 2024-2025 chez Groupe Etoile Formation et Supplier Training & Consulting (STC), cursus de design graphique et de marketing digital pour jeunes participants",
+  milestone2026Stats: "Formation de 40 h",
 
   // Training methodology section
   methodologyKicker: "Méthodologie de formation",
