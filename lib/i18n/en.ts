@@ -430,7 +430,7 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   dohaEventTitle: "International Hackathon Participant – DOHA",
   dohaEventSubtitle: "Enhancing pre-departure and post-arrival integration for migrants",
   dohaEventLocation: "Doha, Qatar · December 2024",
-  dohaEventDesc: "Active participant, selected among 11 out of 200+ applications. 2nd place winning team – designed and developed a newer version of MigApp (solution for pre-departure and post-arrival integration for migrants).",
+  dohaEventDesc: "Active participant, selected among 11 out of 200+ applications. 1st place winning team – designed and developed a newer version of MigApp (solution for pre-departure and post-arrival integration for migrants).",
   viewFullTrainingPortfolio: "View full training portfolio",
 
   // Trainer page
