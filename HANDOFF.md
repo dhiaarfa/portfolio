@@ -116,6 +116,11 @@ Second batch (all 11 items from the "what else" list):
 - Build cache gotcha: Turbopack once served stale CSS after a globals.css
   edit; `rm -rf .next` before verifying CSS changes.
 
+- 30 Dec 2026, Behance sync: case studies walmart-no-catch, el-backstory,
+  tafani-window-seat, youth-impact added; one-space and meetup-pro refreshed;
+  gallery on /designer rebuilt (lib/work.ts curatedGallery). Images in
+  public/images/projects/2026. `own: true` marks Dhia's own projects.
+
 ## Waiting on Dhia
 
 1. Testimonial photos (Yassine, Oumaima, Youssef, Rayen, Amir, Ikram, Skander).

@@ -2,6 +2,396 @@
 export type WorkContentLocale = "en" | "fr" | "ar"
 
 export const workContent: Record<string, Record<WorkContentLocale, string>> = {
+  "walmart-no-catch": {
+    en: `Shoppers trust Walmart to be cheap, but not always to be straight. **This rebrand is about that doubt.** It is a personal concept, not commissioned by or connected to Walmart, and all prices are examples.
+
+## The doubt
+
+An asterisk next to a price usually means trouble. We have all learned to look down for the small print and expect the worst. So I asked what would happen if the small print had nothing bad to say.
+
+![An open book with one short sentence on each page](/images/projects/2026/walmart-02.jpg)
+
+![A street wall of blue Walmart posters, each with an asterisk](/images/projects/2026/walmart-03.jpg)
+
+## The asterisk
+
+The yellow spark becomes a **real asterisk**, and its note can only confirm what the big words say. It has six equal rays. Take away the bottom one, set the other five inside the W, and the middle stroke of the letter becomes the missing ray. The logo and the asterisk are one drawing.
+
+![Construction of the W logo from the six rays of the asterisk](/images/projects/2026/walmart-05.jpg)
+
+![The logo in blue, white, red and navy versions](/images/projects/2026/walmart-07.jpg)
+
+## Icons and price tags
+
+Every department borrows one ray from the asterisk: it is the carrot, the lampshade, the tail of the fish. Price tags say what it is, what it costs, and one useful line, such as the price per egg.
+
+![White department icons with a yellow ray on blue](/images/projects/2026/walmart-13.jpg)
+
+![Four price tags in blue, white, red and green](/images/projects/2026/walmart-14.jpg)
+
+## Out in the world
+
+The price you see first is the price you pay last. The app shows the same total from the cart to the button, and the same trick works on a billboard.
+
+![Three screens of the Walmart app concept](/images/projects/2026/walmart-17.jpg)
+
+![A blue billboard for twelve eggs at 2.97 dollars](/images/projects/2026/walmart-20.jpg)`,
+    fr: `Les clients pensent que Walmart est bon marché, mais pas toujours qu'il est franc. **Ce rebranding parle de ce doute.** C'est un concept personnel, sans commande ni lien avec Walmart, et tous les prix sont des exemples.
+
+## Le doute
+
+Un astérisque à côté d'un prix annonce souvent un problème. On a tous appris à chercher les petites lignes et à craindre le pire. Je me suis demandé ce qui se passerait si elles n'avaient rien de mauvais à dire.
+
+![Un livre ouvert avec une phrase courte sur chaque page](/images/projects/2026/walmart-02.jpg)
+
+![Un mur d'affiches Walmart bleues, chacune avec un astérisque](/images/projects/2026/walmart-03.jpg)
+
+## L'astérisque
+
+L'étincelle jaune devient un **vrai astérisque**, et sa note ne peut que confirmer ce que disent les grands mots. Il a six rayons égaux. Retirez celui du bas, placez les cinq autres dans le W, et le trait central de la lettre devient le rayon manquant. Le logo et l'astérisque sont un seul dessin.
+
+![Construction du logo W à partir des six rayons de l'astérisque](/images/projects/2026/walmart-05.jpg)
+
+![Le logo en versions bleue, blanche, rouge et marine](/images/projects/2026/walmart-07.jpg)
+
+## Icônes et étiquettes
+
+Chaque rayon du magasin emprunte un rayon à l'astérisque : c'est la carotte, l'abat-jour, la queue du poisson. Les étiquettes disent ce que c'est, ce que ça coûte, et une ligne utile, comme le prix par œuf.
+
+![Icônes blanches avec un rayon jaune sur fond bleu](/images/projects/2026/walmart-13.jpg)
+
+![Quatre étiquettes de prix en bleu, blanc, rouge et vert](/images/projects/2026/walmart-14.jpg)
+
+## Dans la rue
+
+Le premier prix affiché est le dernier prix payé. L'application montre le même total du panier au bouton, et la même idée tient sur un panneau.
+
+![Trois écrans du concept d'application Walmart](/images/projects/2026/walmart-17.jpg)
+
+![Un panneau bleu pour douze œufs à 2,97 dollars](/images/projects/2026/walmart-20.jpg)`,
+    ar: `يثق المتسوقون بأن Walmart رخيص، لكن ليس دائماً بأنه صريح. **هذا التصميم عن ذلك الشك.** هو مشروع شخصي غير مكلّف من Walmart ولا مرتبط به، وكل الأسعار أمثلة.
+
+## الشك
+
+النجمة بجانب السعر تعني عادة مشكلة. تعلّمنا جميعاً أن نبحث عن النص الصغير ونتوقع الأسوأ. فسألت: ماذا لو لم يكن في النص الصغير أي شيء سيئ؟
+
+![كتاب مفتوح في كل صفحة منه جملة قصيرة](/images/projects/2026/walmart-02.jpg)
+
+![جدار من ملصقات Walmart الزرقاء، على كل منها نجمة](/images/projects/2026/walmart-03.jpg)
+
+## النجمة
+
+تتحول الشرارة الصفراء إلى **نجمة هامش حقيقية**، ولا يمكن لملاحظتها إلا أن تؤكد ما تقوله الكلمات الكبيرة. لها ستة أشعة متساوية. نحذف الشعاع السفلي ونضع الخمسة الباقية داخل حرف W، فيصبح الخط الأوسط للحرف هو الشعاع الناقص. الشعار والنجمة رسم واحد.
+
+![بناء شعار W من أشعة النجمة الستة](/images/projects/2026/walmart-05.jpg)
+
+![الشعار بنسخ زرقاء وبيضاء وحمراء وكحلية](/images/projects/2026/walmart-07.jpg)
+
+## الأيقونات وبطاقات الأسعار
+
+يستعير كل قسم شعاعاً من النجمة: فهو الجزرة، وغطاء المصباح، وذيل السمكة. وتقول بطاقة السعر ما هو المنتج، وكم ثمنه، وسطراً مفيداً واحداً مثل سعر البيضة.
+
+![أيقونات بيضاء بشعاع أصفر على خلفية زرقاء](/images/projects/2026/walmart-13.jpg)
+
+![أربع بطاقات أسعار بالأزرق والأبيض والأحمر والأخضر](/images/projects/2026/walmart-14.jpg)
+
+## في الشارع
+
+السعر الذي تراه أولاً هو السعر الذي تدفعه أخيراً. يعرض التطبيق المجموع نفسه من السلة إلى زر الدفع، وتنجح الفكرة نفسها على لوحة إعلانية.
+
+![ثلاث شاشات من تصور تطبيق Walmart](/images/projects/2026/walmart-17.jpg)
+
+![لوحة زرقاء لاثنتي عشرة بيضة بسعر 2.97 دولار](/images/projects/2026/walmart-20.jpg)`,
+  },
+
+  "el-backstory": {
+    en: `EL BACKSTORY is my own channel. It explains the world in Tunisian Darija. People already know the story, so **I turn it over and read the real paper behind it**. The new logo does the same.
+
+## The idea
+
+The first logo was a word next to a sheet of paper. In the new one, the paper itself folds back like an arrow, and the Arabic name comes first.
+
+![The first EL BACKSTORY logo beside the new Arabic one](/images/projects/2026/elb-04.jpg)
+
+![How the logo is built from a folded sheet of paper](/images/projects/2026/elb-05.jpg)
+
+## The system
+
+Archive blue, saffron, old paper and ink, with Arabic lettering made to be read on a phone. Dates, maps and documents each have their own place.
+
+![Type specimen with large Arabic titles and four dates](/images/projects/2026/elb-09.jpg)
+
+![A cut-out of an old document beside a blue and yellow map](/images/projects/2026/elb-12.jpg)
+
+## In the reels
+
+The logo opens the page, the document slides out, and the title stays clear of the app's buttons.
+
+![Four frames of a reel showing where the logo, title and paper sit](/images/projects/2026/elb-14.jpg)
+
+## In the world
+
+The documents are real. The places in these pictures are staged.
+
+![EL BACKSTORY printed signs hanging at a news kiosk](/images/projects/2026/elb-07.jpg)
+
+![A phone in a café playing an EL BACKSTORY reel](/images/projects/2026/elb-18.jpg)`,
+    fr: `EL BACKSTORY est ma propre chaîne. Elle explique le monde en darija tunisienne. Les gens connaissent déjà l'histoire, alors **je la retourne pour lire le vrai papier derrière**. Le nouveau logo fait la même chose.
+
+## L'idée
+
+Le premier logo était un mot à côté d'une feuille. Dans le nouveau, la feuille elle-même se replie comme une flèche, et le nom arabe passe en premier.
+
+![Le premier logo EL BACKSTORY à côté du nouveau en arabe](/images/projects/2026/elb-04.jpg)
+
+![Construction du logo à partir d'une feuille pliée](/images/projects/2026/elb-05.jpg)
+
+## Le système
+
+Bleu archive, safran, vieux papier et encre, avec un lettrage arabe fait pour être lu sur un téléphone. Dates, cartes et documents ont chacun leur place.
+
+![Spécimen typographique avec de grands titres arabes et quatre dates](/images/projects/2026/elb-09.jpg)
+
+![Un ancien document découpé à côté d'une carte bleue et jaune](/images/projects/2026/elb-12.jpg)
+
+## Dans les reels
+
+Le logo ouvre la page, le document sort, et le titre reste loin des boutons de l'application.
+
+![Quatre images d'un reel montrant la place du logo, du titre et du papier](/images/projects/2026/elb-14.jpg)
+
+## Dans le monde
+
+Les documents sont vrais. Les lieux sur ces images sont mis en scène.
+
+![Panneaux EL BACKSTORY accrochés à un kiosque à journaux](/images/projects/2026/elb-07.jpg)
+
+![Un téléphone dans un café qui joue un reel EL BACKSTORY](/images/projects/2026/elb-18.jpg)`,
+    ar: `الباك ستوري قناتي الخاصة، تشرح العالم بالدارجة التونسية. الناس تعرف الحكاية، لذلك **أقلبها وأقرأ الورقة الحقيقية خلفها**. والشعار الجديد يفعل الشيء نفسه.
+
+## الفكرة
+
+كان الشعار الأول كلمة بجانب ورقة. في الجديد تنطوي الورقة نفسها مثل سهم، ويأتي الاسم العربي أولاً.
+
+![الشعار الأول للباك ستوري بجانب الشعار العربي الجديد](/images/projects/2026/elb-04.jpg)
+
+![بناء الشعار من ورقة مطوية](/images/projects/2026/elb-05.jpg)
+
+## النظام
+
+أزرق الأرشيف والزعفراني والورق القديم والحبر، مع حروف عربية صُممت لتُقرأ على الهاتف. وللتواريخ والخرائط والوثائق مكانها الخاص.
+
+![نموذج للخط بعناوين عربية كبيرة وأربعة تواريخ](/images/projects/2026/elb-09.jpg)
+
+![قصاصة وثيقة قديمة بجانب خريطة زرقاء وصفراء](/images/projects/2026/elb-12.jpg)
+
+## في الريلز
+
+يفتح الشعار الصفحة، ثم تخرج الوثيقة، ويبقى العنوان بعيداً عن أزرار التطبيق.
+
+![أربع لقطات من ريل تبيّن مكان الشعار والعنوان والورقة](/images/projects/2026/elb-14.jpg)
+
+## في الواقع
+
+الوثائق حقيقية، أما الأماكن في هذه الصور فهي مشاهد مركّبة.
+
+![لافتات الباك ستوري معلّقة في كشك جرائد](/images/projects/2026/elb-07.jpg)
+
+![هاتف في مقهى يعرض ريلاً من الباك ستوري](/images/projects/2026/elb-18.jpg)`,
+  },
+
+  "tafani-window-seat": {
+    en: `**Cette place est libre. This seat is free.** Everyone asks for the window seat, so I made it the logo. This is a personal concept that revisits [my earlier Tafani Travel identity](/work/tafani-travel). The scenes are 3D and photo montages.
+
+## The logo
+
+The first logo showed the plane. The new one shows what you see from it: one window, one t. The horizon becomes the bar of the letter, and the orange pane comes back as the dot of the i.
+
+![The first Tafani logo with a plane beside the new window logo](/images/projects/2026/tafani-02.jpg)
+
+## Things you can look through
+
+A luggage tag with a real opening, and a ticket whose blind goes up when you pull it.
+
+![A leather luggage tag with a window in the shape of the t](/images/projects/2026/tafani-04.jpg)
+
+![A ticket sleeve with a window, standing in the sun](/images/projects/2026/tafani-05.jpg)
+
+## On the street
+
+A row of windows on the shop front. The last one is still closed: Bientôt, coming soon.
+
+![The Tafani shop front at night with a row of windows](/images/projects/2026/tafani-07.jpg)
+
+![A hot-air balloon with the Tafani logo at sunrise](/images/projects/2026/tafani-08.jpg)
+
+## On the phone
+
+Every post is a window. Some stay closed until you guess where.
+
+![Two phones with the Tafani Instagram grid and a closed window](/images/projects/2026/tafani-12.jpg)
+
+![The Tafani logo on a beach seen from above](/images/projects/2026/tafani-15.jpg)`,
+    fr: `**Cette place est libre.** Tout le monde demande le siège côté hublot, alors j'en ai fait le logo. C'est un concept personnel qui revisite [ma première identité pour Tafani Travel](/work/tafani-travel). Les scènes sont en 3D et en photomontage.
+
+## Le logo
+
+Le premier logo montrait l'avion. Le nouveau montre ce qu'on voit depuis l'avion : un hublot, un t. L'horizon devient la barre de la lettre, et la vitre orange revient dans le point du i.
+
+![Le premier logo Tafani avec un avion à côté du nouveau logo hublot](/images/projects/2026/tafani-02.jpg)
+
+## Des objets à travers lesquels regarder
+
+Une étiquette de bagage avec une vraie ouverture, et un billet dont le store se lève quand on le tire.
+
+![Une étiquette de bagage en cuir avec une fenêtre en forme de t](/images/projects/2026/tafani-04.jpg)
+
+![Une pochette de billet avec une fenêtre, au soleil](/images/projects/2026/tafani-05.jpg)
+
+## Dans la rue
+
+Une rangée de hublots sur la vitrine. Le dernier est encore fermé : Bientôt.
+
+![La vitrine Tafani la nuit avec une rangée de hublots](/images/projects/2026/tafani-07.jpg)
+
+![Une montgolfière avec le logo Tafani au lever du soleil](/images/projects/2026/tafani-08.jpg)
+
+## Sur le téléphone
+
+Chaque publication est une fenêtre. Certaines restent fermées tant qu'on n'a pas deviné le lieu.
+
+![Deux téléphones avec la grille Instagram Tafani et un hublot fermé](/images/projects/2026/tafani-12.jpg)
+
+![Le logo Tafani sur une plage vue d'en haut](/images/projects/2026/tafani-15.jpg)`,
+    ar: `**هذا المقعد شاغر.** الجميع يطلب مقعد النافذة، فجعلته الشعار. هذا مشروع شخصي يعيد النظر في [هويتي الأولى لـ Tafani Travel](/work/tafani-travel). المشاهد ثلاثية الأبعاد وتركيب صور.
+
+## الشعار
+
+كان الشعار الأول يُظهر الطائرة. أما الجديد فيُظهر ما تراه منها: نافذة واحدة وحرف t واحد. يصبح الأفق خط الحرف، ويعود الزجاج البرتقالي نقطةً لحرف i.
+
+![شعار Tafani الأول مع طائرة بجانب شعار النافذة الجديد](/images/projects/2026/tafani-02.jpg)
+
+## أشياء تنظر من خلالها
+
+بطاقة حقيبة بفتحة حقيقية، وتذكرة ترتفع ستارتها عندما تسحبها.
+
+![بطاقة حقيبة جلدية بنافذة على شكل حرف t](/images/projects/2026/tafani-04.jpg)
+
+![غلاف تذكرة بنافذة تحت الشمس](/images/projects/2026/tafani-05.jpg)
+
+## في الشارع
+
+صف من النوافذ على واجهة المحل. الأخيرة ما زالت مغلقة: قريباً.
+
+![واجهة محل Tafani ليلاً مع صف من النوافذ](/images/projects/2026/tafani-07.jpg)
+
+![منطاد يحمل شعار Tafani عند شروق الشمس](/images/projects/2026/tafani-08.jpg)
+
+## على الهاتف
+
+كل منشور نافذة. بعضها يبقى مغلقاً حتى تخمّن المكان.
+
+![هاتفان يعرضان حساب Tafani على إنستغرام ونافذة مغلقة](/images/projects/2026/tafani-12.jpg)
+
+![شعار Tafani على شاطئ من الأعلى](/images/projects/2026/tafani-15.jpg)`,
+  },
+
+  "youth-impact": {
+    en: `Youth Impact is the 2025-2026 project of **Association YOUTH CLUBs**, a Tunisian NGO of high-school clubs advocating for quality education. Each club runs an event, raises funds, and invests all of them in a visible improvement of its lycée.
+
+## The idea
+
+**Ouvre la porte. حلّ الباب.** The identity is a door the students open. Three studs stand for listen, act and invest, and the light on the floor is the impact that stays.
+
+![A door that opens in four steps](/images/projects/2026/youth-02.jpg)
+
+## The system
+
+Night blue, impact blue and a yellow kept for light. Funnel carries the French, Thmanyah carries the Derja, and one icon set covers school life.
+
+![The colour palette with its proportions](/images/projects/2026/youth-07.jpg)
+
+![A set of white and yellow icons for school life](/images/projects/2026/youth-10.jpg)
+
+## For the clubs
+
+The clubs publish by themselves, so the guide had to be practical: templates, a 4-phase media plan with 24 posts, campaign ideas, and a checklist to read before publishing.
+
+![Four versions of the Youth Impact logo](/images/projects/2026/youth-05.jpg)
+
+![Post templates for tournaments, results and announcements](/images/projects/2026/youth-11.jpg)
+
+![A Youth Impact post and profile on two phones](/images/projects/2026/youth-13.jpg)
+
+![Name badges for the club teams](/images/projects/2026/youth-15.jpg)
+
+## The signature
+
+![A school corridor in the light with the line Ouvre la porte in French and Derja](/images/projects/2026/youth-18.jpg)`,
+    fr: `Youth Impact est le projet 2025-2026 de l'**Association YOUTH CLUBs**, une ONG tunisienne de clubs de lycéens qui défend une éducation de qualité. Chaque club organise un événement, collecte des fonds et les investit entièrement dans une amélioration visible de son lycée.
+
+## L'idée
+
+**Ouvre la porte. حلّ الباب.** L'identité est une porte que les élèves ouvrent. Trois clous représentent écouter, agir et investir, et la lumière au sol est l'impact qui reste.
+
+![Une porte qui s'ouvre en quatre étapes](/images/projects/2026/youth-02.jpg)
+
+## Le système
+
+Bleu nuit, bleu impact et un jaune réservé à la lumière. Funnel porte le français, Thmanyah porte la derja, et une famille d'icônes couvre la vie scolaire.
+
+![La palette de couleurs et ses proportions](/images/projects/2026/youth-07.jpg)
+
+![Une série d'icônes blanches et jaunes sur la vie scolaire](/images/projects/2026/youth-10.jpg)
+
+## Pour les clubs
+
+Les clubs publient seuls, le guide devait donc être pratique : des modèles, un plan média en 4 phases avec 24 publications, des idées de campagne et une checklist à lire avant de publier.
+
+![Quatre versions du logo Youth Impact](/images/projects/2026/youth-05.jpg)
+
+![Modèles de publications pour tournois, résultats et annonces](/images/projects/2026/youth-11.jpg)
+
+![Une publication et un profil Youth Impact sur deux téléphones](/images/projects/2026/youth-13.jpg)
+
+![Badges nominatifs pour les équipes des clubs](/images/projects/2026/youth-15.jpg)
+
+## La signature
+
+![Un couloir de lycée dans la lumière avec la phrase Ouvre la porte en français et en derja](/images/projects/2026/youth-18.jpg)`,
+    ar: `Youth Impact هو مشروع 2025-2026 لـ**جمعية YOUTH CLUBs**، وهي جمعية تونسية لنوادي المعاهد الثانوية تدافع عن تعليم ذي جودة. ينظم كل نادٍ فعالية ويجمع الأموال ويستثمرها كاملة في تحسين ملموس داخل معهده.
+
+## الفكرة
+
+**Ouvre la porte. حلّ الباب.** الهوية باب يفتحه التلاميذ. ثلاثة مسامير ترمز إلى نسمعو ونعملو ونستثمرو، والضوء على الأرض هو الأثر الذي يبقى.
+
+![باب ينفتح على أربع مراحل](/images/projects/2026/youth-02.jpg)
+
+## النظام
+
+أزرق ليلي وأزرق الأثر وأصفر مخصص للضوء. خط Funnel للفرنسية وخط ثمانية للدارجة، ومجموعة أيقونات واحدة للحياة المدرسية.
+
+![لوحة الألوان ونِسبها](/images/projects/2026/youth-07.jpg)
+
+![مجموعة أيقونات بيضاء وصفراء للحياة المدرسية](/images/projects/2026/youth-10.jpg)
+
+## من أجل النوادي
+
+تنشر النوادي بنفسها، لذلك كان على الدليل أن يكون عملياً: قوالب، وخطة نشر من 4 مراحل بـ24 منشوراً، وأفكار حملات، وقائمة تحقق تُقرأ قبل النشر.
+
+![أربع نسخ من شعار Youth Impact](/images/projects/2026/youth-05.jpg)
+
+![قوالب منشورات للدورات والنتائج والإعلانات](/images/projects/2026/youth-11.jpg)
+
+![منشور وحساب Youth Impact على هاتفين](/images/projects/2026/youth-13.jpg)
+
+![شارات أسماء لفرق النوادي](/images/projects/2026/youth-15.jpg)
+
+## التوقيع
+
+![رواق معهد مضيء مع عبارة حلّ الباب بالفرنسية والدارجة](/images/projects/2026/youth-18.jpg)`,
+  },
+
   "speranza-cafe": {
     en: `Speranza is a Tunisian café that wanted to feel warm, premium, and recognizable on Instagram before anyone walked through the door. The brief was not "make a pretty logo." It was build a system that works on cups, bags, posts, and promos without looking like five different brands.
 
@@ -99,103 +489,135 @@ La vidéo ne faisait pas partie du brief initial, et Instagram a depuis évolué
   },
 
   "one-space": {
-    en: `ONE SPACE is a creative studio that wanted a **luxurious gold identity** without looking generic. The mark needed to work on dark backgrounds, printed stationery, and digital proposals.
+    en: `ONE SPACE is a Tunisian architecture and interiors studio. People rarely describe a room by its size. They say it has good light. **So the logo lets some in.** Arabic stands on a floor, English hangs below it, and the line between them stays open.
 
-## The brief
+## Why it changed
 
-Create a full identity: logotype, monogram, business cards and letterhead. The client wanted something that feels **premium and minimal**, not loud.
+My first logo, in 2025, put the name in a room with no ceiling. I still like that idea, but the lines were thin, the name got lost when it was small, and it only spoke English. The new one keeps the open room and gives both languages the same floor.
 
-## The logo-mark
+![The 2025 ONE SPACE logo beside the 2026 bilingual one](/images/projects/2026/onespace-03.jpg)
 
-I designed a **combination mark**: a geometric monogram paired with a refined wordmark. Gold is used as a spot color for print and as a flat metallic tone for digital. Light and dark versions were built from day one so the logo never gets forced onto the wrong background.
+## The system
+
+Everything comes from one measure: the line of light is half a stroke thick, and so are the gaps between letters. Each colour is an hour of the day. The icons are cut from the empty parts inside the letters.
+
+![The logo on signs, labels and an app icon](/images/projects/2026/onespace-05.jpg)
+
+![Four arches in the colours of dawn, noon, sunset and night](/images/projects/2026/onespace-07.jpg)
+
+![Twelve icons cut from the shapes inside the letters](/images/projects/2026/onespace-10.jpg)
+
+## Before the house exists
+
+A plan is hard to read if you don't draw them. So the plan shows where the sun lands, and at what time. The client's app says what happens this week and asks for one decision at a time.
+
+![A floor plan showing where the sun lands at 06:40](/images/projects/2026/onespace-11.jpg)
+
+![Three phones with the client app](/images/projects/2026/onespace-15.jpg)
+
+## From noon to night
+
+![Four ONE SPACE posters on a wall with plants](/images/projects/2026/onespace-18.jpg)
+
+![The bilingual logo on a shop window at night](/images/projects/2026/onespace-22.jpg)
+
+The places, signs, app and projects in these pictures are imagined.
+
+## The first version, 2025
+
+The 2025 identity was a gold system for cards, letterhead and client PDFs: generous margins, one accent line, and print specs written down so reprints stay consistent.
 
 ![White ONE SPACE logo, two stacked words inside an open square, on a gold background](/images/one-space-gold.png)
 
-## Stationery & print
+![Seven ONE SPACE business cards in black, white and gold arranged in a circle](/images/one-space-cards.jpg)`,
+    fr: `ONE SPACE est un studio tunisien d'architecture et d'intérieur. On décrit rarement une pièce par sa taille. On dit qu'elle a une belle lumière. **Alors le logo en laisse entrer.** L'arabe est posé sur un sol, l'anglais est suspendu dessous, et la ligne entre les deux reste ouverte.
 
-Business cards and letterhead use the same spacing system: generous margins, one accent line, monogram as a subtle watermark on letterhead. Print specs were documented so reprints stay consistent.
+## Pourquoi il a changé
 
-![Seven ONE SPACE business cards in black, white and gold arranged in a circle](/images/one-space-cards.jpg)
+Mon premier logo, en 2025, plaçait le nom dans une pièce sans plafond. J'aime toujours l'idée, mais les traits étaient fins, le nom se perdait en petit et il ne parlait qu'anglais. Le nouveau garde la pièce ouverte et donne le même sol aux deux langues.
 
-![ONE SPACE brand stationery mockup](/images/one-space-mockup.jpg)
+![Le logo ONE SPACE de 2025 à côté du logo bilingue de 2026](/images/projects/2026/onespace-03.jpg)
 
-## Outcome
+## Le système
 
-The gold system is used across **cards, letterhead, and client-facing PDFs**. The studio reports that proposals feel more aligned and clients mention the branding before discussing scope.
+Tout vient d'une seule mesure : la ligne de lumière fait un demi-trait d'épaisseur, comme les espaces entre les lettres. Chaque couleur est une heure de la journée. Les icônes sont découpées dans les vides des lettres.
 
-## Trade-off
+![Le logo sur des enseignes, des étiquettes et une icône d'application](/images/projects/2026/onespace-05.jpg)
 
-A metallic gold system reads beautifully in print, but flat digital gold doesn't always hold up the same way across screens with different brightness and color calibration, I chose one flat digital gold tone for consistency rather than adapting it per platform, which trades a bit of visual richness on-screen for a system that's simple to apply correctly every time.
+![Quatre arches aux couleurs de l'aube, de midi, du couchant et de la nuit](/images/projects/2026/onespace-07.jpg)
 
-## What I'd do differently
+![Douze icônes découpées dans les formes des lettres](/images/projects/2026/onespace-10.jpg)
 
-I'd test the digital gold tone against a wider range of phone screens and lighting conditions earlier, before finalizing it as the single digital spec, rather than relying mostly on my own monitor during design.`,
-    fr: `ONE SPACE est un studio créatif qui voulait une **identité dorée et luxueuse** sans paraître générique. La marque devait fonctionner sur fonds sombres, papeterie imprimée et propositions numériques.
+## Avant que la maison existe
 
-## Le brief
+Un plan est difficile à lire quand on n'en dessine pas. Celui-ci montre donc où le soleil se pose, et à quelle heure. L'application du client dit ce qui se passe cette semaine et demande une décision à la fois.
 
-Créer une identité complète : logotype, monogramme, cartes de visite et en-tête de lettre. Le client voulait quelque chose de **premium et minimal**, pas tapageur.
+![Un plan montrant où le soleil se pose à 06h40](/images/projects/2026/onespace-11.jpg)
 
-## Le logo
+![Trois téléphones avec l'application client](/images/projects/2026/onespace-15.jpg)
 
-J'ai conçu une **marque combinée** : un monogramme géométrique associé à un logotype raffiné. L'or est utilisé comme couleur d'accompagnement pour l'impression et comme ton métallique plat pour le numérique. Des versions claires et sombres ont été créées dès le départ pour que le logo ne soit jamais forcé sur le mauvais fond.
+## De midi à la nuit
+
+![Quatre affiches ONE SPACE sur un mur avec des plantes](/images/projects/2026/onespace-18.jpg)
+
+![Le logo bilingue sur une vitrine la nuit](/images/projects/2026/onespace-22.jpg)
+
+Les lieux, enseignes, application et projets sur ces images sont imaginés.
+
+## La première version, 2025
+
+L'identité de 2025 était un système doré pour les cartes, l'en-tête de lettre et les PDF clients : marges généreuses, une ligne d'accent, et des spécifications d'impression écrites pour que les réimpressions restent cohérentes.
 
 ![Logo ONE SPACE blanc, deux mots superposés dans un carré ouvert, sur fond doré](/images/one-space-gold.png)
 
-## Papeterie et impression
+![Cartes de visite ONE SPACE noires, blanches et dorées disposées en cercle](/images/one-space-cards.jpg)`,
+    ar: `ONE SPACE استوديو تونسي للعمارة والتصميم الداخلي. نادراً ما يصف الناس غرفة بمساحتها، بل يقولون إن ضوءها جميل. **لذلك يسمح الشعار بدخول بعض الضوء.** تقف العربية على أرضية، وتتدلى الإنجليزية تحتها، ويبقى الخط بينهما مفتوحاً.
 
-Les cartes de visite et l'en-tête de lettre utilisent le même système d'espacement : marges généreuses, une ligne d'accent, monogramme en filigrane discret sur l'en-tête. Les spécifications d'impression ont été documentées pour que les réimpressions restent cohérentes.
+## لماذا تغيّر
 
-![Cartes de visite ONE SPACE noires, blanches et dorée disposées en cercle](/images/one-space-cards.jpg)
+وضع شعاري الأول سنة 2025 الاسم داخل غرفة بلا سقف. ما زلت أحب الفكرة، لكن الخطوط كانت رفيعة، والاسم يضيع في الأحجام الصغيرة، ولم يكن يتكلم سوى الإنجليزية. يحافظ الجديد على الغرفة المفتوحة ويمنح اللغتين الأرضية نفسها.
 
-![Maquette d'identité de marque ONE SPACE](/images/one-space-mockup.jpg)
+![شعار ONE SPACE لسنة 2025 بجانب الشعار ثنائي اللغة لسنة 2026](/images/projects/2026/onespace-03.jpg)
 
-## Résultat
+## النظام
 
-Le système doré est utilisé sur **les cartes, l'en-tête et les PDF destinés aux clients**. Le studio rapporte que les propositions paraissent plus alignées et que les clients évoquent la marque avant même de discuter du périmètre du projet.
+كل شيء يأتي من قياس واحد: سُمك خط الضوء نصف سُمك الحرف، وكذلك الفراغات بين الحروف. كل لون ساعة من اليوم. والأيقونات مقصوصة من الفراغات داخل الحروف.
 
-## Compromis
+![الشعار على لافتات وملصقات وأيقونة تطبيق](/images/projects/2026/onespace-05.jpg)
 
-Un système doré métallique est magnifique à l'impression, mais l'or numérique plat ne tient pas toujours de la même façon sur des écrans à luminosité et calibration différentes. J'ai choisi un seul ton d'or numérique plat pour la cohérence plutôt que de l'adapter par plateforme, ce qui sacrifie un peu de richesse visuelle à l'écran au profit d'un système simple à appliquer correctement à chaque fois.
+![أربعة أقواس بألوان الفجر والظهر والغروب والليل](/images/projects/2026/onespace-07.jpg)
 
-## Ce que je ferais différemment
+![اثنتا عشرة أيقونة مقصوصة من أشكال الحروف](/images/projects/2026/onespace-10.jpg)
 
-Je testerais le ton d'or numérique sur un plus large éventail d'écrans de téléphone et de conditions d'éclairage plus tôt, avant de le finaliser comme spécification numérique unique, plutôt que de me fier surtout à mon propre écran pendant la conception.`,
-    ar: `ONE SPACE هو استوديو إبداعي أراد **هوية ذهبية فاخرة** دون أن تبدو عامة. كان يجب أن يعمل الشعار على الخلفيات الداكنة، والقرطاسية المطبوعة بالرقائق الذهبية، والعروض الرقمية.
+## قبل أن يوجد البيت
 
-## البداية
+تصعب قراءة المخطط على من لا يرسم المخططات. لذلك يبيّن هذا المخطط أين تسقط الشمس وفي أي ساعة. ويقول تطبيق العميل ما سيحدث هذا الأسبوع ويطلب قراراً واحداً في كل مرة.
 
-إنشاء هوية كاملة: شعار نصي، رمز مختصر، بطاقات عمل وترويسة رسائل. أراد العميل شيئاً **فاخراً وبسيطاً**، وليس صاخباً.
+![مخطط يبيّن أين تسقط الشمس في الساعة 06:40](/images/projects/2026/onespace-11.jpg)
 
-## الشعار
+![ثلاثة هواتف تعرض تطبيق العميل](/images/projects/2026/onespace-15.jpg)
 
-صممت **علامة مركّبة**: رمزاً هندسياً مقروناً بشعار نصي أنيق. يُستخدم الذهبي كلون مباشر للطباعة وكدرجة معدنية مسطحة للاستخدام الرقمي. تم تصميم نسختين فاتحة وداكنة منذ البداية حتى لا يُفرض الشعار أبداً على خلفية غير مناسبة.
+## من الظهر إلى الليل
+
+![أربعة ملصقات ONE SPACE على جدار مع نباتات](/images/projects/2026/onespace-18.jpg)
+
+![الشعار ثنائي اللغة على واجهة زجاجية ليلاً](/images/projects/2026/onespace-22.jpg)
+
+الأماكن واللافتات والتطبيق والمشاريع في هذه الصور متخيَّلة.
+
+## النسخة الأولى، 2025
+
+كانت هوية 2025 نظاماً ذهبياً للبطاقات وترويسة الرسائل وملفات PDF الموجهة للعملاء: هوامش سخية، وخط تمييز واحد، ومواصفات طباعة مكتوبة حتى تبقى إعادة الطباعة متسقة.
 
 ![شعار ONE SPACE أبيض، كلمتان داخل مربع مفتوح، على خلفية ذهبية](/images/one-space-gold.png)
 
-## القرطاسية والطباعة
-
-تستخدم بطاقات العمل وترويسة الرسائل نفس نظام التباعد: هوامش سخية، خط تمييز واحد، ورمز مختصر كعلامة مائية خفيفة على الترويسة. تم توثيق مواصفات الطباعة حتى تبقى إعادة الطباعة متسقة.
-
-![بطاقات عمل ONE SPACE بالأسود والأبيض والذهبي مرتّبة في دائرة](/images/one-space-cards.jpg)
-
-![نموذج هوية العلامة التجارية ONE SPACE](/images/one-space-mockup.jpg)
-
-## النتيجة
-
-يُستخدم النظام الذهبي عبر **البطاقات، الترويسة، وملفات PDF الموجهة للعملاء**. يفيد الاستوديو بأن العروض تبدو أكثر اتساقاً وأن العملاء يذكرون الهوية البصرية قبل مناقشة نطاق العمل.
-
-## المقايضة
-
-يبدو النظام الذهبي المعدني رائعاً في الطباعة، لكن الذهبي الرقمي المسطح لا يظهر دائماً بنفس الجودة عبر شاشات بسطوع ومعايرة ألوان مختلفة. اخترت درجة ذهبية رقمية مسطحة واحدة من أجل الاتساق بدلاً من تكييفها حسب كل منصة، وهو ما يضحي ببعض الثراء البصري على الشاشة مقابل نظام سهل التطبيق الصحيح في كل مرة.
-
-## ما كنت سأفعله بشكل مختلف
-
-كنت سأختبر الدرجة الذهبية الرقمية على مجموعة أوسع من شاشات الهواتف وظروف الإضاءة مبكراً، قبل اعتمادها كمواصفة رقمية وحيدة، بدلاً من الاعتماد بشكل أساسي على شاشتي الخاصة أثناء التصميم.`,
+![بطاقات عمل ONE SPACE بالأسود والأبيض والذهبي مرتّبة في دائرة](/images/one-space-cards.jpg)`,
   },
 
   "tafani-travel": {
     en: `Tafani Travel needed a mark that reads **trustworthy and modern** on a phone screen and on printed offers. Travel buyers decide quickly; the logo has to feel stable, not trendy for six months.
+
+In 2026 I revisited this brand as a personal concept: [Tafani Travel, the window seat](/work/tafani-window-seat).
 
 ## The brief
 
@@ -222,6 +644,8 @@ Travel branding leans hard on palm trees, sunsets, and postcard imagery, I delib
 I'd introduce a secondary graphic motif earlier, something distinct enough to signal "travel" at a glance without leaning on cliché imagery, rather than asking the typography and color alone to carry that signal.`,
     fr: `Tafani Travel avait besoin d'une marque qui se lise comme **digne de confiance et moderne** sur un écran de téléphone comme sur des offres imprimées. Les acheteurs de voyages décident vite ; le logo doit paraître stable, pas tendance pour seulement six mois.
 
+En 2026, j'ai revisité cette marque dans un concept personnel : [Tafani Travel, côté hublot](/work/tafani-window-seat).
+
 ## Le brief
 
 Logo, système de couleurs et templates réseaux sociaux pour une agence de voyage opérant en Tunisie. L'identité devait fonctionner dans des contextes arabe et français sans refontes séparées.
@@ -246,6 +670,8 @@ L'image de marque du voyage s'appuie fortement sur les palmiers, les couchers de
 
 J'introduirais un motif graphique secondaire plus tôt, quelque chose d'assez distinct pour signaler « voyage » d'un coup d'œil sans s'appuyer sur une imagerie clichée, plutôt que de demander à la typographie et à la couleur seules de porter ce signal.`,
     ar: `احتاجت تفاني ترافل إلى شعار يبدو **موثوقاً وعصرياً** على شاشة الهاتف كما على العروض المطبوعة. يتخذ مشترو خدمات السفر قراراتهم بسرعة؛ لذا يجب أن يبدو الشعار ثابتاً، وليس مواكباً للموضة لستة أشهر فقط.
+
+في 2026 أعدت تصور هذه العلامة في مشروع شخصي: [Tafani Travel، مقعد النافذة](/work/tafani-window-seat).
 
 ## البداية
 
@@ -285,6 +711,24 @@ I built a **campaign identity** around bold type, high contrast, and repeatable 
 
 ![MeetUp Pro campaign identity: speaker cards and countdown stories](/images/meetuppro-thumbnail.png)
 
+## The idea
+
+The M is an open collar with a tie, what people wear to an interview. The U rises into an arrow and runs on into the P, so together they say up. Blue meets green at the tie, and that light runs through the posters, badges, stage and posts.
+
+![The M drawn as a collar and tie, and the U and P as a rising arrow](/images/projects/2026/meetup-05.jpg)
+
+![MeetUp Pro posters laid out in green, black and blue](/images/projects/2026/meetup-16.jpg)
+
+![Black folders, badges and lanyards with the green M](/images/projects/2026/meetup-09.jpg)
+
+![A participant wearing the MeetUp Pro badge](/images/projects/2026/meetup-12.jpg)
+
+![Three countdown posts from the campaign](/images/projects/2026/meetup-17.jpg)
+
+![Photos of the event on 7 June 2023](/images/projects/2026/meetup-04.jpg)
+
+The event took place in Sousse on 7 June 2023, organised by AIESEC in Tunisia, Sousse with GFI University of Sousse. I was its volunteer Marketing Head. In 2026 I rebuilt the presentation with the same logo and ideas. The event photos are real; the posters, badges and wristbands are mockups.
+
 ## Outcome
 
 Strong social traction and **sold-out attendance**. Visuals were reused for follow-up editions because the system was template-based, not one-off exports.
@@ -308,6 +752,24 @@ J'ai construit une **identité de campagne** autour d'une typographie audacieuse
 
 ![Identité de campagne MeetUp Pro : cartes d'intervenants et stories de compte à rebours](/images/meetuppro-thumbnail.png)
 
+## L'idée
+
+Le M est un col ouvert avec une cravate, la tenue d'un entretien. Le U monte en flèche et se prolonge dans le P : ensemble, ils disent « up ». Le bleu rencontre le vert à la cravate, et cette lumière traverse les affiches, badges, scène et publications.
+
+![Le M dessiné comme un col et une cravate, le U et le P comme une flèche montante](/images/projects/2026/meetup-05.jpg)
+
+![Affiches MeetUp Pro en vert, noir et bleu](/images/projects/2026/meetup-16.jpg)
+
+![Dossiers noirs, badges et tours de cou avec le M vert](/images/projects/2026/meetup-09.jpg)
+
+![Une participante portant le badge MeetUp Pro](/images/projects/2026/meetup-12.jpg)
+
+![Trois publications de compte à rebours de la campagne](/images/projects/2026/meetup-17.jpg)
+
+![Photos de l'événement du 7 juin 2023](/images/projects/2026/meetup-04.jpg)
+
+L'événement a eu lieu à Sousse le 7 juin 2023, organisé par AIESEC in Tunisia, Sousse avec GFI University of Sousse. J'en étais le responsable marketing bénévole. En 2026, j'ai refait la présentation avec le même logo et les mêmes idées. Les photos de l'événement sont réelles ; les affiches, badges et bracelets sont des maquettes.
+
 ## Résultat
 
 Forte traction sur les réseaux sociaux et **événement complet**. Les visuels ont été réutilisés pour les éditions suivantes car le système était basé sur des templates, pas sur des exports ponctuels.
@@ -330,6 +792,24 @@ Avec plus de délai, je concevrais deux ou trois variantes de template plutôt q
 بنيت **هوية حملة** حول خط جريء وتباين عالٍ وتخطيطات قابلة لإعادة الاستخدام: بطاقات المتحدثين، قصص العد التنازلي، ودعوات التسجيل، جميعها تشترك في شبكة واحدة. تم توحيد مساحات الصور حتى يتمكن الفريق من تغيير الوجوه دون كسر المحاذاة.
 
 ![هوية حملة MeetUp Pro: بطاقات المتحدثين وقصص العد التنازلي](/images/meetuppro-thumbnail.png)
+
+## الفكرة
+
+حرف M ياقة مفتوحة مع ربطة عنق، وهو ما نرتديه في مقابلة عمل. ويرتفع حرف U كسهم ويمتد إلى حرف P، فيقولان معاً up. يلتقي الأزرق بالأخضر عند ربطة العنق، ويمر هذا الضوء عبر الملصقات والشارات والمسرح والمنشورات.
+
+![حرف M مرسوم كياقة وربطة عنق، وحرفا U وP كسهم صاعد](/images/projects/2026/meetup-05.jpg)
+
+![ملصقات MeetUp Pro بالأخضر والأسود والأزرق](/images/projects/2026/meetup-16.jpg)
+
+![ملفات سوداء وشارات وأشرطة عنق عليها حرف M أخضر](/images/projects/2026/meetup-09.jpg)
+
+![مشاركة ترتدي شارة MeetUp Pro](/images/projects/2026/meetup-12.jpg)
+
+![ثلاثة منشورات عد تنازلي من الحملة](/images/projects/2026/meetup-17.jpg)
+
+![صور من الفعالية يوم 7 جوان 2023](/images/projects/2026/meetup-04.jpg)
+
+أُقيمت الفعالية في سوسة يوم 7 جوان 2023، ونظمتها AIESEC in Tunisia, Sousse مع GFI University of Sousse. كنت مسؤول التسويق المتطوع فيها. وفي 2026 أعدت بناء العرض بالشعار نفسه والأفكار نفسها. صور الفعالية حقيقية؛ أما الملصقات والشارات والأساور فهي نماذج عرض.
 
 ## النتيجة
 

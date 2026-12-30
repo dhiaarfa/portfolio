@@ -100,7 +100,7 @@ export const designProjects: Project[] = [
       "هوية بصرية ودليل علامة لجمعية YOUTH CLUBs. نوادٍ في المعاهد الثانوية في كامل تونس، 2025-2026.",
     tags: ["Illustrator", "Brand Identity"],
     image: "/images/projects/youth-impact-cover.jpg",
-    href: "https://www.behance.net/gallery/257318465/Youth-Impact-Brand-Identity-Campaign-Guidelines",
+    href: "/work/youth-impact",
   },
   {
     name: "MeetUp Pro",

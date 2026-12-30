@@ -39,6 +39,7 @@ const SECTION_INDEX = [
 /** Real design clients, all with case studies or gallery work on this page
  *  (lib/work.ts, data/projects.ts). Brand names are not translated. */
 const DESIGN_BRANDS = [
+  "Youth Impact",
   "Speranza Café",
   "Tafani Travel",
   "ONE SPACE",
@@ -50,12 +51,13 @@ const DESIGN_BRANDS = [
 
 /** Each brand row: a real piece of the work and, where there is one, its case study */
 const BRAND_ROWS: Record<string, { img: string; slug?: string }> = {
+  "Youth Impact": { img: "/images/projects/2026/youth-01.jpg", slug: "youth-impact" },
   "Speranza Café": { img: "/images/speranza-pasta.jpg", slug: "speranza-cafe" },
   "Tafani Travel": { img: "/images/tafani-white-png.png", slug: "tafani-travel" },
-  "ONE SPACE": { img: "/images/one-space-gold.png", slug: "one-space" },
+  "ONE SPACE": { img: "/images/projects/2026/onespace-01.jpg", slug: "one-space" },
   "CRIT Tunisie": { img: "/images/projects/crit/home.png", slug: "crit-tunisie" },
   "Nakkla": { img: "/images/projects/nakkla-boxes.jpg" },
-  "MeetUp Pro": { img: "/images/meetuppro-thumbnail.png", slug: "meetup-pro" },
+  "MeetUp Pro": { img: "/images/projects/2026/meetup-02.jpg", slug: "meetup-pro" },
   "TravelTodo": { img: "/images/billboard-48x14-ft-mockup-3.jpeg", slug: "traveltodo-campaign" },
 }
 
@@ -136,8 +138,12 @@ const FOLDER = [
 /* More real pieces of each project peeking out of its folder */
 const MORE_IMAGES: Record<string, string[]> = {
   "speranza-cafe": ["/images/speranza-pasta.jpg", "/images/speranza-benna.jpg"],
-  "one-space": ["/images/one-space-cards.jpg", "/images/one-space-mockup.jpg"],
-  "meetup-pro": ["/images/projects/meetup-posts.jpg", "/images/projects/meetup-tablet.jpg"],
+  "walmart-no-catch": ["/images/projects/2026/walmart-16.jpg", "/images/projects/2026/walmart-07.jpg"],
+  "el-backstory": ["/images/projects/2026/elb-12.jpg", "/images/projects/2026/elb-18.jpg"],
+  "tafani-window-seat": ["/images/projects/2026/tafani-07.jpg", "/images/projects/2026/tafani-12.jpg"],
+  "youth-impact": ["/images/projects/2026/youth-11.jpg", "/images/projects/2026/youth-15.jpg"],
+  "one-space": ["/images/projects/2026/onespace-18.jpg", "/images/projects/2026/onespace-11.jpg"],
+  "meetup-pro": ["/images/projects/2026/meetup-16.jpg", "/images/projects/2026/meetup-09.jpg"],
   "traveltodo-campaign": ["/images/affiche-traveltodo.jpg"],
 }
 
@@ -270,7 +276,7 @@ export default function DesignerPageClient() {
                     </span>
                     <span className="ed-front">
                       <span className="ed-ptag">
-                        {t(categoryKey(project.category))} · {project.concept ? t("galleryConceptBadge") : t("caseClientBadge")}
+                        {t(categoryKey(project.category))} · {project.concept ? t("galleryConceptBadge") : project.own ? (language === "fr" ? "Projet personnel" : language === "ar" ? "مشروعي الخاص" : "Own project") : t("caseClientBadge")}
                       </span>
                       <span className="ed-pname">{lw.title}</span>
                       <span className="ed-desc">{lw.outcome}</span>

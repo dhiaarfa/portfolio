@@ -32,9 +32,13 @@ const FOLDER = [
 /* A second picture that spills out of the next-project folder */
 const SPILL: Record<string, string> = {
   "speranza-cafe": "/images/speranza-benna.jpg",
-  "one-space": "/images/one-space-cards.jpg",
+  "one-space": "/images/projects/2026/onespace-18.jpg",
+  "walmart-no-catch": "/images/projects/2026/walmart-16.jpg",
+  "el-backstory": "/images/projects/2026/elb-12.jpg",
+  "tafani-window-seat": "/images/projects/2026/tafani-07.jpg",
+  "youth-impact": "/images/projects/2026/youth-11.jpg",
   "tafani-travel": "/img/e/camera-polaroid.webp",
-  "meetup-pro": "/img/e/mic.webp",
+  "meetup-pro": "/images/projects/2026/meetup-16.jpg",
   "traveltodo-campaign": "/images/affiche-traveltodo.jpg",
   digimytch: "/images/projects/digimytch/dashboard.png",
   "crit-tunisie": "/projects/crit-tunisie-brand.png",
@@ -171,7 +175,7 @@ export default function WorkCaseStudyClient({ slug, project, content, nextProjec
 
             {/* Stack and where to see the full project */}
             <div className="ew-row ew-stack">
-              <p className="ew-mono ew-stack-l">{t("workStackLabel")}</p>
+              {project.tools.length > 0 && <p className="ew-mono ew-stack-l">{t("workStackLabel")}</p>}
               <div className="ew-stack-r">
                 <ul className="ew-chips">
                   {project.tools.map((tool) => (
