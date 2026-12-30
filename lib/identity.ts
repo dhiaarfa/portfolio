@@ -57,20 +57,20 @@ function profileNumber(key: "participantsTrained" | "trainingHours" | "trainingC
 export const PERSON_LONG_BIO: Record<L, string[]> = {
   en: [
     PERSON_SHORT_BIO.en,
-    `As a designer he creates brand identities, social media systems, packaging and motion design for cafés, travel agencies, NGOs and product brands (${formatStat("designProjects")} design projects for ${formatStat("brands")} brands).`,
+    `A designer since 2016, he creates brand identities, social media systems, packaging and motion design for cafés, travel agencies, NGOs and product brands (${formatStat("designProjects")} design projects for ${formatStat("brands")} brands).`,
     `As a trainer he designs and runs workshops, multi-session programmes and train-the-trainer courses for NGOs, schools and youth programmes: ${formatStat("trainingHours")} training hours across ${formatStat("trainingCycles")} training events. He is a National Certified Trainer (CNFCPP, ${certifications.find((c) => c.id === "cnfcpp")?.year ?? "2024"}).`,
     `As a web developer he builds React and Next.js websites and web apps, multilingual with right-to-left Arabic. He holds a ${degree.degree} from ${degree.school}, ${degree.location} (${degree.year}).`,
     currentRoles.length ? `He currently works as ${currentRoles.join(" and ")}.` : "",
   ].filter(Boolean),
   fr: [
     PERSON_SHORT_BIO.fr,
-    `Comme designer, il crée des identités de marque, des systèmes pour les réseaux sociaux, du packaging et du motion design pour des cafés, des agences de voyage, des ONG et des marques de produits (${formatStat("designProjects")} projets de design pour ${formatStat("brands")} marques).`,
+    `Designer depuis 2016, il crée des identités de marque, des systèmes pour les réseaux sociaux, du packaging et du motion design pour des cafés, des agences de voyage, des ONG et des marques de produits (${formatStat("designProjects")} projets de design pour ${formatStat("brands")} marques).`,
     `Comme formateur, il conçoit et anime des ateliers, des programmes en plusieurs sessions et des formations de formateurs pour des ONG, des écoles et des programmes jeunesse : ${formatStat("trainingHours")} heures de formation sur ${formatStat("trainingCycles")} événements. Il est formateur certifié national (CNFCPP).`,
     `Comme développeur web, il crée des sites et applications web en React et Next.js, multilingues avec l'arabe de droite à gauche. Il est titulaire d'une ${degree.degreeFr} (${degree.school}, ${degree.locationFr}, ${degree.year}).`,
   ],
   ar: [
     PERSON_SHORT_BIO.ar,
-    `كمصمم، يصنع الهويات البصرية وأنظمة التصميم لوسائل التواصل الاجتماعي والتغليف والموشن ديزاين للمقاهي ووكالات السفر والجمعيات وعلامات المنتجات (أكثر من ${profileNumber("designProjects")} مشروع تصميم لأكثر من ${profileNumber("brands")} علامة).`,
+    `مصمم منذ 2016، يصنع الهويات البصرية وأنظمة التصميم لوسائل التواصل الاجتماعي والتغليف والموشن ديزاين للمقاهي ووكالات السفر والجمعيات وعلامات المنتجات (أكثر من ${profileNumber("designProjects")} مشروع تصميم لأكثر من ${profileNumber("brands")} علامة).`,
     `كمدرّب، يصمّم ويقدّم ورشات وبرامج متعددة الجلسات ودورات تكوين المكوّنين للجمعيات والمدارس وبرامج الشباب: أكثر من ${profileNumber("trainingHours")} ساعة تدريب في ${profileNumber("trainingCycles")} حدثًا تدريبيًا. وهو مدرّب وطني معتمد (CNFCPP).`,
     `كمطوّر ويب، يبني مواقع وتطبيقات ويب بتقنيتي React وNext.js متعددة اللغات مع دعم العربية من اليمين إلى اليسار. حاصل على ${degree.degreeAr} من ${degree.school}، ${degree.locationAr} (${degree.year}).`,
   ],

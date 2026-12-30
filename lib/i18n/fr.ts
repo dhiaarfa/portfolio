@@ -93,7 +93,7 @@ export const fr: Partial<Record<TranslationKey, string>> = {
   aboutEducation: "Formation",
   passionateDesigner: "Designer & Formateur Passionné",
   aboutText1:
-    "Designer graphique et formateur depuis 2017. Campagnes, branding, projets médias. Côté formation : {{trainingHours}} heures animées, {{participants}} participants, surtout développement des jeunes et leadership en Tunisie.",
+    "Designer graphique depuis 2016, et formateur. Campagnes, branding, projets médias. Côté formation : {{trainingHours}} heures animées, {{participants}} participants, surtout développement des jeunes et leadership en Tunisie.",
   aboutText2:
     "J'apprends vite et j'aime mixer design, marketing et formation. Ouvert aux projets qui me permettent de faire les trois. Convaincu que l'apprentissage passe par la pratique, et que les jeunes ont besoin d'outils concrets, pas que de théorie.",
   email: "Email",
@@ -272,7 +272,7 @@ homeWhoIHelp3: "Entreprises et organisations, en Tunisie ou à l'étranger, qui 
   availability: "Disponibilité",
   monFri: "Lun-Ven: 9h-18h",
   whyWorkWith: "Pourquoi travailler avec moi ?",
-  whyWork1: "{{years}} années d'expérience en design graphique",
+  whyWork1: "Design graphique depuis 2016",
   whyWork2: "{{participants}} participants formés avec succès",
   whyWork3: "Approche personnalisée pour chaque projet",
   whyWork4: "Suivi et accompagnement complet",

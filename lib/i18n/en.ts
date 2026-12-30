@@ -96,7 +96,7 @@ export const en = {
   aboutEducation: "Education",
   passionateDesigner: "Passionate Designer & Trainer",
   aboutText1:
-    "Graphic designer and trainer since 2017. I've done campaigns, brand work, and media projects. On the training side: {{trainingHours}} hours delivered, {{participants}} participants, mostly youth development and leadership in Tunisia.",
+    "Graphic designer since 2016, and trainer. I've done campaigns, brand work, and media projects. On the training side: {{trainingHours}} hours delivered, {{participants}} participants, mostly youth development and leadership in Tunisia.",
   aboutText2:
     "I pick up new skills fast and enjoy mixing design, marketing, and training. Open to projects that let me do that. Big believer in learning by doing and in giving young people real tools, not just theory.",
   email: "Email",
@@ -296,7 +296,7 @@ homeWhoIHelp3: "Businesses and organisations, in Tunisia or abroad, that have ou
   availability: "Availability",
   monFri: "Mon-Fri: 9am-6pm",
   whyWorkWith: "Why work with me?",
-  whyWork1: "{{years}} years of experience in graphic design",
+  whyWork1: "Graphic design since 2016",
   whyWork2: "{{participants}} participants trained successfully",
   whyWork3: "Personalized approach for each project",
   whyWork4: "Complete follow-up and support",
